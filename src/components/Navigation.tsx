@@ -7,7 +7,6 @@ import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentP
 import { adjacency, currentBookmark, moduleOf, nameOf } from "../core/engine";
 import type { DisplayLevel } from "../core/model";
 import { selectProgress, useAppSelector } from "../store";
-import { BookmarkControl } from "./BookmarkControl";
 export function Arrow({
     direction = "right",
     onClick,
@@ -58,8 +57,7 @@ export function Arrow({
 }
 export function Breadcrumbs({ displayed }: { displayed: string }) {
     const componentPath = useComponentPath("Breadcrumbs");
-    const { nodes, indexes, mark, navigateTo } = useCourse();
-    const history = useAppSelector((s) => s.learning.progress.histories[moduleOf(displayed)] ?? []);
+    const { nodes, indexes, navigateTo } = useCourse();
 
     const crumbs: {
         id: string;
@@ -123,15 +121,6 @@ export function Breadcrumbs({ displayed }: { displayed: string }) {
                     >
                         {c.level}
                     </Typography>
-                    {hierarchy[c.level].bookmarkable ? (
-                        <BookmarkControl
-                            id={c.id}
-                            checked={history.includes(c.id)}
-                            onChange={(v) => mark(c.id, v)}
-                        />
-                    ) : (
-                        <Box width={26} />
-                    )}
                     <Box sx={{ width: { xs: 6, sm: 24 }, flexShrink: 0 }} />
                     <Arrow small label={`Navigate to ${c.id}`} onClick={() => navigateTo(c.id)} />
                 </Stack>

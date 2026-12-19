@@ -23,25 +23,6 @@ body {
         transparent 15px
     );
 }
-.bookmark-circle {
-    display: inline-flex;
-    width: 20px;
-    height: 20px;
-    align-items: center;
-    justify-content: center;
-    border: 1.8px solid currentColor;
-    border-radius: 50%;
-}
-.bookmark-circle.checked {
-    background: currentColor;
-    position: relative;
-    font-size: 0;
-}
-.bookmark-circle.checked::after {
-    content: "✓";
-    color: white;
-    font: 700 14px/1 sans-serif;
-}
 .code-panel {
     background: #f6f7fa;
     padding: 12px;

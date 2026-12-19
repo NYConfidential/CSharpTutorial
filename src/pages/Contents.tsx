@@ -3,7 +3,6 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { useCourse } from "../app/courseContext";
-import { BookmarkControl } from "../components/BookmarkControl";
 import { Arrow } from "../components/Navigation";
 import { hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
 import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
@@ -148,11 +147,6 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
                     >
                         {entry.level}
                     </Typography>
-                    {hierarchy[entry.level].bookmarkable ? (
-                        <BookmarkControl id={entry.id} checked={selected.includes(entry.id)} readOnly />
-                    ) : (
-                        <Box width={26} />
-                    )}
                     <Box sx={{ width: { xs: 2, sm: 32 }, flexShrink: 0 }} />
                     <Arrow label={`Navigate to ${entry.id}`} onClick={() => navigateTo(entry.id)} />
                 </Stack>

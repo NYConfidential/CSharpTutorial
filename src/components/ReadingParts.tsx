@@ -23,7 +23,6 @@ import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentP
 import { moduleOf, nameOf } from "../core/engine";
 import type { AdvancedReference, Block, DisplayLevel, Example, TutorialDocument } from "../core/model";
 import { useAppSelector } from "../store";
-import { BookmarkControl } from "./BookmarkControl";
 
 export function BookmarkHeading({
     id,
@@ -39,9 +38,6 @@ export function BookmarkHeading({
     extra?: ReactNode;
 }) {
     const componentPath = useComponentPath("BookmarkHeading");
-    const { mark } = useCourse();
-
-    const checked = useAppSelector((s) => s.learning.progress.histories[moduleOf(id)]?.includes(id) ?? false);
 
     return (
         <ComponentScope name="BookmarkHeading">
@@ -75,9 +71,6 @@ export function BookmarkHeading({
                 <Typography variant="caption" sx={{ color: hierarchy[level].color }}>
                     {level}
                 </Typography>
-                {hierarchy[level].bookmarkable ? (
-                    <BookmarkControl id={id} checked={checked} onChange={(v) => mark(id, v)} />
-                ) : null}
             </Stack>
         </ComponentScope>
     );
