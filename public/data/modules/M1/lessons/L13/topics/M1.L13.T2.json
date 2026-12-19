@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L13.T2",
+  "version": 1,
+  "title": "Reliability",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected examples not execution-tested; technical review pending.",
+  "introduction": "Reliable dependency management combines reproducible resolution, integrity checks, trusted sources and ongoing vulnerability remediation.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L13.T2.St1",
+      "parent": "M1.L13.T2",
+      "title": "Lock files",
+      "text": "A NuGet lock file records the resolved dependency graph and package content hashes.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L13.T2.St1.S1",
+      "parent": "M1.L13.T2.St1",
+      "title": "Mechanism and usage",
+      "text": "RestorePackagesWithLockFile enables lock-file generation. packages.lock.json records direct and transitive dependencies by target. Locked mode fails when resolution would require changing the recorded graph.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L13.T2.St1.S2",
+      "parent": "M1.L13.T2.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "A lock file for an application supports reproducibility. A library's lock file does not dictate how downstream consumers resolve their complete graphs. Pin SDK versions and package sources separately.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L13.T2.St1.E01",
+      "parent": "M1.L13.T2.St1.S2",
+      "title": "Enable locked restore",
+      "code": "dotnet restore --use-lock-file\ndotnet restore --locked-mode",
+      "output": "Generates or updates a lock file, then restores against the recorded graph.",
+      "explanation": "Commit the application lock file and use locked mode in CI after intentional updates.",
+      "language": "text",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L13.T2.St2",
+      "parent": "M1.L13.T2",
+      "title": "Package security",
+      "text": "Package security concerns the trustworthiness of sources, package publishers, content and executable build assets.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L13.T2.St2.S1",
+      "parent": "M1.L13.T2.St2",
+      "title": "Mechanism and usage",
+      "text": "NuGet auditing reports known vulnerabilities for packages according to configured audit sources and audit policy. Package source mapping constrains which configured sources may supply package identifiers. Signing policies can provide additional authenticity requirements.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L13.T2.St2.S2",
+      "parent": "M1.L13.T2.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "A package may execute MSBuild targets during build, even if application code never calls it. Vulnerability databases are incomplete. Private feeds and public feeds can introduce dependency confusion if source mappings are overly permissive.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L13.T2.St2.E01",
+      "parent": "M1.L13.T2.St2.S2",
+      "title": "Audit dependency closure",
+      "code": "dotnet list package --vulnerable --include-transitive",
+      "output": "Reports known vulnerabilities when compatible audit sources and package information are available.",
+      "explanation": "Review advisory severity, exploitability and supported fixed versions; absence of findings is not a security guarantee.",
+      "language": "text",
+      "isFragment": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L13.T2.AR01",
+      "title": "Source trust and reproducibility",
+      "overview": "Lock files preserve resolved versions and hashes. Source mapping constrains origin selection. Package signing can establish authenticity under configured policies. Auditing identifies known issues. None independently proves that a package is safe.",
+      "details": "Use controlled NuGet.Config files and avoid embedding credentials in project files or repository history. Review unfamiliar build targets, analyzers and dependencies. A warmed global packages cache can affect source lookup, so validate source-mapping behavior in a clean environment. Establish an intentional upgrade and remediation process instead of ignoring advisories or automatically forcing major-version changes.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Treating successful locked restore as a security audit",
+      "Trusting packages solely because their names resemble first-party packages"
+    ],
+    "takeaway": "Reproduce dependency resolution while continuously assessing dependency risk.",
+    "questions": [
+      {
+        "id": "M1.L13.T2.IQ01",
+        "question": "Does locked mode prevent a package from becoming vulnerable?",
+        "answer": "No. It preserves the selected versions; vulnerability information can change independently."
+      },
+      {
+        "id": "M1.L13.T2.IQ02",
+        "question": "Why are transitive dependencies important to auditing?",
+        "answer": "They can introduce vulnerable runtime or build components even when the application does not reference them directly."
+      }
+    ],
+    "quiz": []
+  }
+}

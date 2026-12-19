@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L14.T1",
+  "version": 1,
+  "title": "Targets",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected examples not execution-tested; technical review pending.",
+  "introduction": "TFMs and RIDs are complementary identifiers used in project evaluation, restore and publishing.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L14.T1.St1",
+      "parent": "M1.L14.T1",
+      "title": "Target framework monikers",
+      "text": "A target framework moniker identifies a target API contract and framework version.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L14.T1.St1.S1",
+      "parent": "M1.L14.T1.St1",
+      "title": "Mechanism and usage",
+      "text": "TargetFramework=net10.0 selects the .NET 10 reference assemblies. A platform-specific TFM such as net10.0-windows adds platform APIs as available for the project configuration. NuGet uses compatibility rules to select package assets.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L14.T1.St1.S2",
+      "parent": "M1.L14.T1.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Targeting newer APIs limits consumers. A compatible API may still be unsupported on an OS; platform compatibility analyzers identify guarded and unguarded calls. Runtime roll-forward is not a substitute for compile-time targeting.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L14.T1.St1.E01",
+      "parent": "M1.L14.T1.St1.S2",
+      "title": "Declare framework target",
+      "code": "<PropertyGroup>\n  <TargetFramework>net10.0</TargetFramework>\n  <Nullable>enable</Nullable>\n</PropertyGroup>",
+      "output": "Selects the .NET 10 API contract.",
+      "explanation": "The required SDK and reference pack must be available.",
+      "language": "text",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L14.T1.St2",
+      "parent": "M1.L14.T1",
+      "title": "Runtime identifiers",
+      "text": "A runtime identifier identifies an operating system and architecture for runtime-specific assets.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L14.T1.St2.S1",
+      "parent": "M1.L14.T1.St2",
+      "title": "Mechanism and usage",
+      "text": "Portable identifiers such as linux-x64, linux-arm64 and win-x64 guide restore and publish selection of runtime packs and native libraries. The RID graph supports compatible asset fallback.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L14.T1.St2.S2",
+      "parent": "M1.L14.T1.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "A RID does not guarantee that arbitrary native libraries can load on the target. ABI, OS dependencies and architecture must also match. Prefer documented portable RIDs over distribution-specific identifiers unless a specific supported use case requires otherwise.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L14.T1.St2.E01",
+      "parent": "M1.L14.T1.St2.S2",
+      "title": "Publish for Linux ARM64",
+      "code": "dotnet publish -c Release -r linux-arm64 --self-contained false",
+      "output": "Produces framework-dependent artifacts selected for Linux ARM64.",
+      "explanation": "The destination still requires a compatible runtime and native dependencies.",
+      "language": "text",
+      "isFragment": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L14.T1.AR01",
+      "title": "Framework compatibility versus runtime compatibility",
+      "overview": "TFMs identify reference contracts. RIDs select deployment assets. OS-specific APIs may require runtime guards. Native ABI compatibility is another constraint. Successful compilation does not establish that a deployment can run.",
+      "details": "Inspect assets for the exact target framework and RID that fail. If a package offers a compatible reference assembly but no suitable native runtime asset, the project may build and then fail when loading a library. Use platform annotations and runtime checks where appropriate. Run the published artifact on supported target environments before claiming compatibility.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Using a RID to obtain platform API contracts",
+      "Assuming all Linux distributions share every native dependency"
+    ],
+    "takeaway": "Select TFMs for API compatibility and RIDs for deployment asset compatibility.",
+    "questions": [
+      {
+        "id": "M1.L14.T1.IQ01",
+        "question": "Is net10.0 the compiler version?",
+        "answer": "No. It is the target framework; compiler version and language version are related but separate settings."
+      },
+      {
+        "id": "M1.L14.T1.IQ02",
+        "question": "Does choosing linux-arm64 change the C# language type system?",
+        "answer": "No. It changes deployment asset selection, while the TFM governs API contracts."
+      }
+    ],
+    "quiz": []
+  }
+}

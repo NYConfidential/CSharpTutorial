@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L12.T2",
+  "version": 1,
+  "title": "Dependencies",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected examples not execution-tested; technical review pending.",
+  "introduction": "References declare compile-time and runtime dependencies that determine which assemblies and assets flow through the build.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L12.T2.St1",
+      "parent": "M1.L12.T2",
+      "title": "Project references",
+      "text": "A ProjectReference establishes a dependency on another MSBuild project.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L12.T2.St1.S1",
+      "parent": "M1.L12.T2.St1",
+      "title": "Mechanism and usage",
+      "text": "Build orchestration constructs a project graph, builds dependencies in appropriate order and normally references their output assemblies. The compiler uses the referenced API metadata; runtime loading resolves implementation assemblies.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L12.T2.St1.S2",
+      "parent": "M1.L12.T2.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "ReferenceOutputAssembly=false can preserve build ordering without adding the output as a compilation reference. Circular project references are invalid. Transitive project references may expose assemblies indirectly, but deliberate architectural dependencies should be explicit.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L12.T2.St1.E01",
+      "parent": "M1.L12.T2.St1.S2",
+      "title": "Reference a domain library",
+      "code": "<ItemGroup>\n  <ProjectReference Include=\"../Domain/Domain.csproj\" />\n</ItemGroup>",
+      "output": "Adds the Domain project as a project dependency.",
+      "explanation": "Insert within a project element. The referenced project must exist and expose a compatible target framework.",
+      "language": "text",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L12.T2.St2",
+      "parent": "M1.L12.T2",
+      "title": "Package references",
+      "text": "A PackageReference describes a NuGet package dependency by identifier and version constraint.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L12.T2.St2.S1",
+      "parent": "M1.L12.T2.St2",
+      "title": "Mechanism and usage",
+      "text": "Restore selects compatible package assets for each target framework; compile and runtime assets can differ. MSBuild reads obj/project.assets.json and generated NuGet imports.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L12.T2.St2.S2",
+      "parent": "M1.L12.T2.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "PrivateAssets controls assets that do not flow to consumers. IncludeAssets and ExcludeAssets filter consumption. A package can include analyzers, build targets, native libraries and managed assemblies, so a package reference is not simply a DLL reference.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L12.T2.St2.E01",
+      "parent": "M1.L12.T2.St2.S2",
+      "title": "Reference a build-time analyzer",
+      "code": "<ItemGroup>\n  <PackageReference Include=\"Microsoft.CodeAnalysis.NetAnalyzers\" Version=\"9.0.0\" PrivateAssets=\"all\" />\n</ItemGroup>",
+      "output": "Declares a private analyzer package dependency when the specified version is available.",
+      "explanation": "The SDK already includes .NET analyzers; this illustrates package asset flow, not a recommendation to add redundant analyzers.",
+      "language": "text",
+      "isFragment": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L12.T2.AR01",
+      "title": "Compile and runtime asset selection",
+      "overview": "NuGet packages can contain separate reference and implementation assemblies. Restore chooses assets by compatibility rules. Build uses compile-time metadata. Publish selects runtime assets. A mismatch can surface only during execution.",
+      "details": "Inspect project.assets.json for selected compile, runtime, native and build asset groups. Do not add direct DLL references merely to silence a package resolution error: doing so can bypass the intended dependency model. When packaging libraries, validate consumer behavior in a clean project. Analyze whether a dependency belongs in public API contracts or can remain an implementation detail.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Assuming all package assets are managed DLLs",
+      "Using PrivateAssets to remove the current project's dependency"
+    ],
+    "takeaway": "References determine dependency flow, not just compiler visibility.",
+    "questions": [
+      {
+        "id": "M1.L12.T2.IQ01",
+        "question": "Does referencing a project copy its source files into the caller?",
+        "answer": "No. Its output or reference assembly supplies metadata and implementation across an assembly boundary."
+      },
+      {
+        "id": "M1.L12.T2.IQ02",
+        "question": "Does PrivateAssets=all mean the package is unused by the current project?",
+        "answer": "No. The current project can consume the package; the setting prevents its assets from flowing through the project as dependencies to consumers."
+      }
+    ],
+    "quiz": []
+  }
+}

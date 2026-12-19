@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L12",
+  "version": 1,
+  "title": "Project structure and dependencies",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected examples not execution-tested; technical review pending.",
+  "introduction": "An SDK-style project is an MSBuild program describing the source inputs, compilation settings, dependencies and deployment outputs of an assembly. A solution groups projects for orchestration; it does not replace their individual dependency graphs.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L12.S1",
+      "parent": "M1.L12",
+      "title": "Evaluation and execution",
+      "text": "MSBuild evaluates properties, items and imported files before executing requested targets. SDK imports supply defaults such as automatic inclusion of C# files and common build targets.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L12.S2",
+      "parent": "M1.L12",
+      "title": "Dependency graph",
+      "text": "Project references connect source projects; package references select NuGet dependencies. Restore resolves package assets by target framework and runtime identifier, and build consumes the resulting assets file.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L12.S3",
+      "parent": "M1.L12",
+      "title": "Enterprise boundaries",
+      "text": "Separate projects according to responsibility and dependency direction, rather than merely creating an assembly for every folder. Keep framework references and infrastructure concerns from leaking into domain contracts.",
+      "level": "Section"
+    }
+  ],
+  "references": [],
+  "interview": {
+    "traps": [
+      "Treating solution folders as assembly boundaries",
+      "Editing generated obj files"
+    ],
+    "takeaway": "Read the evaluated project and dependency graph before diagnosing a build.",
+    "questions": [
+      {
+        "id": "M1.L12.IQ01",
+        "question": "Is a solution reference a compiler reference?",
+        "answer": "No. A project needs the appropriate project, package or assembly reference. Solution membership alone does not establish a compilation dependency."
+      },
+      {
+        "id": "M1.L12.IQ02",
+        "question": "Why can two projects in the same solution use different language versions?",
+        "answer": "MSBuild evaluates each project's properties, including its SDK defaults and imported overrides."
+      }
+    ],
+    "quiz": []
+  }
+}

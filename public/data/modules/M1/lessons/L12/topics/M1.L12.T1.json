@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L12.T1",
+  "version": 1,
+  "title": "Projects",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected examples not execution-tested; technical review pending.",
+  "introduction": "SDK-style project files express MSBuild properties and items, while imported targets implement the build pipeline.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L12.T1.St1",
+      "parent": "M1.L12.T1",
+      "title": "SDK-style project files",
+      "text": "An SDK-style project uses an SDK declaration to obtain conventional build logic.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L12.T1.St1.S1",
+      "parent": "M1.L12.T1.St1",
+      "title": "Mechanism and usage",
+      "text": "The Microsoft.NET.Sdk imports SDK props and targets around the project body. Default item globs include source files; OutputType, TargetFramework and Nullable influence compilation and generated metadata.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L12.T1.St1.S2",
+      "parent": "M1.L12.T1.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Explicit Compile Include for a default-included file may produce duplicate-item errors. Generated sources commonly live under obj, which is excluded from ordinary source globs. Use Remove or Update to customize default items.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L12.T1.St1.E01",
+      "parent": "M1.L12.T1.St1.S2",
+      "title": "Minimal executable project",
+      "code": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n    <TargetFramework>net10.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n  </PropertyGroup>\n</Project>",
+      "output": "A project definition for a .NET 10 executable.",
+      "explanation": "Place in a .csproj file alongside an entry point; the file is not executable C#.",
+      "language": "text",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L12.T1.St2",
+      "parent": "M1.L12.T1",
+      "title": "Build properties",
+      "text": "Build properties are named values used to configure MSBuild evaluation and target execution.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L12.T1.St2.S1",
+      "parent": "M1.L12.T1.St2",
+      "title": "Mechanism and usage",
+      "text": "Properties such as Configuration, Optimize and LangVersion may be assigned conditionally. Directory.Build.props supplies shared defaults early, while Directory.Build.targets imports shared logic later. Global command-line properties normally cannot be overridden inside the project.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L12.T1.St2.S2",
+      "parent": "M1.L12.T1.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Avoid treating all property assignments as order-independent. Import order and conditions affect effective values. Debug and Release are conventions, not guarantees of a particular optimization policy.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L12.T1.St2.E01",
+      "parent": "M1.L12.T1.St2.S2",
+      "title": "Inspect effective properties",
+      "code": "dotnet msbuild -getProperty:TargetFramework,Configuration,LangVersion -p:Configuration=Release",
+      "output": "Prints evaluated property values for the selected project.",
+      "explanation": "Run from a directory containing a single project or supply its path.",
+      "language": "text",
+      "isFragment": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L12.T1.AR01",
+      "title": "MSBuild evaluation diagnostics",
+      "overview": "Properties and items are evaluated before target execution. Imports establish defaults and overrides. Conditions determine which declarations apply. Targets consume and sometimes modify evaluated state. Binary logs help trace the resulting build.",
+      "details": "Use dotnet msbuild -preprocess:expanded.xml to inspect expanded imports, and dotnet build -bl to capture a binary log. Preprocessed XML is not a dump of every evaluated value. A binary log may contain environmental information and sensitive property values, so review it before sharing. Prefer a common Directory.Build.props for defaults and document intentional project-level exceptions.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Assuming SDK imports have no effect on project semantics",
+      "Confusing property names with item collections"
+    ],
+    "takeaway": "Diagnose the evaluated build, not just the visible project file.",
+    "questions": [
+      {
+        "id": "M1.L12.T1.IQ01",
+        "question": "Why are source files not explicitly listed in most SDK projects?",
+        "answer": "Default SDK item globs include eligible files during evaluation."
+      },
+      {
+        "id": "M1.L12.T1.IQ02",
+        "question": "How do you investigate an unexpected effective property?",
+        "answer": "Inspect evaluated values, import order, conditional assignments, global properties and a diagnostic binary log."
+      }
+    ],
+    "quiz": []
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L14.T2",
+  "version": 1,
+  "title": "Compatibility",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected examples not execution-tested; technical review pending.",
+  "introduction": "Library compatibility requires deliberate selection of consumer contracts and, where justified, separate builds for multiple frameworks.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L14.T2.St1",
+      "parent": "M1.L14.T2",
+      "title": "Multi-targeting",
+      "text": "Multi-targeting builds one project independently for each framework in TargetFrameworks.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L14.T2.St1.S1",
+      "parent": "M1.L14.T2.St1",
+      "title": "Mechanism and usage",
+      "text": "An outer build coordinates inner builds, each with its own TargetFramework. Conditional references and source directives can adapt to framework capabilities. NuGet packages may contain separate lib or ref assets for each target.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L14.T2.St1.S2",
+      "parent": "M1.L14.T2.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Public API differences across targets complicate consumer documentation and compatibility. Test behavior for each supported contract; compiling the newest target alone cannot establish compatibility of an older target.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L14.T2.St1.E01",
+      "parent": "M1.L14.T2.St1.S2",
+      "title": "Multi-target a library",
+      "code": "<PropertyGroup>\n  <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>\n</PropertyGroup>\n<ItemGroup Condition=\"'$(TargetFramework)' == 'net10.0'\">\n  <Compile Remove=\"LegacyImplementation.cs\" />\n</ItemGroup>",
+      "output": "Builds two framework-specific variants; the modern target excludes the named legacy source file.",
+      "explanation": "The project must supply compatible implementations for both builds. Use framework conditions only when behavior or API availability requires them.",
+      "language": "text",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L14.T2.St2",
+      "parent": "M1.L14.T2",
+      "title": ".NET Standard",
+      "text": ".NET Standard is a versioned specification of APIs shared by implementing .NET platforms.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L14.T2.St2.S1",
+      "parent": "M1.L14.T2.St2",
+      "title": "Mechanism and usage",
+      "text": "A library targeting netstandard2.0 can be consumed by compatible implementations, including modern .NET. .NET Standard 2.1 is supported by modern .NET but not by .NET Framework. Neither target is itself an executable runtime.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L14.T2.St2.S2",
+      "parent": "M1.L14.T2.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Choosing netstandard2.0 can restrict available APIs and require compatibility implementations. Runtime behavior, native dependencies and platform-specific features still vary. For modern-only applications, a current .NET TFM is usually simpler.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L14.T2.St2.E01",
+      "parent": "M1.L14.T2.St2.S2",
+      "title": "Use a portable API contract",
+      "code": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <TargetFramework>netstandard2.0</TargetFramework>\n    <LangVersion>latest</LangVersion>\n  </PropertyGroup>\n</Project>",
+      "output": "Defines a library project targeting the .NET Standard 2.0 contract.",
+      "explanation": "A newer language version does not add missing runtime APIs. Prefer an explicitly selected supported language version for reproducible builds.",
+      "language": "text",
+      "isFragment": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L14.T2.AR01",
+      "title": "Choosing and maintaining library target frameworks",
+      "overview": "Consumer support determines the necessary contracts. Multi-targeting creates distinct artifacts. Compatibility rules select the best supported asset. Language features can require runtime types absent from older targets. Public API compatibility must be assessed separately from successful compilation.",
+      "details": "Document supported consumer frameworks and remove obsolete targets through an intentional compatibility policy. Prefer common code with narrowly scoped conditional implementations. A modern target can use optimized APIs while an older target preserves functional behavior. Examine the packaged assets rather than relying on a project reference alone, because package consumers may resolve dependencies differently.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Assuming LangVersion supplies modern runtime APIs",
+      "Treating all target-framework builds as identical"
+    ],
+    "takeaway": "Support only justified target contracts and maintain each independently.",
+    "questions": [
+      {
+        "id": "M1.L14.T2.IQ01",
+        "question": "Does multi-targeting create a single assembly that runs everywhere?",
+        "answer": "No. It creates separate build outputs for the selected target frameworks."
+      },
+      {
+        "id": "M1.L14.T2.IQ02",
+        "question": "Why is netstandard2.1 unsuitable for a library that must support .NET Framework?",
+        "answer": ".NET Framework does not implement .NET Standard 2.1."
+      }
+    ],
+    "quiz": []
+  }
+}

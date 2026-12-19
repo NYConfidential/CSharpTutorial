@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.3.6",
+  "contentVersion": "0.3.7",
   "documents": [
     {
       "id": "M1",
@@ -1939,6 +1939,466 @@
           "id": "M1.L11.T2.St2.E01",
           "parent": "M1.L11.T2.St2.S2",
           "title": "Self-contained publish"
+        }
+      ]
+    },
+    {
+      "id": "M1.L12",
+      "path": "modules/M1/lessons/L12/M1.L12.json",
+      "bookmarkIds": [
+        "M1.L12.S1",
+        "M1.L12.S2",
+        "M1.L12.S3"
+      ],
+      "headings": [
+        {
+          "id": "M1.L12.S1",
+          "parent": "M1.L12",
+          "title": "Evaluation and execution",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L12.S2",
+          "parent": "M1.L12",
+          "title": "Dependency graph",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L12.S3",
+          "parent": "M1.L12",
+          "title": "Enterprise boundaries",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L12.T1",
+      "path": "modules/M1/lessons/L12/topics/M1.L12.T1.json",
+      "bookmarkIds": [
+        "M1.L12.T1.St1",
+        "M1.L12.T1.St1.S1",
+        "M1.L12.T1.St1.S2",
+        "M1.L12.T1.St1.E01",
+        "M1.L12.T1.St2",
+        "M1.L12.T1.St2.S1",
+        "M1.L12.T1.St2.S2",
+        "M1.L12.T1.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M1.L12.T1.St1",
+          "parent": "M1.L12.T1",
+          "title": "SDK-style project files",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L12.T1.St1.S1",
+          "parent": "M1.L12.T1.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L12.T1.St1.S2",
+          "parent": "M1.L12.T1.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L12.T1.St2",
+          "parent": "M1.L12.T1",
+          "title": "Build properties",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L12.T1.St2.S1",
+          "parent": "M1.L12.T1.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L12.T1.St2.S2",
+          "parent": "M1.L12.T1.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L12.T1.St1.E01",
+          "parent": "M1.L12.T1.St1.S2",
+          "title": "Minimal executable project"
+        },
+        {
+          "id": "M1.L12.T1.St2.E01",
+          "parent": "M1.L12.T1.St2.S2",
+          "title": "Inspect effective properties"
+        }
+      ]
+    },
+    {
+      "id": "M1.L12.T2",
+      "path": "modules/M1/lessons/L12/topics/M1.L12.T2.json",
+      "bookmarkIds": [
+        "M1.L12.T2.St1",
+        "M1.L12.T2.St1.S1",
+        "M1.L12.T2.St1.S2",
+        "M1.L12.T2.St1.E01",
+        "M1.L12.T2.St2",
+        "M1.L12.T2.St2.S1",
+        "M1.L12.T2.St2.S2",
+        "M1.L12.T2.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M1.L12.T2.St1",
+          "parent": "M1.L12.T2",
+          "title": "Project references",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L12.T2.St1.S1",
+          "parent": "M1.L12.T2.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L12.T2.St1.S2",
+          "parent": "M1.L12.T2.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L12.T2.St2",
+          "parent": "M1.L12.T2",
+          "title": "Package references",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L12.T2.St2.S1",
+          "parent": "M1.L12.T2.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L12.T2.St2.S2",
+          "parent": "M1.L12.T2.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L12.T2.St1.E01",
+          "parent": "M1.L12.T2.St1.S2",
+          "title": "Reference a domain library"
+        },
+        {
+          "id": "M1.L12.T2.St2.E01",
+          "parent": "M1.L12.T2.St2.S2",
+          "title": "Reference a build-time analyzer"
+        }
+      ]
+    },
+    {
+      "id": "M1.L13",
+      "path": "modules/M1/lessons/L13/M1.L13.json",
+      "bookmarkIds": [
+        "M1.L13.S1",
+        "M1.L13.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L13.S1",
+          "parent": "M1.L13",
+          "title": "Resolution",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L13.S2",
+          "parent": "M1.L13",
+          "title": "Reproducibility and security",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L13.T1",
+      "path": "modules/M1/lessons/L13/topics/M1.L13.T1.json",
+      "bookmarkIds": [
+        "M1.L13.T1.St1",
+        "M1.L13.T1.St1.S1",
+        "M1.L13.T1.St1.S2",
+        "M1.L13.T1.St1.E01",
+        "M1.L13.T1.St2",
+        "M1.L13.T1.St2.S1",
+        "M1.L13.T1.St2.S2",
+        "M1.L13.T1.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M1.L13.T1.St1",
+          "parent": "M1.L13.T1",
+          "title": "Restore and resolution",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L13.T1.St1.S1",
+          "parent": "M1.L13.T1.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L13.T1.St1.S2",
+          "parent": "M1.L13.T1.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L13.T1.St2",
+          "parent": "M1.L13.T1",
+          "title": "Transitive dependencies",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L13.T1.St2.S1",
+          "parent": "M1.L13.T1.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L13.T1.St2.S2",
+          "parent": "M1.L13.T1.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L13.T1.St1.E01",
+          "parent": "M1.L13.T1.St1.S2",
+          "title": "Restore without relying on the HTTP cache"
+        },
+        {
+          "id": "M1.L13.T1.St2.E01",
+          "parent": "M1.L13.T1.St2.S2",
+          "title": "Inspect dependency closure"
+        }
+      ]
+    },
+    {
+      "id": "M1.L13.T2",
+      "path": "modules/M1/lessons/L13/topics/M1.L13.T2.json",
+      "bookmarkIds": [
+        "M1.L13.T2.St1",
+        "M1.L13.T2.St1.S1",
+        "M1.L13.T2.St1.S2",
+        "M1.L13.T2.St1.E01",
+        "M1.L13.T2.St2",
+        "M1.L13.T2.St2.S1",
+        "M1.L13.T2.St2.S2",
+        "M1.L13.T2.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M1.L13.T2.St1",
+          "parent": "M1.L13.T2",
+          "title": "Lock files",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L13.T2.St1.S1",
+          "parent": "M1.L13.T2.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L13.T2.St1.S2",
+          "parent": "M1.L13.T2.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L13.T2.St2",
+          "parent": "M1.L13.T2",
+          "title": "Package security",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L13.T2.St2.S1",
+          "parent": "M1.L13.T2.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L13.T2.St2.S2",
+          "parent": "M1.L13.T2.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L13.T2.St1.E01",
+          "parent": "M1.L13.T2.St1.S2",
+          "title": "Enable locked restore"
+        },
+        {
+          "id": "M1.L13.T2.St2.E01",
+          "parent": "M1.L13.T2.St2.S2",
+          "title": "Audit dependency closure"
+        }
+      ]
+    },
+    {
+      "id": "M1.L14",
+      "path": "modules/M1/lessons/L14/M1.L14.json",
+      "bookmarkIds": [
+        "M1.L14.S1",
+        "M1.L14.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L14.S1",
+          "parent": "M1.L14",
+          "title": "API and platform dimensions",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L14.S2",
+          "parent": "M1.L14",
+          "title": "Compatibility strategy",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L14.T1",
+      "path": "modules/M1/lessons/L14/topics/M1.L14.T1.json",
+      "bookmarkIds": [
+        "M1.L14.T1.St1",
+        "M1.L14.T1.St1.S1",
+        "M1.L14.T1.St1.S2",
+        "M1.L14.T1.St1.E01",
+        "M1.L14.T1.St2",
+        "M1.L14.T1.St2.S1",
+        "M1.L14.T1.St2.S2",
+        "M1.L14.T1.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M1.L14.T1.St1",
+          "parent": "M1.L14.T1",
+          "title": "Target framework monikers",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L14.T1.St1.S1",
+          "parent": "M1.L14.T1.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L14.T1.St1.S2",
+          "parent": "M1.L14.T1.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L14.T1.St2",
+          "parent": "M1.L14.T1",
+          "title": "Runtime identifiers",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L14.T1.St2.S1",
+          "parent": "M1.L14.T1.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L14.T1.St2.S2",
+          "parent": "M1.L14.T1.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L14.T1.St1.E01",
+          "parent": "M1.L14.T1.St1.S2",
+          "title": "Declare framework target"
+        },
+        {
+          "id": "M1.L14.T1.St2.E01",
+          "parent": "M1.L14.T1.St2.S2",
+          "title": "Publish for Linux ARM64"
+        }
+      ]
+    },
+    {
+      "id": "M1.L14.T2",
+      "path": "modules/M1/lessons/L14/topics/M1.L14.T2.json",
+      "bookmarkIds": [
+        "M1.L14.T2.St1",
+        "M1.L14.T2.St1.S1",
+        "M1.L14.T2.St1.S2",
+        "M1.L14.T2.St1.E01",
+        "M1.L14.T2.St2",
+        "M1.L14.T2.St2.S1",
+        "M1.L14.T2.St2.S2",
+        "M1.L14.T2.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M1.L14.T2.St1",
+          "parent": "M1.L14.T2",
+          "title": "Multi-targeting",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L14.T2.St1.S1",
+          "parent": "M1.L14.T2.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L14.T2.St1.S2",
+          "parent": "M1.L14.T2.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L14.T2.St2",
+          "parent": "M1.L14.T2",
+          "title": ".NET Standard",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L14.T2.St2.S1",
+          "parent": "M1.L14.T2.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L14.T2.St2.S2",
+          "parent": "M1.L14.T2.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L14.T2.St1.E01",
+          "parent": "M1.L14.T2.St1.S2",
+          "title": "Multi-target a library"
+        },
+        {
+          "id": "M1.L14.T2.St2.E01",
+          "parent": "M1.L14.T2.St2.S2",
+          "title": "Use a portable API contract"
         }
       ]
     },
