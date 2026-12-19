@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L1.T1",
+  "version": 1,
+  "title": "Platform fundamentals",
+  "status": "draft",
+  "provenance": "Authored for C# 14 and .NET 10; expected outputs are not execution-tested. Technical and A037 acceptance review pending.",
+  "introduction": "The .NET platform separates source-language semantics from execution and reusable runtime contracts. This topic establishes the layers that later lessons examine in depth.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L1.T1.St1",
+      "parent": "M1.L1.T1",
+      "level": "Subtopic",
+      "title": "What is .NET?",
+      "text": ".NET is a developer platform for building, running and distributing applications. It includes managed runtimes, libraries, compilers, SDK tooling and application frameworks."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T1.St1.S1",
+      "parent": "M1.L1.T1.St1",
+      "level": "Section",
+      "title": "Language, platform and runtime",
+      "text": "The C# compiler is responsible for syntax, binding, type checking and language lowering. An ordinary compilation emits an assembly with CIL and metadata; the runtime interprets its metadata and executes native code generated from the method bodies. A runtime can also execute code produced by another CLI language. Libraries are consumed through their public contracts, independent of the source language that implemented them. This distinction explains why C# syntax alone cannot establish OS support or API availability."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L1.T1.St1.E01",
+      "parent": "M1.L1.T1.St1.S1",
+      "title": "C# alias and runtime type",
+      "code": "using System;\n\nint number = 42;\nConsole.WriteLine(typeof(int) == typeof(System.Int32)); // True\nConsole.WriteLine(number.GetType().FullName); // System.Int32",
+      "output": "True\nSystem.Int32",
+      "explanation": "The C# keyword int denotes System.Int32; the runtime type is the same. GetType on a value type may involve boxing, subject to runtime optimization.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T1.St1.S2",
+      "parent": "M1.L1.T1.St1",
+      "level": "Section",
+      "title": "Managed platform boundaries",
+      "text": "Managed execution supplies automatic memory reclamation, type metadata and structured exception handling, but not automatic disposal of every resource. Files, sockets and native handles have independent lifetimes. The platform also permits native interoperation; code executing outside managed contracts may violate memory safety. .NET is not an operating system and does not replace OS scheduling, virtual memory or networking. For production deployment identify the application framework, target framework, runtime and external native requirements."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L1.T1.St1.E02",
+      "parent": "M1.L1.T1.St1.S2",
+      "title": "Assembly versus runtime type",
+      "code": "using System;\n\nConsole.WriteLine(typeof(string).IsClass); // True\nConsole.WriteLine(typeof(int).IsValueType); // True\nConsole.WriteLine(typeof(string).Assembly == typeof(int).Assembly); // True",
+      "output": "True\nTrue\nTrue",
+      "explanation": "In modern .NET both types are defined in System.Private.CoreLib. The assembly name is an implementation detail; public code should rely on type contracts rather than internal assembly naming.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T1.St2",
+      "parent": "M1.L1.T1",
+      "level": "Subtopic",
+      "title": ".NET platform components",
+      "text": "The major platform components cooperate but have different responsibilities: language compilers, assembly format, runtime, libraries, SDK and application frameworks."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T1.St2.S1",
+      "parent": "M1.L1.T1.St2",
+      "level": "Section",
+      "title": "Component responsibilities",
+      "text": "The SDK selects a compiler and MSBuild targets, restores packages and invokes compilation. Reference assemblies define available API signatures at build time; implementation assemblies supply executable bodies at runtime. The runtime and its host resolve dependencies, load metadata and execute methods. The BCL supplies shared abstractions such as strings, collections, streams and tasks. Frameworks compose them into web hosting, desktop UI or mobile application infrastructure. Distinguish the runtime host from the managed application entry point."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L1.T1.St2.E01",
+      "parent": "M1.L1.T1.St2.S1",
+      "title": "Library API and type metadata",
+      "code": "using System;\nusing System.Collections.Generic;\n\nList<int> numbers = new List<int> { 1, 2, 3 };\nConsole.WriteLine(numbers.Count); // 3\nConsole.WriteLine(typeof(List<int>).IsGenericType); // True",
+      "output": "3\nTrue",
+      "explanation": "List<T> is a library-defined generic type represented by runtime metadata. Count is an ordinary API contract, not a C# language primitive.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T1.St2.S2",
+      "parent": "M1.L1.T1.St2",
+      "level": "Section",
+      "title": "Build and execution artifacts",
+      "text": "A typical SDK-style console application produces a managed DLL, a dependency manifest (.deps.json), runtime configuration (.runtimeconfig.json) and optionally a native apphost. PDB files support debugging. The SDK and publishing mode determine which additional artifacts are emitted. The .deps.json and runtime configuration guide host resolution; they are not source code or the assembly manifest itself. The executable architecture and installed runtime must match the deployment strategy."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L1.T1.St2.E02",
+      "parent": "M1.L1.T1.St2.S2",
+      "title": "Inspect the toolchain",
+      "code": "dotnet --list-sdks\ndotnet --list-runtimes",
+      "output": "Lists SDK installations and shared runtime installations; exact versions and paths depend on the machine.",
+      "explanation": "Run in a terminal. A runtime-only machine may have no SDKs, yet can execute compatible framework-dependent applications.",
+      "language": "text",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T1.St3",
+      "parent": "M1.L1.T1",
+      "level": "Subtopic",
+      "title": "Supported programming languages",
+      "text": "C#, F# and Visual Basic are major .NET languages. Their language-specific constructs can lower to the common assembly format, allowing interoperability when exposed contracts are compatible."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T1.St3.S1",
+      "parent": "M1.L1.T1.St3",
+      "level": "Section",
+      "title": "Common contracts and language-specific semantics",
+      "text": "C# is a general-purpose statically typed language; F# emphasizes functional programming and algebraic modeling; Visual Basic is a statically typed language with its own syntax and binding rules. They can consume shared CLI types and libraries. Language-specific features such as optional parameters, discriminated unions or by-reference restrictions do not necessarily have equivalent source syntax in all consumers. Public contracts should use broadly accessible representations; CLS is a useful baseline but not a guarantee of ergonomic API design."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L1.T1.St3.E01",
+      "parent": "M1.L1.T1.St3.S1",
+      "title": "Shared CLI contract",
+      "code": "using System;\n\nConsole.WriteLine(Greet(\"Ada\")); // Hello, Ada\nstatic string Greet(string name) => $\"Hello, {name}\";",
+      "output": "Hello, Ada",
+      "explanation": "The method signature uses System.String and can be represented in CLI metadata. A public library version could be called from another .NET language.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T1.St3.S2",
+      "parent": "M1.L1.T1.St3",
+      "level": "Section",
+      "title": "Interoperability at assembly boundaries",
+      "text": "A library may use language-specific features internally while exposing ordinary public types. Consumers compile against metadata, not the producer's source files. A language compiler may reject an otherwise valid CLI construct or require a different calling syntax. Public API designers should consider unsigned integers, case-sensitive names, byref-like types and overload ambiguity. Test consumption from the actual supported languages rather than assuming successful compilation of the producer establishes compatibility."
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L1.T1.AR01",
+      "title": "Reference versus implementation assemblies",
+      "overview": "The build compiler needs a contract, not the complete runtime implementation. Reference assemblies describe the API surface. Implementation assemblies carry executable bodies. The SDK selects reference packs based on the target framework. Runtime resolution is a separate stage with separate failure modes.",
+      "details": "Compiling against reference assemblies makes the available API surface explicit and independent of the machine's arbitrary installed implementation files. At execution, the host locates runtime and implementation assets compatible with the application's configuration and dependency information. A successful compile therefore does not prove that every runtime dependency can load or that an API is supported on the deployment operating system. A package can include separate compile and runtime assets, including RID-specific native libraries. Reference assemblies are not intended to be executed. Investigate missing methods, assembly load failures and platform exceptions by comparing the chosen compile-time contract with the resolved runtime assets. Official documentation: https://learn.microsoft.com/dotnet/standard/assembly/reference-assemblies",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "A runtime installation is not necessarily an SDK installation.",
+      "A successful compile does not prove successful deployment.",
+      "Managed execution is not automatic deterministic resource disposal."
+    ],
+    "takeaway": "Treat language, metadata, runtime, library and build-tool layers as distinct contracts.",
+    "questions": [
+      {
+        "id": "M1.L1.T1.IQ01",
+        "question": "What is .NET rather than C#?",
+        "answer": "A runtime, libraries, tools and frameworks; C# is one language targeting the platform. Their versions and features are not interchangeable."
+      },
+      {
+        "id": "M1.L1.T1.IQ02",
+        "question": "What is the difference between reference and implementation assemblies?",
+        "answer": "Reference assemblies provide compile-time contracts; implementation assemblies provide executable behavior. Asset selection and runtime resolution must be compatible."
+      },
+      {
+        "id": "M1.L1.T1.IQ03",
+        "question": "Why can languages interoperate?",
+        "answer": "They encode compatible type/member contracts in shared metadata and use a common runtime. Language-specific restrictions and CLS considerations still apply."
+      },
+      {
+        "id": "M1.L1.T1.IQ04",
+        "question": "Does managed execution guarantee resource cleanup?",
+        "answer": "No. GC manages unreachable managed memory; deterministic disposal and native ownership are separate responsibilities."
+      }
+    ],
+    "quiz": []
+  }
+}

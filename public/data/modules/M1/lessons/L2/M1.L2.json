@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L2",
+  "version": 1,
+  "title": ".NET Framework vs. .NET Core vs. modern .NET",
+  "status": "draft",
+  "provenance": "Authored for C# 14 and .NET 10; expected outputs are not execution-tested. Technical and A037 acceptance review pending.",
+  "introduction": "The original Windows .NET Framework, cross-platform .NET Core and unified modern .NET belong to related but distinct product generations. Migration requires compatibility analysis rather than simply changing a project property.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L2.S1",
+      "parent": "M1.L2",
+      "level": "Section",
+      "title": "Platform evolution",
+      "text": "The Windows-only .NET Framework remains relevant to legacy enterprise systems, especially those relying on System.Web or Framework-specific libraries. .NET Core introduced a cross-platform, side-by-side, open-source platform and modular deployment. From .NET 5 onward, the modern product name is .NET; .NET 10 is the baseline of this course. The shared ancestry does not imply binary compatibility with every Framework feature."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.S2",
+      "parent": "M1.L2",
+      "level": "Section",
+      "title": "Compatibility and lifecycle",
+      "text": "An application can compile against a target framework while depending on an API that is only implemented on a particular operating system. Migration examines project files, APIs, packages, native libraries and hosting behavior. LTS and STS describe support policies, not language feature sets. Teams should select supported versions, patch regularly and plan upgrades before end of support."
+    }
+  ],
+  "references": [],
+  "interview": {
+    "traps": [
+      "Modern .NET is not a drop-in replacement for System.Web applications.",
+      "The existence of a NuGet package does not prove runtime compatibility.",
+      "LTS does not remove the need to install security updates."
+    ],
+    "takeaway": "Treat runtime upgrades as managed compatibility and lifecycle decisions.",
+    "questions": [
+      {
+        "id": "M1.L2.IQ01",
+        "question": "Why is migration more than recompilation?",
+        "answer": "Hosting models, unavailable APIs, native dependencies, runtime binding and configuration may differ. Build and test against supported targets, including deployment and operational behaviors."
+      },
+      {
+        "id": "M1.L2.IQ02",
+        "question": "What distinguishes modern .NET from .NET Framework?",
+        "answer": "Modern .NET is cross-platform with side-by-side runtime deployment, current SDK tooling and a different support lifecycle. Framework remains Windows-specific and follows its applicable Windows/component support policy."
+      },
+      {
+        "id": "M1.L2.IQ03",
+        "question": "Does LTS mean no breaking changes?",
+        "answer": "No. It describes the support period for a release. Application and library compatibility still needs testing; security patches must be installed."
+      },
+      {
+        "id": "M1.L2.IQ04",
+        "question": "How do you choose a runtime version for a service?",
+        "answer": "Select a currently supported release, evaluate dependency and host support, align upgrades with maintenance capacity, and keep security servicing current."
+      }
+    ],
+    "quiz": []
+  }
+}

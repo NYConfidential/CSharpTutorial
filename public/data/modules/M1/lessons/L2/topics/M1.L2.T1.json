@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L2.T1",
+  "version": 1,
+  "title": "Platform evolution",
+  "status": "draft",
+  "provenance": "Authored for C# 14 and .NET 10; expected outputs are not execution-tested. Technical and A037 acceptance review pending.",
+  "introduction": "The evolution from .NET Framework to .NET Core and unified .NET changed deployment, platform support and application hosting. It did not replace every legacy API with a binary-compatible equivalent.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L2.T1.St1",
+      "parent": "M1.L2.T1",
+      "level": "Subtopic",
+      "title": ".NET Framework",
+      "text": ".NET Framework is the original Windows-focused .NET product line. Its runtime and framework libraries support many existing desktop and enterprise applications."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T1.St1.S1",
+      "parent": "M1.L2.T1.St1",
+      "level": "Section",
+      "title": "Legacy architecture and servicing",
+      "text": "Framework 4.x is installed as a Windows component or redistributable depending on the OS version. Its servicing model differs from modern side-by-side .NET installations; 4.x updates are in-place within that family. Classic ASP.NET uses System.Web and integrates with IIS. WCF server, remoting and AppDomain patterns have compatibility constraints in modern .NET. Existing supported Framework systems may remain appropriate while migration is evaluated."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L2.T1.St1.E01",
+      "parent": "M1.L2.T1.St1.S1",
+      "title": "Framework project target",
+      "code": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <TargetFramework>net48</TargetFramework>\n  </PropertyGroup>\n</Project>",
+      "output": "Targets the .NET Framework 4.8 API contract; build requires suitable reference assemblies.",
+      "explanation": "Illustrative SDK-style project fragment, not an executable program. Existing Framework applications may use older project formats.",
+      "language": "text",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T1.St1.S2",
+      "parent": "M1.L2.T1.St1",
+      "level": "Section",
+      "title": "Migration boundaries",
+      "text": "Inventory target frameworks, package versions, System.Web dependencies, Windows-only APIs, COM and native libraries. Moving a library to a compatible target can be incremental; replacing a classic ASP.NET host with ASP.NET Core is architectural work. AppDomain isolation, remoting and configuration behavior cannot be assumed interchangeable. Establish behavioral tests before changing the runtime and verify production-like authentication, serialization and integration."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T1.St2",
+      "parent": "M1.L2.T1",
+      "level": "Subtopic",
+      "title": ".NET Core",
+      "text": ".NET Core introduced a cross-platform, modular platform with side-by-side runtimes and a modern SDK-style development workflow."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T1.St2.S1",
+      "parent": "M1.L2.T1.St2",
+      "level": "Section",
+      "title": "Cross-platform and side-by-side model",
+      "text": "A framework-dependent .NET Core app uses a compatible installed shared runtime. The host resolves runtime requirements based on configuration and roll-forward policies. Self-contained publish carries runtime components. The SDK-style project model simplifies conventional file inclusion and PackageReference restore. The initial product supported a smaller API surface than .NET Framework and expanded over time. .NET Core 1.x–3.1 are historical releases, not the current deployment baseline."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L2.T1.St2.E01",
+      "parent": "M1.L2.T1.St2.S1",
+      "title": "Inspect installed runtimes",
+      "code": "dotnet --list-runtimes",
+      "output": "Displays installed shared frameworks with versions and installation paths.",
+      "explanation": "This command reports installed runtimes; it does not prove an arbitrary application can run without matching its runtime configuration.",
+      "language": "text",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T1.St2.S2",
+      "parent": "M1.L2.T1.St2",
+      "level": "Section",
+      "title": "Breaking changes and hosting",
+      "text": "ASP.NET Core uses a middleware pipeline and generic hosting rather than System.Web's request lifecycle. Configuration, dependency injection and logging are explicit composable services. A migration should map actual behavior, including HTTP module/filter ordering, session state, authentication and application lifetime. Changing a TFM does not automatically port the hosting architecture."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T1.St3",
+      "parent": "M1.L2.T1",
+      "level": "Subtopic",
+      "title": "Modern .NET",
+      "text": "Modern .NET unifies the successor product line from .NET 5 onward; this course targets .NET 10 and C# 14."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T1.St3.S1",
+      "parent": "M1.L2.T1.St3",
+      "level": "Section",
+      "title": "Unified platform and explicit targets",
+      "text": "Modern .NET shares libraries and SDK conventions across supported workloads. A TFM such as net10.0 identifies a modern API surface, while net10.0-windows adds platform-specific targeting. The C# language version is normally selected by SDK/TFM defaults and may be configured explicitly within supported combinations. Runtime features, library APIs and compiler features have separate requirements."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L2.T1.St3.E01",
+      "parent": "M1.L2.T1.St3.S1",
+      "title": "Modern console project",
+      "code": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n    <TargetFramework>net10.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n  </PropertyGroup>\n</Project>",
+      "output": "Builds an executable project against the .NET 10 target framework when a suitable SDK is installed.",
+      "explanation": "A complete minimal SDK-style project file; Program.cs supplies the entry point.",
+      "language": "text",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T1.St3.S2",
+      "parent": "M1.L2.T1.St3",
+      "level": "Section",
+      "title": "Version inspection and deployment",
+      "text": "Environment.Version reports the runtime version, not the SDK version that built the app. RuntimeInformation.FrameworkDescription provides a human-readable runtime description. For builds, inspect dotnet --version and global.json; for deployment, inspect the actual runtime and application's .runtimeconfig.json. A supported runtime release still needs current servicing updates."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L2.T1.St3.E02",
+      "parent": "M1.L2.T1.St3.S2",
+      "title": "Runtime version versus application version",
+      "code": "using System;\n\nConsole.WriteLine(Environment.Version.Major > 0); // True\nConsole.WriteLine(typeof(Program).Assembly.GetName().Version is not null); // True",
+      "output": "True\nTrue",
+      "explanation": "The runtime and assembly each expose version information with different meanings. Concrete version values are intentionally not hard-coded.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L2.T1.AR01",
+      "title": "Migration without a big-bang rewrite",
+      "overview": "A runtime upgrade is not always an API-compatible migration. Separate portable libraries from host-specific infrastructure. Introduce tests around existing behavior before replacing dependencies. Migrate in independently verifiable increments. Retain rollback and security servicing plans.",
+      "details": "Start with dependency and platform inventories. Classify libraries into portable, replaceable and legacy-only groups, and identify unavailable hosting features. Extract business logic behind stable interfaces; migrate shared libraries before replacing the hosting layer when that reduces risk. Build integration tests for serialization, authentication, transaction boundaries, configuration and external dependencies. Modernize deployment and diagnostics with the new host rather than copying every legacy assumption. Maintain a supported legacy environment until production behavior and operational rollback are verified. Official migration guidance: https://learn.microsoft.com/dotnet/core/porting/",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "A net48 project cannot automatically use net10.0-only APIs.",
+      "Changing TargetFramework does not port System.Web.",
+      "Environment.Version is not the build SDK version."
+    ],
+    "takeaway": "Migrate by compatibility and behavioral evidence, not by version-number substitution.",
+    "questions": [
+      {
+        "id": "M1.L2.T1.IQ01",
+        "question": "Why does Framework-to-modern migration differ from a normal package upgrade?",
+        "answer": "The runtime and application framework can change together, including configuration, loading and hosting contracts. Some APIs have no drop-in replacement."
+      },
+      {
+        "id": "M1.L2.T1.IQ02",
+        "question": "What changed with .NET Core?",
+        "answer": "Cross-platform runtime support, modular shared frameworks, side-by-side deployment, SDK tooling and a new web hosting model."
+      },
+      {
+        "id": "M1.L2.T1.IQ03",
+        "question": "What does .NET 5 signify?",
+        "answer": "The modern unified product naming following .NET Core; it does not mean that all Framework APIs became available."
+      },
+      {
+        "id": "M1.L2.T1.IQ04",
+        "question": "How do you identify the deployed runtime?",
+        "answer": "Inspect runtime diagnostics and configuration in the actual process, not just the SDK version on the build machine."
+      }
+    ],
+    "quiz": []
+  }
+}

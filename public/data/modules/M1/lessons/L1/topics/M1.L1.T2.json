@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L1.T2",
+  "version": 1,
+  "title": "Application ecosystem",
+  "status": "draft",
+  "provenance": "Authored for C# 14 and .NET 10; expected outputs are not execution-tested. Technical and A037 acceptance review pending.",
+  "introduction": "The same base platform supports several application models. Actual portability depends on the complete stack and deployment target.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L1.T2.St1",
+      "parent": "M1.L1.T2",
+      "level": "Subtopic",
+      "title": "Application frameworks",
+      "text": "Application frameworks provide specialized hosting and programming models on top of the common platform."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T2.St1.S1",
+      "parent": "M1.L1.T2.St1",
+      "level": "Section",
+      "title": "Framework selection",
+      "text": "ASP.NET Core supplies HTTP middleware, dependency injection, configuration and hosting for web applications and APIs. Worker services use the generic host for long-running processes. Windows Forms and WPF are Windows desktop frameworks; .NET MAUI targets supported Android, iOS, macOS via Mac Catalyst and Windows configurations. A console application uses a lightweight entry point and can also adopt generic hosting. Choose a framework based on operational environment and application requirements, not on the presence of the C# language."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L1.T2.St1.E01",
+      "parent": "M1.L1.T2.St1.S1",
+      "title": "Host-independent domain logic",
+      "code": "using System;\n\nInvoice invoice = new Invoice(3, 20m);\nConsole.WriteLine(invoice.Total == 60m); // True\npublic sealed record Invoice(int Quantity, decimal UnitPrice)\n{\n    public decimal Total => Quantity * UnitPrice;\n}",
+      "output": "True",
+      "explanation": "The domain type does not depend on a web or UI framework. A host can call it through its public contract.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T2.St1.S2",
+      "parent": "M1.L1.T2.St1",
+      "level": "Section",
+      "title": "Framework boundaries and dependency direction",
+      "text": "Keep business rules independent of transport and UI types. An HTTP endpoint converts requests to domain inputs; a desktop screen binds presentation state; a worker consumes messages. The application layer coordinates use cases and infrastructure provides implementations of external dependencies. Shared domain libraries should not reference the host unless they deliberately expose host-specific functionality. This separation supports unit testing and migration without forcing every component into an artificial abstraction."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T2.St2",
+      "parent": "M1.L1.T2",
+      "level": "Subtopic",
+      "title": "Cross-platform architecture",
+      "text": "Cross-platform architecture combines portable managed APIs with platform-specific runtime implementations, OS services and native dependencies."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T2.St2.S1",
+      "parent": "M1.L1.T2.St2",
+      "level": "Section",
+      "title": "Platform-specific behavior",
+      "text": "A portable target framework is a compile-time contract, not a promise that every API behaves identically on every OS. File names, paths, permissions, case sensitivity, environment variables and native libraries vary. OperatingSystem guards can express platform-specific branches and inform platform-compatibility analysis. Prefer portable abstractions where practical; isolate OS-specific behavior and verify deployment in the actual environment."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L1.T2.St2.E01",
+      "parent": "M1.L1.T2.St2.S1",
+      "title": "Portable path construction",
+      "code": "using System;\nusing System.IO;\n\nstring path = Path.Combine(\"data\", \"lesson.json\");\nConsole.WriteLine(Path.GetFileName(path)); // lesson.json\nConsole.WriteLine(Path.GetExtension(path)); // .json",
+      "output": "lesson.json\n.json",
+      "explanation": "Path.Combine uses platform-aware separators. The final name and extension are deterministic for this input; the complete path text may differ.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T2.St2.S2",
+      "parent": "M1.L1.T2.St2",
+      "level": "Section",
+      "title": "Target-specific assets",
+      "text": "A target framework controls available reference APIs. A runtime identifier selects platform and architecture-specific assets for publish and restore. A library may include native binaries per RID, and a deployment can fail even when managed compilation succeeds. Containers package userspace and application dependencies but do not magically change the host CPU architecture. Test on actual supported platforms; avoid hard-coded drive letters or path separators."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T2.St3",
+      "parent": "M1.L1.T2",
+      "level": "Subtopic",
+      "title": ".NET implementations",
+      "text": "CoreCLR and Mono are implementations used in the .NET ecosystem; the legacy .NET Framework runtime is a distinct Windows product line."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T2.St3.S1",
+      "parent": "M1.L1.T2.St3",
+      "level": "Section",
+      "title": "Runtime implementations",
+      "text": "CoreCLR is the primary runtime for modern server and desktop .NET workloads. Mono is used in supported mobile and WebAssembly scenarios, with interpreter and ahead-of-time strategies depending on the platform. Native AOT is a publishing model that generates a native executable with the required runtime support; it is not a separate source language. Runtime-specific implementation details such as JIT optimizations and GC behavior are not universal CLI guarantees."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L1.T2.St3.E01",
+      "parent": "M1.L1.T2.St3.S1",
+      "title": "Observe the actual execution environment",
+      "code": "using System;\nusing System.Runtime.InteropServices;\n\nConsole.WriteLine(!string.IsNullOrWhiteSpace(RuntimeInformation.FrameworkDescription)); // True\nConsole.WriteLine(Enum.IsDefined(RuntimeInformation.ProcessArchitecture)); // True",
+      "output": "True\nTrue",
+      "explanation": "FrameworkDescription and ProcessArchitecture expose host details; concrete values vary by deployment. The example prints stable predicates instead of inventing machine-specific output.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.T2.St3.S2",
+      "parent": "M1.L1.T2.St3",
+      "level": "Section",
+      "title": "Choosing a supported runtime",
+      "text": "Choose a supported framework and publishing model based on OS, architecture, hosting environment, dynamic-code requirements and startup constraints. Mobile platforms can restrict JIT compilation. Native AOT requires compatible trimming and dynamic behavior. Benchmark startup and throughput separately; avoid extrapolating one runtime implementation's allocation or code generation behavior to another."
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L1.T2.AR01",
+      "title": "Portability boundaries",
+      "overview": "A portable business library can be reused across many hosts. Its dependencies may introduce narrower support. Native assets and file-system behavior can differ. Platform analyzers help detect some incompatible calls. Runtime testing remains necessary.",
+      "details": "Separate the platform-neutral core from integration adapters. Define the supported target framework and OS matrix, review package assets and run integration tests on representative platforms. A compile-time guard cannot prove that a native library is deployed with the correct ABI or that a service account has adequate file permissions. Runtime checks are useful for intentional platform specialization but should not hide unsupported deployments. In a web service, test the same Linux container image and CPU architecture used in production. For desktop and mobile clients, validate the applicable framework's supported platforms. Official documentation: https://learn.microsoft.com/dotnet/standard/analyzers/platform-compat-analyzer",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Windows desktop frameworks are not portable merely because modern .NET is.",
+      "A container does not eliminate architecture dependencies.",
+      "Runtime diagnostics are not compile-time API contracts."
+    ],
+    "takeaway": "Select the whole application stack and verify every claimed deployment target.",
+    "questions": [
+      {
+        "id": "M1.L1.T2.IQ01",
+        "question": "Why separate domain logic from ASP.NET Core?",
+        "answer": "It reduces host-specific coupling and lets HTTP, worker or test hosts reuse the same application contracts."
+      },
+      {
+        "id": "M1.L1.T2.IQ02",
+        "question": "Does net10.0 ensure platform independence?",
+        "answer": "No. Platform-specific APIs, native binaries and OS behavior can constrain actual execution. Analyzers and platform tests are necessary."
+      },
+      {
+        "id": "M1.L1.T2.IQ03",
+        "question": "How do CoreCLR and Mono differ?",
+        "answer": "They are runtime implementations with different supported scenarios and code generation strategies. Do not assume all optimizations and internal layouts are identical."
+      },
+      {
+        "id": "M1.L1.T2.IQ04",
+        "question": "Why distinguish TFM and RID?",
+        "answer": "TFM establishes compile-time API compatibility; RID selects target-specific runtime/native assets. Both influence publishing."
+      }
+    ],
+    "quiz": []
+  }
+}

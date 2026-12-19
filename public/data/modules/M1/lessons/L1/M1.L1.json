@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L1",
+  "version": 1,
+  "title": "The .NET ecosystem",
+  "status": "draft",
+  "provenance": "Authored for C# 14 and .NET 10; expected outputs are not execution-tested. Technical and A037 acceptance review pending.",
+  "introduction": "The ecosystem combines languages, shared libraries, managed runtimes, tooling and application frameworks. Understanding these boundaries prevents confusion between language versions, runtime versions and platform-specific dependencies.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L1.S1",
+      "parent": "M1.L1",
+      "level": "Section",
+      "title": "Platform fundamentals",
+      "text": "A compiler turns C#, F# or Visual Basic source into CLI-compatible assemblies. Metadata describes types and members; CIL describes method bodies. A managed runtime executes the program, while BCL APIs supply fundamental functionality. The SDK orchestrates builds, restores and publishes. These layers evolve independently but must be compatible."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L1.S2",
+      "parent": "M1.L1",
+      "level": "Section",
+      "title": "Application ecosystem",
+      "text": "ASP.NET Core supports HTTP applications and services; WPF and Windows Forms support Windows desktop applications; .NET MAUI targets supported mobile and desktop platforms. Shared libraries can often be reused across these hosts. CoreCLR and Mono are runtime implementations with different deployment characteristics. An application's effective portability is constrained by its framework, operating-system APIs and native dependencies, not merely its language."
+    }
+  ],
+  "references": [],
+  "interview": {
+    "traps": [
+      "A compiler is not the runtime.",
+      "Cross-platform .NET does not make WPF cross-platform.",
+      "C# language version and target framework are related defaults, not identical concepts."
+    ],
+    "takeaway": "Identify the layer responsible for a feature before selecting or troubleshooting it.",
+    "questions": [
+      {
+        "id": "M1.L1.IQ01",
+        "question": "What does a compiler produce?",
+        "answer": "For ordinary managed compilation, an assembly with metadata and CIL, optionally accompanied by debugging information. Publishing can subsequently transform code and add native artifacts."
+      },
+      {
+        "id": "M1.L1.IQ02",
+        "question": "Why might two .NET apps have different OS support?",
+        "answer": "They may target different frameworks, consume platform-specific APIs or ship native dependencies compiled for different operating systems and architectures."
+      },
+      {
+        "id": "M1.L1.IQ03",
+        "question": "Why can C# and F# libraries interoperate?",
+        "answer": "Both can represent compatible contracts in CLI metadata and use the common runtime type system; CLS compliance helps consumers in different languages."
+      },
+      {
+        "id": "M1.L1.IQ04",
+        "question": "What belongs in the SDK rather than the BCL?",
+        "answer": "Build orchestration, compilers, project templates and publishing tooling. The BCL instead provides APIs the application calls at runtime."
+      }
+    ],
+    "quiz": []
+  }
+}

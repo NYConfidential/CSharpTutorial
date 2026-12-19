@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "M1",
+  "version": 1,
+  "title": ".NET Fundamentals",
+  "status": "draft",
+  "provenance": "Authored for C# 14 and .NET 10; expected outputs are not execution-tested. Technical and A037 acceptance review pending.",
+  "introduction": "The .NET platform provides a managed execution environment, a common type model, libraries and tools for building and deploying applications. Senior engineers distinguish language semantics, runtime mechanisms, library contracts, build-time selection and deployment choices: each has different compatibility, security and operational consequences.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.S1",
+      "parent": "M1",
+      "level": "Section",
+      "title": "Platform architecture",
+      "text": "C# is a language; .NET is a platform. Compilers translate source into assemblies containing Common Intermediate Language (CIL) and metadata. The runtime loads assemblies and provides managed execution, including garbage collection, exception handling, type checks and code generation. The Common Type System (CTS) defines interoperable types and the Common Language Specification (CLS) describes a subset suitable for cross-language public contracts. The Base Class Library (BCL) supplies reusable APIs. Application frameworks such as ASP.NET Core build on these facilities. Modern .NET supports multiple operating systems and processor architectures, but individual APIs and application frameworks may have narrower support."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.S2",
+      "parent": "M1",
+      "level": "Section",
+      "title": "From source to production",
+      "text": "The SDK provides compilers, MSBuild, templates, package restore and publishing tools; a runtime installation executes compatible applications. Target frameworks define the compile-time API contract, whereas runtime identifiers identify target operating-system and architecture combinations. NuGet resolves dependency graphs; assemblies and metadata support runtime binding. Managed code can call native libraries through interop, which introduces ABI, ownership and lifetime obligations. JIT and ahead-of-time compilation are different native-code generation strategies. Framework-dependent deployment relies on a compatible installed runtime; self-contained publishing includes runtime components. Production engineering requires explicit compatibility targets, repeatable restores, runtime patching and diagnostics."
+    }
+  ],
+  "references": [],
+  "interview": {
+    "traps": [
+      ".NET is not synonymous with C# or the legacy .NET Framework.",
+      "Managed code can still leak resources or contain unsafe native operations.",
+      "A target framework does not by itself establish OS portability."
+    ],
+    "takeaway": "Separate build-time contracts from runtime behavior and deployment guarantees.",
+    "questions": [
+      {
+        "id": "M1.IQ01",
+        "question": "How do C# and .NET differ?",
+        "answer": "C# specifies language syntax and semantics. .NET provides execution, type metadata, libraries and tooling; other languages can target the same runtime. A C# feature may require compiler support, runtime support, library support or a combination."
+      },
+      {
+        "id": "M1.IQ02",
+        "question": "Why distinguish SDK, runtime and application framework?",
+        "answer": "The SDK builds and publishes; the runtime executes; an application framework supplies domain-specific infrastructure such as HTTP hosting. Installing one does not necessarily install the others, and their support and deployment requirements differ."
+      },
+      {
+        "id": "M1.IQ03",
+        "question": "What is the relationship between CTS and CLS?",
+        "answer": "CTS defines runtime type semantics. CLS restricts publicly exposed features to a common interoperable subset; a language can use non-CLS constructs internally without sacrificing compliant public APIs."
+      },
+      {
+        "id": "M1.IQ04",
+        "question": "How would you choose a deployment strategy?",
+        "answer": "Identify target APIs, operating system and CPU, runtime ownership, update strategy, startup and footprint requirements, then test real workloads. Self-contained applications must be rebuilt and redeployed to receive their bundled runtime patches."
+      }
+    ],
+    "quiz": []
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L2.T2",
+  "version": 1,
+  "title": "Compatibility and support",
+  "status": "draft",
+  "provenance": "Authored for C# 14 and .NET 10; expected outputs are not execution-tested. Technical and A037 acceptance review pending.",
+  "introduction": "Compatibility describes whether a combination can build and execute correctly; support describes whether a release receives servicing under its lifecycle policy. Both matter independently.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L2.T2.St1",
+      "parent": "M1.L2.T2",
+      "level": "Subtopic",
+      "title": "Platform compatibility",
+      "text": "Compatibility includes source, binary, runtime, platform and behavioral dimensions. A library can compile successfully while failing at load or execution."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T2.St1.S1",
+      "parent": "M1.L2.T2.St1",
+      "level": "Section",
+      "title": "Compatibility dimensions",
+      "text": "Source compatibility means a consumer can rebuild against a changed contract. Binary compatibility means an already compiled consumer can still bind and execute. Behavioral compatibility concerns observable results and side effects. Platform compatibility concerns operating systems, architecture and native dependencies. A TFM constrains reference APIs, but package assets and runtime selection determine execution. Some compatibility failures appear only in a particular branch or production configuration."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L2.T2.St1.E01",
+      "parent": "M1.L2.T2.St1.S1",
+      "title": "Guard platform-specific behavior",
+      "code": "using System;\n\nstring result = OperatingSystem.IsWindows() ? \"Windows\" : \"Other\";\nConsole.WriteLine(result is \"Windows\" or \"Other\"); // True",
+      "output": "True",
+      "explanation": "The runtime branch depends on the OS. The stable output tests the intended contract without claiming a specific host.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T2.St1.S2",
+      "parent": "M1.L2.T2.St1",
+      "level": "Section",
+      "title": "Detect incompatible dependencies early",
+      "text": "Restore warnings, platform analyzer diagnostics and build errors are useful evidence, but integration tests remain essential. When upgrading, inspect public API changes, package dependency graphs, native assets, runtime configuration and host support. A package compiled for an older compatible target may work on a newer target, but undocumented implementation dependencies are risky. Avoid suppressing compatibility warnings globally; assess each suppression against the deployment matrix."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T2.St2",
+      "parent": "M1.L2.T2",
+      "level": "Subtopic",
+      "title": "LTS vs. STS",
+      "text": "Long-term support (LTS) and standard-term support (STS) describe release servicing windows, not different language semantics or performance categories."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T2.St2.S1",
+      "parent": "M1.L2.T2.St2",
+      "level": "Section",
+      "title": "Support policy and patching",
+      "text": "Microsoft's modern .NET releases follow a published lifecycle. .NET 10 is an LTS release. Verify exact support end dates and servicing requirements against the official policy before planning an upgrade: https://dotnet.microsoft.com/platform/support/policy/dotnet-core . A supported major release can still be running an outdated patch. Framework-dependent apps receive compatible shared-runtime updates through their host's servicing process; self-contained applications need new published artifacts to update bundled runtime components."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L2.T2.St2.S2",
+      "parent": "M1.L2.T2.St2",
+      "level": "Section",
+      "title": "Operational lifecycle",
+      "text": "Inventory runtimes deployed to servers, containers, desktop machines and build agents. Record application ownership and upgrade deadlines. Pin a reproducible SDK selection while maintaining a process for tested updates. CI should build and test supported target frameworks; production should report runtime version and deployment artifact identity. Test rollback and upgrade compatibility. Do not assume a successful package restore means the runtime is still supported."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L2.T2.St2.E01",
+      "parent": "M1.L2.T2.St2.S2",
+      "title": "Inspect runtime version",
+      "code": "using System;\n\nVersion runtime = Environment.Version;\nConsole.WriteLine(runtime.Major >= 1); // True\nConsole.WriteLine(runtime.Minor >= 0); // True",
+      "output": "True\nTrue",
+      "explanation": "These predicates are stable for supported .NET runtimes. The actual version must be compared against the current servicing policy, not inferred from this example.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L2.T2.AR01",
+      "title": "Compatibility testing matrix",
+      "overview": "A library may be source-compatible but binary-incompatible. Platform support is a separate dimension. Runtime servicing policy changes over time. Tests should cover the real dependency graph and target hosts. A deployment inventory makes upgrades actionable.",
+      "details": "Use a compatibility matrix identifying target framework, RID, SDK version, resolved package versions, runtime patch and host operating system. Rebuild representative consumers to test source compatibility; run previously compiled consumers when binary compatibility is promised. Exercise behavior that crosses serialization, persistence, interop and networking boundaries. For a self-contained release, rebuild the entire artifact after relevant runtime security updates. For framework-dependent deployments, manage installed runtimes and validate applicable roll-forward rules. Do not use a successful build as the sole release gate. Consult the official support policy and breaking-change documentation: https://learn.microsoft.com/dotnet/core/compatibility/",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Support lifecycle does not guarantee behavioral compatibility.",
+      "A supported major version does not excuse stale patches.",
+      "A successful restore does not prove runtime or OS compatibility."
+    ],
+    "takeaway": "Manage API compatibility and supported deployment lifecycle as independent release gates.",
+    "questions": [
+      {
+        "id": "M1.L2.T2.IQ01",
+        "question": "What distinguishes source and binary compatibility?",
+        "answer": "Source compatibility permits rebuilding; binary compatibility preserves binding and execution for existing compiled consumers. Either may fail independently."
+      },
+      {
+        "id": "M1.L2.T2.IQ02",
+        "question": "Does LTS imply an older language?",
+        "answer": "No. LTS is a support classification; language defaults and runtime APIs depend on the target SDK and framework."
+      },
+      {
+        "id": "M1.L2.T2.IQ03",
+        "question": "Who patches a self-contained application runtime?",
+        "answer": "The application publisher must rebuild and redeploy with updated runtime components."
+      },
+      {
+        "id": "M1.L2.T2.IQ04",
+        "question": "How do you verify support?",
+        "answer": "Check current official lifecycle and servicing policy, inventory actual runtime versions and confirm the host and dependencies are supported."
+      }
+    ],
+    "quiz": []
+  }
+}

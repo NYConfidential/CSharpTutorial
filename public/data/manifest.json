@@ -1,7 +1,431 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.2.5",
+  "contentVersion": "0.3.0",
   "documents": [
+    {
+      "id": "M1",
+      "path": "modules/M1/M1.json",
+      "bookmarkIds": [
+        "M1.S1",
+        "M1.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.S1",
+          "parent": "M1",
+          "title": "Platform architecture",
+          "level": "Section"
+        },
+        {
+          "id": "M1.S2",
+          "parent": "M1",
+          "title": "From source to production",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L1",
+      "path": "modules/M1/lessons/L1/M1.L1.json",
+      "bookmarkIds": [
+        "M1.L1.S1",
+        "M1.L1.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L1.S1",
+          "parent": "M1.L1",
+          "title": "Platform fundamentals",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L1.S2",
+          "parent": "M1.L1",
+          "title": "Application ecosystem",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L1.T1",
+      "path": "modules/M1/lessons/L1/topics/M1.L1.T1.json",
+      "bookmarkIds": [
+        "M1.L1.T1.St1",
+        "M1.L1.T1.St1.S1",
+        "M1.L1.T1.St1.E01",
+        "M1.L1.T1.St1.S2",
+        "M1.L1.T1.St1.E02",
+        "M1.L1.T1.St2",
+        "M1.L1.T1.St2.S1",
+        "M1.L1.T1.St2.E01",
+        "M1.L1.T1.St2.S2",
+        "M1.L1.T1.St2.E02",
+        "M1.L1.T1.St3",
+        "M1.L1.T1.St3.S1",
+        "M1.L1.T1.St3.E01",
+        "M1.L1.T1.St3.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L1.T1.St1",
+          "parent": "M1.L1.T1",
+          "title": "What is .NET?",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L1.T1.St1.S1",
+          "parent": "M1.L1.T1.St1",
+          "title": "Language, platform and runtime",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L1.T1.St1.S2",
+          "parent": "M1.L1.T1.St1",
+          "title": "Managed platform boundaries",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L1.T1.St2",
+          "parent": "M1.L1.T1",
+          "title": ".NET platform components",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L1.T1.St2.S1",
+          "parent": "M1.L1.T1.St2",
+          "title": "Component responsibilities",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L1.T1.St2.S2",
+          "parent": "M1.L1.T1.St2",
+          "title": "Build and execution artifacts",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L1.T1.St3",
+          "parent": "M1.L1.T1",
+          "title": "Supported programming languages",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L1.T1.St3.S1",
+          "parent": "M1.L1.T1.St3",
+          "title": "Common contracts and language-specific semantics",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L1.T1.St3.S2",
+          "parent": "M1.L1.T1.St3",
+          "title": "Interoperability at assembly boundaries",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L1.T1.St1.E01",
+          "title": "C# alias and runtime type",
+          "parent": "M1.L1.T1.St1.S1"
+        },
+        {
+          "id": "M1.L1.T1.St1.E02",
+          "title": "Assembly versus runtime type",
+          "parent": "M1.L1.T1.St1.S2"
+        },
+        {
+          "id": "M1.L1.T1.St2.E01",
+          "title": "Library API and type metadata",
+          "parent": "M1.L1.T1.St2.S1"
+        },
+        {
+          "id": "M1.L1.T1.St2.E02",
+          "title": "Inspect the toolchain",
+          "parent": "M1.L1.T1.St2.S2"
+        },
+        {
+          "id": "M1.L1.T1.St3.E01",
+          "title": "Shared CLI contract",
+          "parent": "M1.L1.T1.St3.S1"
+        }
+      ]
+    },
+    {
+      "id": "M1.L1.T2",
+      "path": "modules/M1/lessons/L1/topics/M1.L1.T2.json",
+      "bookmarkIds": [
+        "M1.L1.T2.St1",
+        "M1.L1.T2.St1.S1",
+        "M1.L1.T2.St1.E01",
+        "M1.L1.T2.St1.S2",
+        "M1.L1.T2.St2",
+        "M1.L1.T2.St2.S1",
+        "M1.L1.T2.St2.E01",
+        "M1.L1.T2.St2.S2",
+        "M1.L1.T2.St3",
+        "M1.L1.T2.St3.S1",
+        "M1.L1.T2.St3.E01",
+        "M1.L1.T2.St3.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L1.T2.St1",
+          "parent": "M1.L1.T2",
+          "title": "Application frameworks",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L1.T2.St1.S1",
+          "parent": "M1.L1.T2.St1",
+          "title": "Framework selection",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L1.T2.St1.S2",
+          "parent": "M1.L1.T2.St1",
+          "title": "Framework boundaries and dependency direction",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L1.T2.St2",
+          "parent": "M1.L1.T2",
+          "title": "Cross-platform architecture",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L1.T2.St2.S1",
+          "parent": "M1.L1.T2.St2",
+          "title": "Platform-specific behavior",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L1.T2.St2.S2",
+          "parent": "M1.L1.T2.St2",
+          "title": "Target-specific assets",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L1.T2.St3",
+          "parent": "M1.L1.T2",
+          "title": ".NET implementations",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L1.T2.St3.S1",
+          "parent": "M1.L1.T2.St3",
+          "title": "Runtime implementations",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L1.T2.St3.S2",
+          "parent": "M1.L1.T2.St3",
+          "title": "Choosing a supported runtime",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L1.T2.St1.E01",
+          "title": "Host-independent domain logic",
+          "parent": "M1.L1.T2.St1.S1"
+        },
+        {
+          "id": "M1.L1.T2.St2.E01",
+          "title": "Portable path construction",
+          "parent": "M1.L1.T2.St2.S1"
+        },
+        {
+          "id": "M1.L1.T2.St3.E01",
+          "title": "Observe the actual execution environment",
+          "parent": "M1.L1.T2.St3.S1"
+        }
+      ]
+    },
+    {
+      "id": "M1.L2",
+      "path": "modules/M1/lessons/L2/M1.L2.json",
+      "bookmarkIds": [
+        "M1.L2.S1",
+        "M1.L2.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L2.S1",
+          "parent": "M1.L2",
+          "title": "Platform evolution",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L2.S2",
+          "parent": "M1.L2",
+          "title": "Compatibility and lifecycle",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L2.T1",
+      "path": "modules/M1/lessons/L2/topics/M1.L2.T1.json",
+      "bookmarkIds": [
+        "M1.L2.T1.St1",
+        "M1.L2.T1.St1.S1",
+        "M1.L2.T1.St1.E01",
+        "M1.L2.T1.St1.S2",
+        "M1.L2.T1.St2",
+        "M1.L2.T1.St2.S1",
+        "M1.L2.T1.St2.E01",
+        "M1.L2.T1.St2.S2",
+        "M1.L2.T1.St3",
+        "M1.L2.T1.St3.S1",
+        "M1.L2.T1.St3.E01",
+        "M1.L2.T1.St3.S2",
+        "M1.L2.T1.St3.E02"
+      ],
+      "headings": [
+        {
+          "id": "M1.L2.T1.St1",
+          "parent": "M1.L2.T1",
+          "title": ".NET Framework",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L2.T1.St1.S1",
+          "parent": "M1.L2.T1.St1",
+          "title": "Legacy architecture and servicing",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L2.T1.St1.S2",
+          "parent": "M1.L2.T1.St1",
+          "title": "Migration boundaries",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L2.T1.St2",
+          "parent": "M1.L2.T1",
+          "title": ".NET Core",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L2.T1.St2.S1",
+          "parent": "M1.L2.T1.St2",
+          "title": "Cross-platform and side-by-side model",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L2.T1.St2.S2",
+          "parent": "M1.L2.T1.St2",
+          "title": "Breaking changes and hosting",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L2.T1.St3",
+          "parent": "M1.L2.T1",
+          "title": "Modern .NET",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L2.T1.St3.S1",
+          "parent": "M1.L2.T1.St3",
+          "title": "Unified platform and explicit targets",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L2.T1.St3.S2",
+          "parent": "M1.L2.T1.St3",
+          "title": "Version inspection and deployment",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L2.T1.St1.E01",
+          "title": "Framework project target",
+          "parent": "M1.L2.T1.St1.S1"
+        },
+        {
+          "id": "M1.L2.T1.St2.E01",
+          "title": "Inspect installed runtimes",
+          "parent": "M1.L2.T1.St2.S1"
+        },
+        {
+          "id": "M1.L2.T1.St3.E01",
+          "title": "Modern console project",
+          "parent": "M1.L2.T1.St3.S1"
+        },
+        {
+          "id": "M1.L2.T1.St3.E02",
+          "title": "Runtime version versus application version",
+          "parent": "M1.L2.T1.St3.S2"
+        }
+      ]
+    },
+    {
+      "id": "M1.L2.T2",
+      "path": "modules/M1/lessons/L2/topics/M1.L2.T2.json",
+      "bookmarkIds": [
+        "M1.L2.T2.St1",
+        "M1.L2.T2.St1.S1",
+        "M1.L2.T2.St1.E01",
+        "M1.L2.T2.St1.S2",
+        "M1.L2.T2.St2",
+        "M1.L2.T2.St2.S1",
+        "M1.L2.T2.St2.S2",
+        "M1.L2.T2.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M1.L2.T2.St1",
+          "parent": "M1.L2.T2",
+          "title": "Platform compatibility",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L2.T2.St1.S1",
+          "parent": "M1.L2.T2.St1",
+          "title": "Compatibility dimensions",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L2.T2.St1.S2",
+          "parent": "M1.L2.T2.St1",
+          "title": "Detect incompatible dependencies early",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L2.T2.St2",
+          "parent": "M1.L2.T2",
+          "title": "LTS vs. STS",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L2.T2.St2.S1",
+          "parent": "M1.L2.T2.St2",
+          "title": "Support policy and patching",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L2.T2.St2.S2",
+          "parent": "M1.L2.T2.St2",
+          "title": "Operational lifecycle",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L2.T2.St1.E01",
+          "title": "Guard platform-specific behavior",
+          "parent": "M1.L2.T2.St1.S1"
+        },
+        {
+          "id": "M1.L2.T2.St2.E01",
+          "title": "Inspect runtime version",
+          "parent": "M1.L2.T2.St2.S2"
+        }
+      ]
+    },
     {
       "id": "M4",
       "path": "modules/M4/M4.json",
