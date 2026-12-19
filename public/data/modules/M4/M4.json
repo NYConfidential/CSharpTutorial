@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "id": "M4",
+    "version": 1,
+    "title": "Advanced Type System",
+    "status": "draft",
+    "provenance": "Newly authored M4 introduction from A037 canonical curriculum; technical and full policy review pending.",
+    "introduction": "Advanced type design requires reasoning separately about identity, storage, copying, equality, null-state and lifetime. C# 14 and .NET 10 provide distinct tools for each; selecting a type by syntax alone can obscure allocation, aliasing and API-contract costs.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.S1",
+            "parent": "M4",
+            "level": "Section",
+            "title": "Conceptual overview",
+            "text": "Choose value semantics for small independent values, reference semantics for shared identity, and ref-like views for bounded access to existing storage. Records automate selected equality and copying operations but do not imply deep immutability. Nullable reference analysis helps express absence without changing the runtime identity of a reference type. The module progresses from ordinary value types to compiler-enforced lifetime restrictions."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.S2",
+            "parent": "M4",
+            "level": "Section",
+            "title": "Engineering perspective",
+            "text": "Explain a design choice by stating the semantic guarantee first, then the likely runtime cost, and finally how it would be measured."
+        }
+    ],
+    "references": [],
+    "interview": {
+        "traps": [],
+        "takeaway": "Explain a design choice by stating the semantic guarantee first, then the likely runtime cost, and finally how it would be measured.",
+        "questions": [],
+        "quiz": []
+    }
+}

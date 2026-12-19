@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L3",
+    "version": 1,
+    "title": "Tuples and deconstruction",
+    "status": "draft",
+    "provenance": "Newly authored M4 introduction from A037 canonical curriculum; technical and full policy review pending.",
+    "introduction": "Tuples group a fixed set of values; deconstruction extracts values into separate destinations. Named tuple elements communicate intent at compile time without creating a new nominal runtime type.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L3.S1",
+            "parent": "M4.L3",
+            "level": "Section",
+            "title": "Conceptual overview",
+            "text": "System.ValueTuple types are mutable value types. Tuple names are largely compile-time information with metadata support on declarations. Deconstruction may be built into tuple syntax or use a matching Deconstruct method; pattern matching additionally tests shape or conditions."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L3.S2",
+            "parent": "M4.L3",
+            "level": "Section",
+            "title": "Engineering perspective",
+            "text": "Use tuples for local coordination and short-lived results; consider a named type for durable public contracts with invariants."
+        }
+    ],
+    "references": [],
+    "interview": {
+        "traps": [],
+        "takeaway": "Use tuples for local coordination and short-lived results; consider a named type for durable public contracts with invariants.",
+        "questions": [],
+        "quiz": []
+    }
+}

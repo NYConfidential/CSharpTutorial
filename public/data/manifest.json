@@ -1,270 +1,408 @@
 {
-  "schemaVersion": 1,
-  "contentVersion": "0.1.0",
-  "documents": [
-    {
-      "id": "M4.L1.T1",
-      "path": "modules/M4/lessons/L1/topics/M4.L1.T1.json",
-      "bookmarkIds": [
-        "M4.L1.T1.St1",
-        "M4.L1.T1.St1.S1",
-        "M4.L1.T1.St1.E01",
-        "M4.L1.T1.St1.S2",
-        "M4.L1.T1.St1.E02",
-        "M4.L1.T1.St1.S3",
-        "M4.L1.T1.St1.E03",
-        "M4.L1.T1.St1.E04",
-        "M4.L1.T1.St1.S4",
-        "M4.L1.T1.St1.E05",
-        "M4.L1.T1.St1.E05.B",
-        "M4.L1.T1.St1.S5",
-        "M4.L1.T1.St1.E06",
-        "M4.L1.T1.St1.S6",
-        "M4.L1.T1.St1.E07",
-        "M4.L1.T1.St2",
-        "M4.L1.T1.St2.S1",
-        "M4.L1.T1.St2.E08",
-        "M4.L1.T1.St2.E08.B",
-        "M4.L1.T1.St2.E08.C",
-        "M4.L1.T1.St2.S2",
-        "M4.L1.T1.St2.E09",
-        "M4.L1.T1.St2.E09.B",
-        "M4.L1.T1.St2.S3",
-        "M4.L1.T1.St2.E10",
-        "M4.L1.T1.St2.S4",
-        "M4.L1.T1.St2.E11",
-        "M4.L1.T1.St2.S5",
-        "M4.L1.T1.St2.E12",
-        "M4.L1.T1.St2.E13",
-        "M4.L1.T1.St2.S6",
-        "M4.L1.T1.St2.E14",
-        "M4.L1.T1.St1.E17.A",
-        "M4.L1.T1.St1.E17.B",
-        "M4.L1.T1.St1.E17.C",
-        "M4.L1.T1.St1.E15",
-        "M4.L1.T1.St1.E15.B",
-        "M4.L1.T1.St2.E18",
-        "M4.L1.T1.St1.E16",
-        "M4.L1.T1.St2.E19"
-      ],
-      "headings": [
+    "schemaVersion": 1,
+    "contentVersion": "0.2.0",
+    "documents": [
         {
-          "id": "M4.L1.T1.St1",
-          "parent": "M4.L1.T1",
-          "title": "Struct copying",
-          "level": "Subtopic"
+            "id": "M4",
+            "path": "modules/M4/M4.json",
+            "bookmarkIds": [
+                "M4.S1",
+                "M4.S2"
+            ],
+            "headings": [
+                {
+                    "id": "M4.S1",
+                    "parent": "M4",
+                    "title": "Conceptual overview",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.S2",
+                    "parent": "M4",
+                    "title": "Engineering perspective",
+                    "level": "Section"
+                }
+            ],
+            "examples": []
         },
         {
-          "id": "M4.L1.T1.St1.S1",
-          "parent": "M4.L1.T1.St1",
-          "title": "Value-copy semantics",
-          "level": "Section"
+            "id": "M4.L1",
+            "path": "modules/M4/lessons/L1/M4.L1.json",
+            "bookmarkIds": [
+                "M4.L1.S1",
+                "M4.L1.S2"
+            ],
+            "headings": [
+                {
+                    "id": "M4.L1.S1",
+                    "parent": "M4.L1",
+                    "title": "Conceptual overview",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L1.S2",
+                    "parent": "M4.L1",
+                    "title": "Engineering perspective",
+                    "level": "Section"
+                }
+            ],
+            "examples": []
         },
         {
-          "id": "M4.L1.T1.St1.S2",
-          "parent": "M4.L1.T1.St1",
-          "title": "Shallow copying and reference fields",
-          "level": "Section"
+            "id": "M4.L1.T1",
+            "path": "modules/M4/lessons/L1/topics/M4.L1.T1.json",
+            "bookmarkIds": [
+                "M4.L1.T1.St1",
+                "M4.L1.T1.St1.S1",
+                "M4.L1.T1.St1.E01",
+                "M4.L1.T1.St1.S2",
+                "M4.L1.T1.St1.E02",
+                "M4.L1.T1.St1.S3",
+                "M4.L1.T1.St1.E03",
+                "M4.L1.T1.St1.E04",
+                "M4.L1.T1.St1.S4",
+                "M4.L1.T1.St1.E05",
+                "M4.L1.T1.St1.E05.B",
+                "M4.L1.T1.St1.S5",
+                "M4.L1.T1.St1.E06",
+                "M4.L1.T1.St1.S6",
+                "M4.L1.T1.St1.E07",
+                "M4.L1.T1.St2",
+                "M4.L1.T1.St2.S1",
+                "M4.L1.T1.St2.E08",
+                "M4.L1.T1.St2.E08.B",
+                "M4.L1.T1.St2.E08.C",
+                "M4.L1.T1.St2.S2",
+                "M4.L1.T1.St2.E09",
+                "M4.L1.T1.St2.E09.B",
+                "M4.L1.T1.St2.S3",
+                "M4.L1.T1.St2.E10",
+                "M4.L1.T1.St2.S4",
+                "M4.L1.T1.St2.E11",
+                "M4.L1.T1.St2.S5",
+                "M4.L1.T1.St2.E12",
+                "M4.L1.T1.St2.E13",
+                "M4.L1.T1.St2.S6",
+                "M4.L1.T1.St2.E14",
+                "M4.L1.T1.St1.E17.A",
+                "M4.L1.T1.St1.E17.B",
+                "M4.L1.T1.St1.E17.C",
+                "M4.L1.T1.St1.E15",
+                "M4.L1.T1.St1.E15.B",
+                "M4.L1.T1.St2.E18",
+                "M4.L1.T1.St1.E16",
+                "M4.L1.T1.St2.E19"
+            ],
+            "headings": [
+                {
+                    "id": "M4.L1.T1.St1",
+                    "parent": "M4.L1.T1",
+                    "title": "Struct copying",
+                    "level": "Subtopic"
+                },
+                {
+                    "id": "M4.L1.T1.St1.S1",
+                    "parent": "M4.L1.T1.St1",
+                    "title": "Value-copy semantics",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L1.T1.St1.S2",
+                    "parent": "M4.L1.T1.St1",
+                    "title": "Shallow copying and reference fields",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L1.T1.St1.S3",
+                    "parent": "M4.L1.T1.St1",
+                    "title": "Parameter passing and return semantics",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L1.T1.St1.S4",
+                    "parent": "M4.L1.T1.St1",
+                    "title": "Storage locations and temporary values",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L1.T1.St1.S5",
+                    "parent": "M4.L1.T1.St1",
+                    "title": "Runtime copying and boxing",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L1.T1.St1.S6",
+                    "parent": "M4.L1.T1.St1",
+                    "title": "Construction and default initialization",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L1.T1.St2",
+                    "parent": "M4.L1.T1",
+                    "title": "Readonly members",
+                    "level": "Subtopic"
+                },
+                {
+                    "id": "M4.L1.T1.St2.S1",
+                    "parent": "M4.L1.T1.St2",
+                    "title": "Readonly fields",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L1.T1.St2.S2",
+                    "parent": "M4.L1.T1.St2",
+                    "title": "Readonly instance members",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L1.T1.St2.S3",
+                    "parent": "M4.L1.T1.St2",
+                    "title": "Readonly structs",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L1.T1.St2.S4",
+                    "parent": "M4.L1.T1.St2",
+                    "title": "Shallow and deep immutability",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L1.T1.St2.S5",
+                    "parent": "M4.L1.T1.St2",
+                    "title": "Readonly references and defensive copies",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L1.T1.St2.S6",
+                    "parent": "M4.L1.T1.St2",
+                    "title": "Enterprise design considerations",
+                    "level": "Section"
+                }
+            ],
+            "examples": [
+                {
+                    "id": "M4.L1.T1.St1.E01",
+                    "title": "Assignment and independent mutation",
+                    "parent": "M4.L1.T1.St1.S1"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E02",
+                    "title": "Struct containing a reference type",
+                    "parent": "M4.L1.T1.St1.S2"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E03",
+                    "title": "By-value versus by-reference parameters",
+                    "parent": "M4.L1.T1.St1.S3"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E04",
+                    "title": "Ref local and ref return",
+                    "parent": "M4.L1.T1.St1.S3"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E05",
+                    "title": "Mutation of fields versus properties",
+                    "parent": "M4.L1.T1.St1.S4"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E05.B",
+                    "title": "Invalid property field assignment",
+                    "parent": "M4.L1.T1.St1.S4"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E06",
+                    "title": "Boxing and independent state",
+                    "parent": "M4.L1.T1.St1.S5"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E07",
+                    "title": "Constructor versus default value",
+                    "parent": "M4.L1.T1.St1.S6"
+                },
+                {
+                    "id": "M4.L1.T1.St2.E08",
+                    "title": "Combining readonly and mutable fields",
+                    "parent": "M4.L1.T1.St2.S1"
+                },
+                {
+                    "id": "M4.L1.T1.St2.E08.B",
+                    "title": "Invalid readonly field assignment",
+                    "parent": "M4.L1.T1.St2.S1"
+                },
+                {
+                    "id": "M4.L1.T1.St2.E08.C",
+                    "title": "Replacing the whole struct",
+                    "parent": "M4.L1.T1.St2.S1"
+                },
+                {
+                    "id": "M4.L1.T1.St2.E09",
+                    "title": "Readonly methods and property accessors",
+                    "parent": "M4.L1.T1.St2.S2"
+                },
+                {
+                    "id": "M4.L1.T1.St2.E09.B",
+                    "title": "Invalid readonly member",
+                    "parent": "M4.L1.T1.St2.S2"
+                },
+                {
+                    "id": "M4.L1.T1.St2.E10",
+                    "title": "Immutable value-oriented operations",
+                    "parent": "M4.L1.T1.St2.S3"
+                },
+                {
+                    "id": "M4.L1.T1.St2.E11",
+                    "title": "Readonly struct containing mutable data",
+                    "parent": "M4.L1.T1.St2.S4"
+                },
+                {
+                    "id": "M4.L1.T1.St2.E12",
+                    "title": "Readonly alias is not an immutable snapshot",
+                    "parent": "M4.L1.T1.St2.S5"
+                },
+                {
+                    "id": "M4.L1.T1.St2.E13",
+                    "title": "Calling a mutable member through an in parameter",
+                    "parent": "M4.L1.T1.St2.S5"
+                },
+                {
+                    "id": "M4.L1.T1.St2.E14",
+                    "title": "Validated domain value",
+                    "parent": "M4.L1.T1.St2.S6"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E17.A",
+                    "title": "Mutable instance receiver",
+                    "parent": "M4.L1.T1.AR01"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E17.B",
+                    "title": "Conceptual receiver lowering",
+                    "parent": "M4.L1.T1.AR01"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E17.C",
+                    "title": "Representative CIL receiver invocation",
+                    "parent": "M4.L1.T1.AR01"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E15",
+                    "title": "Interface dispatch versus generic dispatch",
+                    "parent": "M4.L1.T1.AR02"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E15.B",
+                    "title": "Constrained generic CIL",
+                    "parent": "M4.L1.T1.AR02"
+                },
+                {
+                    "id": "M4.L1.T1.St2.E18",
+                    "title": "Readonly field metadata",
+                    "parent": "M4.L1.T1.AR03"
+                },
+                {
+                    "id": "M4.L1.T1.St1.E16",
+                    "title": "Capturing a struct variable",
+                    "parent": "M4.L1.T1.AR04"
+                },
+                {
+                    "id": "M4.L1.T1.St2.E19",
+                    "title": "Composite readonly value",
+                    "parent": "M4.L1.T1.AR05"
+                }
+            ]
         },
         {
-          "id": "M4.L1.T1.St1.S3",
-          "parent": "M4.L1.T1.St1",
-          "title": "Parameter passing and return semantics",
-          "level": "Section"
+            "id": "M4.L2",
+            "path": "modules/M4/lessons/L2/M4.L2.json",
+            "bookmarkIds": [
+                "M4.L2.S1",
+                "M4.L2.S2"
+            ],
+            "headings": [
+                {
+                    "id": "M4.L2.S1",
+                    "parent": "M4.L2",
+                    "title": "Conceptual overview",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L2.S2",
+                    "parent": "M4.L2",
+                    "title": "Engineering perspective",
+                    "level": "Section"
+                }
+            ],
+            "examples": []
         },
         {
-          "id": "M4.L1.T1.St1.S4",
-          "parent": "M4.L1.T1.St1",
-          "title": "Storage locations and temporary values",
-          "level": "Section"
+            "id": "M4.L3",
+            "path": "modules/M4/lessons/L3/M4.L3.json",
+            "bookmarkIds": [
+                "M4.L3.S1",
+                "M4.L3.S2"
+            ],
+            "headings": [
+                {
+                    "id": "M4.L3.S1",
+                    "parent": "M4.L3",
+                    "title": "Conceptual overview",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L3.S2",
+                    "parent": "M4.L3",
+                    "title": "Engineering perspective",
+                    "level": "Section"
+                }
+            ],
+            "examples": []
         },
         {
-          "id": "M4.L1.T1.St1.S5",
-          "parent": "M4.L1.T1.St1",
-          "title": "Runtime copying and boxing",
-          "level": "Section"
+            "id": "M4.L4",
+            "path": "modules/M4/lessons/L4/M4.L4.json",
+            "bookmarkIds": [
+                "M4.L4.S1",
+                "M4.L4.S2"
+            ],
+            "headings": [
+                {
+                    "id": "M4.L4.S1",
+                    "parent": "M4.L4",
+                    "title": "Conceptual overview",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L4.S2",
+                    "parent": "M4.L4",
+                    "title": "Engineering perspective",
+                    "level": "Section"
+                }
+            ],
+            "examples": []
         },
         {
-          "id": "M4.L1.T1.St1.S6",
-          "parent": "M4.L1.T1.St1",
-          "title": "Construction and default initialization",
-          "level": "Section"
-        },
-        {
-          "id": "M4.L1.T1.St2",
-          "parent": "M4.L1.T1",
-          "title": "Readonly members",
-          "level": "Subtopic"
-        },
-        {
-          "id": "M4.L1.T1.St2.S1",
-          "parent": "M4.L1.T1.St2",
-          "title": "Readonly fields",
-          "level": "Section"
-        },
-        {
-          "id": "M4.L1.T1.St2.S2",
-          "parent": "M4.L1.T1.St2",
-          "title": "Readonly instance members",
-          "level": "Section"
-        },
-        {
-          "id": "M4.L1.T1.St2.S3",
-          "parent": "M4.L1.T1.St2",
-          "title": "Readonly structs",
-          "level": "Section"
-        },
-        {
-          "id": "M4.L1.T1.St2.S4",
-          "parent": "M4.L1.T1.St2",
-          "title": "Shallow and deep immutability",
-          "level": "Section"
-        },
-        {
-          "id": "M4.L1.T1.St2.S5",
-          "parent": "M4.L1.T1.St2",
-          "title": "Readonly references and defensive copies",
-          "level": "Section"
-        },
-        {
-          "id": "M4.L1.T1.St2.S6",
-          "parent": "M4.L1.T1.St2",
-          "title": "Enterprise design considerations",
-          "level": "Section"
+            "id": "M4.L5",
+            "path": "modules/M4/lessons/L5/M4.L5.json",
+            "bookmarkIds": [
+                "M4.L5.S1",
+                "M4.L5.S2"
+            ],
+            "headings": [
+                {
+                    "id": "M4.L5.S1",
+                    "parent": "M4.L5",
+                    "title": "Conceptual overview",
+                    "level": "Section"
+                },
+                {
+                    "id": "M4.L5.S2",
+                    "parent": "M4.L5",
+                    "title": "Engineering perspective",
+                    "level": "Section"
+                }
+            ],
+            "examples": []
         }
-      ],
-      "examples": [
-        {
-          "id": "M4.L1.T1.St1.E01",
-          "title": "Assignment and independent mutation",
-          "parent": "M4.L1.T1.St1.S1"
-        },
-        {
-          "id": "M4.L1.T1.St1.E02",
-          "title": "Struct containing a reference type",
-          "parent": "M4.L1.T1.St1.S2"
-        },
-        {
-          "id": "M4.L1.T1.St1.E03",
-          "title": "By-value versus by-reference parameters",
-          "parent": "M4.L1.T1.St1.S3"
-        },
-        {
-          "id": "M4.L1.T1.St1.E04",
-          "title": "Ref local and ref return",
-          "parent": "M4.L1.T1.St1.S3"
-        },
-        {
-          "id": "M4.L1.T1.St1.E05",
-          "title": "Mutation of fields versus properties",
-          "parent": "M4.L1.T1.St1.S4"
-        },
-        {
-          "id": "M4.L1.T1.St1.E05.B",
-          "title": "Invalid property field assignment",
-          "parent": "M4.L1.T1.St1.S4"
-        },
-        {
-          "id": "M4.L1.T1.St1.E06",
-          "title": "Boxing and independent state",
-          "parent": "M4.L1.T1.St1.S5"
-        },
-        {
-          "id": "M4.L1.T1.St1.E07",
-          "title": "Constructor versus default value",
-          "parent": "M4.L1.T1.St1.S6"
-        },
-        {
-          "id": "M4.L1.T1.St2.E08",
-          "title": "Combining readonly and mutable fields",
-          "parent": "M4.L1.T1.St2.S1"
-        },
-        {
-          "id": "M4.L1.T1.St2.E08.B",
-          "title": "Invalid readonly field assignment",
-          "parent": "M4.L1.T1.St2.S1"
-        },
-        {
-          "id": "M4.L1.T1.St2.E08.C",
-          "title": "Replacing the whole struct",
-          "parent": "M4.L1.T1.St2.S1"
-        },
-        {
-          "id": "M4.L1.T1.St2.E09",
-          "title": "Readonly methods and property accessors",
-          "parent": "M4.L1.T1.St2.S2"
-        },
-        {
-          "id": "M4.L1.T1.St2.E09.B",
-          "title": "Invalid readonly member",
-          "parent": "M4.L1.T1.St2.S2"
-        },
-        {
-          "id": "M4.L1.T1.St2.E10",
-          "title": "Immutable value-oriented operations",
-          "parent": "M4.L1.T1.St2.S3"
-        },
-        {
-          "id": "M4.L1.T1.St2.E11",
-          "title": "Readonly struct containing mutable data",
-          "parent": "M4.L1.T1.St2.S4"
-        },
-        {
-          "id": "M4.L1.T1.St2.E12",
-          "title": "Readonly alias is not an immutable snapshot",
-          "parent": "M4.L1.T1.St2.S5"
-        },
-        {
-          "id": "M4.L1.T1.St2.E13",
-          "title": "Calling a mutable member through an in parameter",
-          "parent": "M4.L1.T1.St2.S5"
-        },
-        {
-          "id": "M4.L1.T1.St2.E14",
-          "title": "Validated domain value",
-          "parent": "M4.L1.T1.St2.S6"
-        },
-        {
-          "id": "M4.L1.T1.St1.E17.A",
-          "title": "Mutable instance receiver",
-          "parent": "M4.L1.T1.AR01"
-        },
-        {
-          "id": "M4.L1.T1.St1.E17.B",
-          "title": "Conceptual receiver lowering",
-          "parent": "M4.L1.T1.AR01"
-        },
-        {
-          "id": "M4.L1.T1.St1.E17.C",
-          "title": "Representative CIL receiver invocation",
-          "parent": "M4.L1.T1.AR01"
-        },
-        {
-          "id": "M4.L1.T1.St1.E15",
-          "title": "Interface dispatch versus generic dispatch",
-          "parent": "M4.L1.T1.AR02"
-        },
-        {
-          "id": "M4.L1.T1.St1.E15.B",
-          "title": "Constrained generic CIL",
-          "parent": "M4.L1.T1.AR02"
-        },
-        {
-          "id": "M4.L1.T1.St2.E18",
-          "title": "Readonly field metadata",
-          "parent": "M4.L1.T1.AR03"
-        },
-        {
-          "id": "M4.L1.T1.St1.E16",
-          "title": "Capturing a struct variable",
-          "parent": "M4.L1.T1.AR04"
-        },
-        {
-          "id": "M4.L1.T1.St2.E19",
-          "title": "Composite readonly value",
-          "parent": "M4.L1.T1.AR05"
-        }
-      ]
-    }
-  ]
+    ]
 }

@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L5",
+    "version": 1,
+    "title": "Ref structs",
+    "status": "draft",
+    "provenance": "Newly authored M4 introduction from A037 canonical curriculum; technical and full policy review pending.",
+    "introduction": "Ref structs represent values whose lifetime and escape rules prevent unsafe retention of references into short-lived storage. Span<T> and ReadOnlySpan<T> are prominent examples.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L5.S1",
+            "parent": "M4.L5",
+            "level": "Section",
+            "title": "Conceptual overview",
+            "text": "Separate ref safety from memory location: a span may refer to stack, managed heap or unmanaged memory. Compiler escape analysis restricts where a ref-like value can travel. Modern C# permits certain ref struct uses in async and iterator methods, subject to suspension restrictions."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L5.S2",
+            "parent": "M4.L5",
+            "level": "Section",
+            "title": "Engineering perspective",
+            "text": "Choose spans for synchronous bounded views, Memory<T> for storable asynchronous buffers, and explicit ownership rules for pooled or unmanaged memory."
+        }
+    ],
+    "references": [],
+    "interview": {
+        "traps": [],
+        "takeaway": "Choose spans for synchronous bounded views, Memory<T> for storable asynchronous buffers, and explicit ownership rules for pooled or unmanaged memory.",
+        "questions": [],
+        "quiz": []
+    }
+}

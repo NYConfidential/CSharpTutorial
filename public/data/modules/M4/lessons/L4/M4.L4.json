@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L4",
+    "version": 1,
+    "title": "Nullable reference types",
+    "status": "draft",
+    "provenance": "Newly authored M4 introduction from A037 canonical curriculum; technical and full policy review pending.",
+    "introduction": "Nullable reference types express whether references are intended to permit null and enable compiler flow analysis. They are not a runtime wrapper analogous to Nullable<T> for value types.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L4.S1",
+            "parent": "M4.L4",
+            "level": "Section",
+            "title": "Conceptual overview",
+            "text": "Distinguish annotation context from warning context and declared nullability from the compiler's current null-state. Attributes communicate relationships across method boundaries. Suppression changes static analysis, not the value or runtime behavior."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L4.S2",
+            "parent": "M4.L4",
+            "level": "Section",
+            "title": "Engineering perspective",
+            "text": "Treat nullability warnings as contract feedback; validate inputs at trust boundaries and reserve suppression for justified invariants."
+        }
+    ],
+    "references": [],
+    "interview": {
+        "traps": [],
+        "takeaway": "Treat nullability warnings as contract feedback; validate inputs at trust boundaries and reserve suppression for justified invariants.",
+        "questions": [],
+        "quiz": []
+    }
+}

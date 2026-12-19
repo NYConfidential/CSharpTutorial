@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L1",
+    "version": 1,
+    "title": "Structs and readonly structs",
+    "status": "draft",
+    "provenance": "Newly authored M4 introduction from A037 canonical curriculum; technical and full policy review pending.",
+    "introduction": "Structs model values rather than shared object identity. Their assignment and by-value argument semantics copy the value, which can include references to shared objects. Readonly restrictions constrain writes through particular receivers or fields.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L1.S1",
+            "parent": "M4.L1",
+            "level": "Section",
+            "title": "Conceptual overview",
+            "text": "Analyze storage location and receiver mutability before predicting a copy. A struct in an array or class field need not live on the stack. Copy elision and register passing are implementation optimizations; the observable language semantics must remain intact. Layout and interop require separate attention to alignment and representation."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.S2",
+            "parent": "M4.L1",
+            "level": "Section",
+            "title": "Engineering perspective",
+            "text": "Favor small logically immutable values when appropriate; benchmark larger values and never infer allocation from the struct keyword alone."
+        }
+    ],
+    "references": [],
+    "interview": {
+        "traps": [],
+        "takeaway": "Favor small logically immutable values when appropriate; benchmark larger values and never infer allocation from the struct keyword alone.",
+        "questions": [],
+        "quiz": []
+    }
+}

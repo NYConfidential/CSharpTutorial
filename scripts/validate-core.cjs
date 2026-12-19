@@ -51,7 +51,7 @@ try {
                 assert.equal(initial.progress.histories.M4.length, 14);
             },
         ],
-        ["C02 manifest matches content", () => assert.deepEqual(index, manifest.documents[0])],
+        ["C02 manifest matches content", () => assert.deepEqual(index, manifest.documents.find((entry) => entry.id === "M4.L1.T1"))],
         ["C03 topic owner", () => assert.equal(e.owningUnit(nodes, checkpoint), "M4.L1.T1")],
         [
             "C04 previous and forward counts/order",
@@ -158,7 +158,7 @@ try {
 
                 assert.ok(
                     !e
-                        .mergeIndexes(manifest.documents, { [doc.id]: changed })[0]
+                        .mergeIndexes(manifest.documents, { [doc.id]: changed }).find((entry) => entry.id === doc.id)
                         .bookmarkIds.includes(checkpoint),
                 );
             },

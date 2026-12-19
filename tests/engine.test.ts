@@ -31,7 +31,7 @@ test("validates the packaged curriculum, document and manifest", () => {
     const data = curriculumSchema.parse(json("curriculum.json"));
     expect(data.nodes).toHaveLength(1019);
     const manifest = manifestSchema.parse(json("manifest.json"));
-    expect(indexDocument(seed(), manifest.documents[0].path)).toEqual(manifest.documents[0]);
+    expect(indexDocument(seed(), manifest.documents.find((entry) => entry.id === "M4.L1.T1")!.path)).toEqual(manifest.documents.find((entry) => entry.id === "M4.L1.T1")!);
 });
 test("reversible exact bookmark with 14 selected IDs", () => {
     const initial = parseSnapshot(initialSnapshot());

@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L2",
+    "version": 1,
+    "title": "Records and immutability",
+    "status": "draft",
+    "provenance": "Newly authored M4 introduction from A037 canonical curriculum; technical and full policy review pending.",
+    "introduction": "Records synthesize members supporting value-oriented equality, textual display and copying. Record classes still have reference identity; record structs remain value types.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L2.S1",
+            "parent": "M4.L2",
+            "level": "Section",
+            "title": "Conceptual overview",
+            "text": "Distinguish synthesized equality from domain equality and immutability from aliasing. A record may contain mutable references, so a with expression can leave old and new instances sharing state. Hash-based collections require keys whose equality and hash do not change while stored."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L2.S2",
+            "parent": "M4.L2",
+            "level": "Section",
+            "title": "Engineering perspective",
+            "text": "Use records for suitable value-oriented models, not automatically for identity-based entities or deeply immutable object graphs."
+        }
+    ],
+    "references": [],
+    "interview": {
+        "traps": [],
+        "takeaway": "Use records for suitable value-oriented models, not automatically for identity-based entities or deeply immutable object graphs.",
+        "questions": [],
+        "quiz": []
+    }
+}
