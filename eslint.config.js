@@ -29,6 +29,7 @@ export default tseslint.config(
             "react-refresh": refresh,
             "simple-import-sort": sort,
             "unused-imports": unused,
+            "@stylistic": stylistic,
         },
         settings: { react: { version: "detect" } },
         rules: {
@@ -40,6 +41,14 @@ export default tseslint.config(
             "unused-imports/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
             "simple-import-sort/imports": "warn",
             "simple-import-sort/exports": "warn",
+            "@stylistic/no-multiple-empty-lines": [
+                "error",
+                {
+                    max: 0,
+                    maxBOF: 0,
+                    maxEOF: 0,
+                },
+            ],
         },
     },
     {
@@ -47,5 +56,23 @@ export default tseslint.config(
         languageOptions: { globals: globals.node },
         rules: { "@typescript-eslint/no-require-imports": "off" },
     },
+    // Disable rules conflicting with Prettier
     prettier,
+    {
+        files: ["**/*.{js,mjs,cjs,ts,tsx}"],
+
+        plugins: {
+            "@stylistic": stylistic,
+        },
+        rules: {
+            "@stylistic/no-multiple-empty-lines": [
+                "error",
+                {
+                    max: 1,
+                    maxBOF: 0,
+                    maxEOF: 0,
+                },
+            ],
+        },
+    },
 );

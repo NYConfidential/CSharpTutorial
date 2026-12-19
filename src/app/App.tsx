@@ -12,7 +12,14 @@ import {
 } from "@mui/material";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { useCurriculumQuery, useManifestQuery } from "../services/dataApi";
-import { actions, selectDocuments, selectPersistence, selectProgress, useAppDispatch, useAppSelector } from "../store";
+import {
+    actions,
+    selectDocuments,
+    selectPersistence,
+    selectProgress,
+    useAppDispatch,
+    useAppSelector,
+} from "../store";
 import { CourseContext } from "./courseContext";
 import {
     bookmarkTarget,
@@ -29,6 +36,7 @@ import { DataTransfer } from "../features/DataTransfer";
 import type { CanonicalNode, DocumentIndex } from "../core/model";
 const noNodes: CanonicalNode[] = [];
 const noDocuments: DocumentIndex[] = [];
+
 export function App({ retrySave }: { retrySave: () => void }) {
     const nav = useNavigate();
     const dispatch = useAppDispatch();
