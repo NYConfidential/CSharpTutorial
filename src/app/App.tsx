@@ -74,7 +74,7 @@ export function App({ retrySave }: { retrySave: () => void }) {
                 <Alert severity="error">
                     Canonical curriculum or manifest failed to load or validate. Check the bundled JSON files.
                 </Alert>
-                <Button
+                <Button data-testid={`App.retry`} data-component-path={`${componentPath}.retry`}
                     onClick={() => {
                         void retryCurriculum();
                         void retryManifest();
@@ -96,7 +96,7 @@ export function App({ retrySave }: { retrySave: () => void }) {
         <CourseContext.Provider value={context}>
             <AppBar data-testid={"App"} data-component-path={componentPath} position="sticky" color="primary" elevation={0}>
                 <Toolbar sx={{ gap: 0.5, flexWrap: "wrap", minHeight: 64 }}>
-                    <Button
+                    <Button data-testid={`App.home`} data-component-path={`${componentPath}.home`}
                         color="inherit"
                         onClick={() => navigateTo(currentBookmark(progress), false)}
                         sx={{ fontWeight: 800, fontSize: 16, mr: 1 }}
@@ -104,13 +104,13 @@ export function App({ retrySave }: { retrySave: () => void }) {
                         C# Tutorial
                     </Button>
                     <Box sx={{ flex: 1 }} />
-                    <Button color="inherit" onClick={() => nav(`/contents/${progress.activeModule}`)}>
+                    <Button data-testid={`App.contents`} data-component-path={`${componentPath}.contents`} color="inherit" onClick={() => nav(`/contents/${progress.activeModule}`)}>
                         Contents
                     </Button>
-                    <Button color="inherit" onClick={() => nav("/progress")}>
+                    <Button data-testid={`App.progress`} data-component-path={`${componentPath}.progress`} color="inherit" onClick={() => nav("/progress")}>
                         Progress
                     </Button>
-                    <Button color="inherit" onClick={() => nav("/configuration")}>
+                    <Button data-testid={`App.configuration`} data-component-path={`${componentPath}.configuration`} color="inherit" onClick={() => nav("/configuration")}>
                         Configuration
                     </Button>
                     <DataTransfer />
@@ -121,7 +121,7 @@ export function App({ retrySave }: { retrySave: () => void }) {
                     {(persistence.status === "error" || persistence.status === "disabled") && (
                         <Alert
                             severity="error"
-                            action={persistence.status === "error" ? <Button onClick={retrySave}>Retry save</Button> : undefined}
+                            action={persistence.status === "error" ? <Button data-testid={`App.retrySave`} data-component-path={`${componentPath}.retrySave`} onClick={retrySave}>Retry save</Button> : undefined}
                         >
                             {persistence.message}
                         </Alert>

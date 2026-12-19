@@ -158,7 +158,7 @@ export function Navigation({
     const cardTitle = (id: string) => nameOf(id, nodes, indexes);
 
     const panel = (items: string[], previous: boolean) => (
-        <Box sx={{ minWidth: 0 }}>
+        <Box data-testid={previous ? "Navigation.previousSections" : "Navigation.forwardSections"} data-component-path={`${componentPath}.${previous ? "PreviousSections" : "ForwardSections"}`} sx={{ minWidth: 0 }}>
             <Typography fontWeight={700}>
                 {previous ? "Previous sections" : "Forward sections"}
             </Typography>
@@ -231,7 +231,7 @@ export function Navigation({
                 sx={{ border: "3px solid #b0b7c3", borderRadius: 3, p: 1.5, mt: 2 }}
             >
                 <Box className="nav-grid">
-                    <Button
+                    <Button data-testid={`Navigation.contents`} data-component-path={`${componentPath}.contents`}
                         variant="outlined"
                         onClick={() => nav(`/contents/${moduleOf(displayed)}`)}
                     >
@@ -243,20 +243,20 @@ export function Navigation({
                             {cardTitle(displayed)}
                         </Typography>
                     </Box>
-                    <Button variant="outlined" onClick={() => navigateTo(bookmark, false)}>
+                    <Button data-testid={`Navigation.resume`} data-component-path={`${componentPath}.resume`} variant="outlined" onClick={() => navigateTo(bookmark, false)}>
                         Resume
                     </Button>
-                    <Button
+                    <Button data-testid={`Navigation.back`} data-component-path={`${componentPath}.back`}
                         variant="outlined"
                         disabled={!adjacent.previous.length}
                         onClick={() => navigateTo(adjacent.previous[0])}
                     >
                         ← Back
                     </Button>
-                    <Button variant="outlined" disabled={!hasQuiz} onClick={onQuiz}>
+                    <Button data-testid={`Navigation.quiz`} data-component-path={`${componentPath}.quiz`} variant="outlined" disabled={!hasQuiz} onClick={onQuiz}>
                         Quiz
                     </Button>
-                    <Button
+                    <Button data-testid={`Navigation.next`} data-component-path={`${componentPath}.next`}
                         variant="contained"
                         disabled={!adjacent.forward.length}
                         onClick={() => navigateTo(adjacent.forward[0])}

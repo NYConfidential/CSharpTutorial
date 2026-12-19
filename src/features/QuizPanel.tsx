@@ -58,12 +58,13 @@ export function QuizPanel({
         }
     }
     return (
-        <Paper variant="outlined" sx={{ p: 2, mt: 2 }} id="quiz-panel" className="scroll-target">
+        <ComponentScope name="QuizPanel">
+        <Paper data-testid={`QuizPanel.${doc.id}`} data-component-path={componentPath} variant="outlined" sx={{ p: 2, mt: 2 }} id="quiz-panel" className="scroll-target">
             <Stack direction="row" alignItems="center">
                 <Typography variant="h6" sx={{ flex: 1 }}>
                     Interview practice
                 </Typography>
-                <Button variant="outlined" aria-expanded={expanded} onClick={onToggle}>
+                <Button data-testid={`QuizPanel.toggle`} data-component-path={`${componentPath}.toggle`} variant="outlined" aria-expanded={expanded} onClick={onToggle}>
                     {expanded ? "Collapse Quiz" : "Expand Quiz"}
                 </Button>
             </Stack>
@@ -89,13 +90,12 @@ export function QuizPanel({
                             );
 
                         return (
-        <ComponentScope name="QuizPanel">
-                            <Paper data-testid={`QuizPanel.${doc.id}`} data-component-path={componentPath} key={q.id} variant="outlined" sx={{ p: 2, my: 1 }}>
+                            <Paper data-testid={`QuizPanel.question.${q.id}`} data-component-path={`${componentPath}.InterviewQuestion`} key={q.id} variant="outlined" sx={{ p: 2, my: 1 }}>
                                 <Stack direction="row" gap={1} alignItems="start">
                                     <Typography sx={{ flex: 1, color: "#005FB8", fontWeight: 600 }}>
                                         {q.id.split(".").at(-1)} — {q.question}
                                     </Typography>
-                                    <Button
+                                    <Button data-testid={`QuizPanel.revealAnswer.${q.id}`} data-component-path={`${componentPath}.revealAnswer`}
                                         size="small"
                                         variant="outlined"
                                         onClick={toggle}
@@ -109,7 +109,7 @@ export function QuizPanel({
                                         <Typography sx={{ my: 1, whiteSpace: "pre-wrap" }}>
                                             {q.answer}
                                         </Typography>
-                                        <Button fullWidth size="small" onClick={toggle}>
+                                        <Button data-testid={`QuizPanel.collapseAnswer.${q.id}`} data-component-path={`${componentPath}.collapseAnswer`} fullWidth size="small" onClick={toggle}>
                                             Collapse answer
                                         </Button>
                                     </>
@@ -120,7 +120,7 @@ export function QuizPanel({
                     {doc.interview.quiz.length > 0 && (
                         <>
                             {!started ? (
-                                <Button
+                                <Button data-testid={`QuizPanel.startAssessment`} data-component-path={`${componentPath}.startAssessment`}
                                     variant="contained"
                                     sx={{ my: 2 }}
                                     onClick={() => {
@@ -142,7 +142,7 @@ export function QuizPanel({
                                     {doc.interview.quiz.map((q) => (
                                         <Box key={q.id} sx={{ my: 2 }}>
                                             <Typography fontWeight={600}>{q.question}</Typography>
-                                            <RadioGroup
+                                            <RadioGroup data-testid={`QuizPanel.options.${q.id}`} data-component-path={`${componentPath}.RadioGroup`}
                                                 value={answers[q.id] ?? ""}
                                                 onChange={(_, value) =>
                                                     setAnswers((prev) => ({
@@ -152,7 +152,7 @@ export function QuizPanel({
                                                 }
                                             >
                                                 {q.options.map((option, i) => (
-                                                    <FormControlLabel
+                                                    <FormControlLabel data-testid={`QuizPanel.option.${q.id}.${i}`} data-component-path={`${componentPath}.RadioGroup.Option`}
                                                         disabled={result !== null}
                                                         key={i}
                                                         value={i}
@@ -185,7 +185,7 @@ export function QuizPanel({
                                             <Alert severity="info">
                                                 Score: {result.correct} / {result.total}
                                             </Alert>
-                                            <Button
+                                            <Button data-testid={`QuizPanel.closeAssessment`} data-component-path={`${componentPath}.closeAssessment`}
                                                 onClick={() => {
                                                     setStarted(false);
                                                     setAnswers({});
@@ -197,7 +197,7 @@ export function QuizPanel({
                                         </Stack>
                                     ) : (
                                         <Stack direction="row" gap={1}>
-                                            <Button
+                                            <Button data-testid={`QuizPanel.submitAssessment`} data-component-path={`${componentPath}.submitAssessment`}
                                                 variant="contained"
                                                 disabled={doc.interview.quiz.some(
                                                     (q) => answers[q.id] === undefined,
@@ -206,7 +206,7 @@ export function QuizPanel({
                                             >
                                                 Submit assessment
                                             </Button>
-                                            <Button
+                                            <Button data-testid={`QuizPanel.cancelAssessment`} data-component-path={`${componentPath}.cancelAssessment`}
                                                 onClick={() => {
                                                     setStarted(false);
                                                     setAnswers({});
@@ -221,7 +221,7 @@ export function QuizPanel({
                             )}
                         </>
                     )}
-                    <Button fullWidth variant="outlined" onClick={onToggle} sx={{ mt: 2 }}>
+                    <Button data-testid={`QuizPanel.collapseInterview`} data-component-path={`${componentPath}.collapseInterview`} fullWidth variant="outlined" onClick={onToggle} sx={{ mt: 2 }}>
                         Collapse Interview Questions
                     </Button>
                 </Box>

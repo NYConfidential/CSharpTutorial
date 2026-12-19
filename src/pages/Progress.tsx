@@ -72,7 +72,7 @@ export function ProgressPage() {
                     <Typography variant="h6" sx={{ flex: 1 }}>
                         Reading progress
                     </Typography>
-                    <Button
+                    <Button data-testid={`ProgressPage.resume`} data-component-path={`${componentPath}.resume`}
                         variant="contained"
                         onClick={() => navigateTo(currentBookmark(progress), false)}
                     >

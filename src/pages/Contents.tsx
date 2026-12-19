@@ -41,7 +41,7 @@ export function ContentsPage() {
             <Paper variant="outlined" sx={{ p: 2, alignSelf: "start" }}>
                 <Typography variant="h6">All modules</Typography>
                 {modules.map((m) => (
-                    <Button
+                    <Button data-testid={`ContentsPage.module.${m.id}`} data-component-path={`${componentPath}.module`}
                         key={m.id}
                         fullWidth
                         onClick={() => nav(`/contents/${m.id}`)}
@@ -103,7 +103,7 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
                         borderBottom: "1px solid #e6ebf1",
                     }}
                 >
-                    <Button
+                    <Button data-testid={`ContentsTree.entry.${entry.id}`} data-component-path={`${componentPath}.entry`}
                         variant="text"
                         onClick={() => (children.length ? toggle(entry.id) : navigateTo(entry.id))}
                         aria-expanded={children.length ? expanded : undefined}
@@ -172,8 +172,8 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
                 <Typography variant="h6" sx={{ flex: 1 }}>
                     Contents
                 </Typography>
-                <Button onClick={() => setCollapsed([])}>Expand all</Button>
-                <Button
+                <Button data-testid={`ContentsTree.expandAll`} data-component-path={`${componentPath}.expandAll`} onClick={() => setCollapsed([])}>Expand all</Button>
+                <Button data-testid={`ContentsTree.collapseAll`} data-component-path={`${componentPath}.collapseAll`}
                     onClick={() =>
                         setCollapsed(
                             entries.filter((e) => e.id !== root && entries.some((c) => c.parent === e.id)).map((e) => e.id),
@@ -182,7 +182,7 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
                 >
                     Collapse all
                 </Button>
-                <Button variant="outlined" onClick={() => navigateTo(currentBookmark(progress), false)}>
+                <Button data-testid={`ContentsTree.backToLesson`} data-component-path={`${componentPath}.backToLesson`} variant="outlined" onClick={() => navigateTo(currentBookmark(progress), false)}>
                     Back to lesson
                 </Button>
             </Stack>

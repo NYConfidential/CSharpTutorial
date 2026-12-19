@@ -179,7 +179,7 @@ export function ExampleCard({ example, doc }: { example: Example; doc: TutorialD
                 title={`${example.id.split(".E").at(-1)?.replace(/^/, "E")} — ${example.title}`}
                 level="Example"
                 extra={
-                    <Button
+                    <Button data-testid={`ExampleCard.explain.${example.id}`} data-component-path={`${componentPath}.explain`}
                         size="small"
                         variant="outlined"
                         onClick={() => {
@@ -192,7 +192,7 @@ export function ExampleCard({ example, doc }: { example: Example; doc: TutorialD
                 }
             />
             <CodePanel example={example} />
-            <Dialog
+            <Dialog data-testid={`ExampleCard.dialog.${example.id}`} data-component-path={`${componentPath}.Dialog`}
                 open={open}
                 onClose={() => setOpen(false)}
                 maxWidth="md"
@@ -226,8 +226,8 @@ export function ExampleCard({ example, doc }: { example: Example; doc: TutorialD
                     )}
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={copyPrompt}>Copy AI request</Button>
-                    <Button onClick={() => setOpen(false)} variant="contained">
+                    <Button data-testid={`ExampleCard.copyRequest.${example.id}`} data-component-path={`${componentPath}.copyRequest`} onClick={copyPrompt}>Copy AI request</Button>
+                    <Button data-testid={`ExampleCard.resume.${example.id}`} data-component-path={`${componentPath}.resume`} onClick={() => setOpen(false)} variant="contained">
                         Resume tutorial
                     </Button>
                 </DialogActions>
@@ -237,6 +237,17 @@ export function ExampleCard({ example, doc }: { example: Example; doc: TutorialD
     );
 }
 export function RenderBlock({ block, doc }: { block: Block; doc: TutorialDocument }) {
+    const componentPath = useComponentPath("RenderBlock");
+    return (
+        <ComponentScope name="RenderBlock">
+            <Box data-testid={`RenderBlock.${block.kind}.${"id" in block ? block.id : doc.id}`} data-component-path={componentPath}>
+                <BlockContent block={block} doc={doc} />
+            </Box>
+        </ComponentScope>
+    );
+}
+
+function BlockContent({ block, doc }: { block: Block; doc: TutorialDocument }) {
     switch (block.kind) {
         case "heading":
             return (
@@ -310,7 +321,7 @@ export function ReferenceCard({
                 >
                     {reference.id.split(".").at(-1)} — {reference.title}
                 </Typography>
-                <Button
+                <Button data-testid={`ReferenceCard.toggleReference.${reference.id}`} data-component-path={`${componentPath}.toggleReference`}
                     size="small"
                     variant="outlined"
                     onClick={() => setExpanded((v) => !v)}
@@ -328,7 +339,7 @@ export function ReferenceCard({
                     {reference.examples.map((e) => (
                         <ExampleCard key={e.id} example={e} doc={doc} />
                     ))}
-                    <Button fullWidth variant="outlined" onClick={() => setExpanded(false)}>
+                    <Button data-testid={`ReferenceCard.collapseReference.${reference.id}`} data-component-path={`${componentPath}.collapseReference`} fullWidth variant="outlined" onClick={() => setExpanded(false)}>
                         Collapse reference
                     </Button>
                 </Box>

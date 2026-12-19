@@ -43,7 +43,7 @@ export function ReaderPage() {
         return (
             <Alert severity="warning">
                 Unknown tutorial location: {id}.{" "}
-                <Button onClick={() => nav("/contents")}>Open contents</Button>
+                <Button data-testid={`ReaderPage.openContents`} data-component-path={`${componentPath}.openContents`} onClick={() => nav("/contents")}>Open contents</Button>
             </Alert>
         );
     return (
@@ -121,7 +121,7 @@ function ReaderContent({
                         Senior · Lead · Principal · C# 14 / .NET 10
                     </Typography>
                 </Box>
-                <Button variant="outlined" onClick={() => nav(`/contents/${moduleOf(unit)}`)}>
+                <Button data-testid={`ReaderContent.contents`} data-component-path={`${componentPath}.contents`} variant="outlined" onClick={() => nav(`/contents/${moduleOf(unit)}`)}>
                     Contents
                 </Button>
             </Stack>
@@ -138,7 +138,7 @@ function ReaderContent({
             {loadError && (
                 <Alert
                     severity="error"
-                    action={<Button onClick={() => void retry()}>Retry</Button>}
+                    action={<Button data-testid={`ReaderContent.retry`} data-component-path={`${componentPath}.retry`} onClick={() => void retry()}>Retry</Button>}
                 >
                     Could not load or validate the bundled JSON document.
                 </Alert>
@@ -174,16 +174,16 @@ function ReaderContent({
                             <Typography flex={1}>
                                 {n.id} — {n.title}
                             </Typography>
-                            <Button size="small" onClick={() => navigateTo(n.id)}>
+                            <Button data-testid={`ReaderContent.openChild.${n.id}`} data-component-path={`${componentPath}.openChild`} size="small" onClick={() => navigateTo(n.id)}>
                                 Open →
                             </Button>
                         </Stack>
                     ))}
                     <Stack direction="row" flexWrap="wrap" gap={1} sx={{ my: 2 }}>
-                        <Button variant="outlined" onClick={() => setRequest((v) => !v)}>
+                        <Button data-testid={`ReaderContent.toggleRequest`} data-component-path={`${componentPath}.toggleRequest`} variant="outlined" onClick={() => setRequest((v) => !v)}>
                             {request ? "Hide" : "Show"} content-generation request
                         </Button>
-                        <Button onClick={copyRequest}>Copy request</Button>
+                        <Button data-testid={`ReaderContent.copyRequest`} data-component-path={`${componentPath}.copyRequest`} onClick={copyRequest}>Copy request</Button>
                     </Stack>
                     {request && <pre className="request-text">{prompt}</pre>}
                     {notice && <Typography role="status">{notice}</Typography>}
@@ -219,7 +219,7 @@ function ReaderContent({
                 </Box>
             )}
             {!doc && id !== unit && (
-                <Button sx={{ mt: 2 }} onClick={() => mark(id, true)}>
+                <Button data-testid={`ReaderContent.bookmark`} data-component-path={`${componentPath}.bookmark`} sx={{ mt: 2 }} onClick={() => mark(id, true)}>
                     Bookmark {nameOf(id, nodes, indexes)}
                 </Button>
             )}

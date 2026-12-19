@@ -128,7 +128,7 @@ export function DataTransfer() {
             >
                 Data
             </Button>
-            <Dialog
+            <Dialog data-testid="DataTransfer.dialog" data-component-path={`${componentPath}.Dialog`}
                 open={open}
                 fullWidth
                 maxWidth="sm"
@@ -150,7 +150,7 @@ export function DataTransfer() {
                             No remote writes or automatic synchronization. Backups may contain
                             private learning data; do not publish them in a public repository.
                         </Alert>
-                        <input
+                        <input data-testid="DataTransfer.fileInput" data-component-path={`${componentPath}.FileInput`}
                             ref={input}
                             type="file"
                             accept=".json,application/json"
@@ -161,17 +161,17 @@ export function DataTransfer() {
                                 e.target.value = "";
                             }}
                         />
-                        <Button variant="contained" onClick={() => void exportBackup()}>
+                        <Button data-testid={`DataTransfer.export`} data-component-path={`${componentPath}.export`} variant="contained" onClick={() => void exportBackup()}>
                             Export complete backup
                         </Button>
-                        <Button variant="outlined" onClick={() => input.current?.click()}>
+                        <Button data-testid={`DataTransfer.import`} data-component-path={`${componentPath}.import`} variant="outlined" onClick={() => input.current?.click()}>
                             Import JSON document or backup
                         </Button>
                         <Typography variant="caption" color="text.secondary">
                             On Android the native share sheet is used for backup export. Use the
                             text copy fallback if sharing or downloading does not work.
                         </Typography>
-                        <Button
+                        <Button data-testid={`DataTransfer.copy`} data-component-path={`${componentPath}.copy`}
                             size="small"
                             onClick={async () => {
                                 try {
@@ -192,10 +192,10 @@ export function DataTransfer() {
                                     ? "This will replace all current progress and imported documents on this device. Export a backup first if needed."
                                     : `Import ${pending.value.id} version ${pending.value.version}? This replaces any local override of that document.`}
                                 <Stack direction="row" gap={1} sx={{ mt: 1 }}>
-                                    <Button variant="contained" onClick={confirm}>
+                                    <Button data-testid={`DataTransfer.confirm`} data-component-path={`${componentPath}.confirm`} variant="contained" onClick={confirm}>
                                         Confirm import
                                     </Button>
-                                    <Button onClick={() => setPending(null)}>Cancel</Button>
+                                    <Button data-testid={`DataTransfer.cancel`} data-component-path={`${componentPath}.cancel`} onClick={() => setPending(null)}>Cancel</Button>
                                 </Stack>
                             </Alert>
                         )}
@@ -217,7 +217,7 @@ export function DataTransfer() {
                     </Stack>
                 </DialogContent>
                 <DialogActions>
-                    <Button
+                    <Button data-testid={`DataTransfer.close`} data-component-path={`${componentPath}.close`}
                         onClick={() => {
                             setPending(null);
                             setOpen(false);

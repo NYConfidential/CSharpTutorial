@@ -67,7 +67,7 @@ export function ConfigurationPage() {
                 {isError && (
                     <Alert
                         severity="error"
-                        action={<Button onClick={() => void refetch()}>Retry</Button>}
+                        action={<Button data-testid={`ConfigurationPage.retry`} data-component-path={`${componentPath}.retry`} onClick={() => void refetch()}>Retry</Button>}
                     >
                         Configuration failed validation or could not be loaded.
                     </Alert>
