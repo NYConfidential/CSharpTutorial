@@ -5,15 +5,24 @@ const assert = require("node:assert/strict");
 const root = path.resolve(__dirname, "../public/data");
 const curriculum = JSON.parse(fs.readFileSync(path.join(root, "curriculum.json"), "utf8"));
 const canonical = new Map(curriculum.nodes.map((n) => [n.id, n]));
-const dir = path.join(root, "topics");
+const dir = path.join(root, "modules");
 
-const documents = fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(".json"))
-    .map((file) => {
-        const doc = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+// Discover documents recursively without relying on filesystem enumeration order.
+function discover(directory) {
+    return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+        const location = path.join(directory, entry.name);
+        return entry.isDirectory() ? discover(location) : entry.isFile() && entry.name.endsWith(".json") ? [location] : [];
+    });
+}
+
+const documents = discover(dir).map((location) => {
+        const file = path.basename(location);
+        const relative = path.relative(root, location).split(path.sep).join("/");
+        const doc = JSON.parse(fs.readFileSync(location, "utf8"));
         assert.equal(doc.schemaVersion, 1);
         assert.equal(file, `${doc.id}.json`);
+        const [module, lesson, topic] = doc.id.split(".");
+        assert.equal(relative, `modules/${module}${lesson ? `/lessons/${lesson}` : ""}${topic ? "/topics" : ""}/${file}`);
         assert.ok(canonical.has(doc.id) && canonical.get(doc.id).kind !== "Subtopic");
         assert.equal(doc.title, canonical.get(doc.id).title);
 
@@ -41,7 +50,7 @@ const documents = fs
         );
         return {
             id: doc.id,
-            path: `topics/${file}`,
+            path: relative,
             bookmarkIds,
             headings,
             examples: [...main, ...extra].map(({ id, title, parent }) => ({ id, title, parent })),

@@ -23,7 +23,7 @@ import {
 const json = (file: string): unknown =>
     JSON.parse(readFileSync(resolve(process.cwd(), "public/data", file), "utf8"));
 
-const seed = () => parseTutorial(json("topics/M4.L1.T1.json"));
+const seed = () => parseTutorial(json("modules/M4/lessons/L1/topics/M4.L1.T1.json"));
 test("preserves the original baseline model checks", () => {
     expect(validateConfiguration().every((r) => r.passed)).toBe(true);
 });

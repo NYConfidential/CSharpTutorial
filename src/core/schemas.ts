@@ -171,6 +171,14 @@ export const tutorialSchema = documentSchema.superRefine((doc, ctx) => {
             if (!seen.has(n.id)) issue(`Reviewed topic missing canonical subtopic ${n.id}`);
     }
 });
+// Resolve the canonical publication path for a module, lesson or topic.
+export function documentPath(id: string): string {
+    const [module, lesson, topic, ...rest] = id.split(".");
+    if (!/^M[1-9]\d*$/.test(module) || rest.length ||
+        (lesson !== undefined && !/^L[1-9]\d*$/.test(lesson)) ||
+        (topic !== undefined && !/^T[1-9]\d*$/.test(topic))) return "";
+    return `modules/${module}${lesson ? `/lessons/${lesson}` : ""}${topic ? "/topics" : ""}/${id}.json`;
+}
 export const manifestSchema = z
     .object({
         schemaVersion: z.literal(1),
@@ -178,7 +186,7 @@ export const manifestSchema = z
         documents: z.array(
             z.object({
                 id,
-                path: z.string().regex(/^topics\/M[1-9]\d*(?:\.[A-Za-z0-9]+)*\.json$/),
+                path: z.string().regex(/^modules\/M[1-9]\d*(?:\/lessons\/L[1-9]\d*(?:\/topics)?)?\/M[1-9]\d*(?:\.L[1-9]\d*(?:\.T[1-9]\d*)?)?\.json$/),
                 bookmarkIds: z.array(id),
                 headings: z.array(z.object({ id, parent: id, title, level: headingLevel })),
                 examples: z.array(z.object({ id, title, parent: id })),
@@ -190,7 +198,7 @@ export const manifestSchema = z
         for (const d of m.documents) {
             if (
                 seen.has(d.id) ||
-                d.path !== `topics/${d.id}.json` ||
+                d.path !== documentPath(d.id) ||
                 d.bookmarkIds.some((b) => !isWithin(b, d.id)) ||
                 new Set(d.bookmarkIds).size !== d.bookmarkIds.length
             )

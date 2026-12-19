@@ -35,10 +35,10 @@ try {
     );
 
     const doc = JSON.parse(
-        fs.readFileSync(path.join(root, "public/data/topics/M4.L1.T1.json"), "utf8"),
+        fs.readFileSync(path.join(root, "public/data/modules/M4/lessons/L1/topics/M4.L1.T1.json"), "utf8"),
     );
 
-    const index = e.indexDocument(doc, "topics/M4.L1.T1.json");
+    const index = e.indexDocument(doc, "modules/M4/lessons/L1/topics/M4.L1.T1.json");
     const initial = e.initialSnapshot();
     const checkpoint = "M4.L1.T1.St1.E05.B";
     const order = e.knownOrder(nodes, manifest.documents, "M4");
