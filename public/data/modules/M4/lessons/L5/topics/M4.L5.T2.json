@@ -1,0 +1,100 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L5.T2",
+    "version": 1,
+    "title": "Applications",
+    "status": "draft",
+    "provenance": "New draft based on canonical M4 curriculum; expected outputs not executed; full A037 and technical review pending.",
+    "introduction": "Span-based APIs enable allocation-conscious synchronous processing; asynchronous code requires careful separation of views from suspension and ownership.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L5.T2.St1",
+            "parent": "M4.L5.T2",
+            "title": "Span",
+            "level": "Subtopic",
+            "text": "Span<T> provides a mutable contiguous view; ReadOnlySpan<T> restricts writes through the view. Slicing creates another view, not a copy of elements. Bounds checking protects managed access, subject to runtime optimization. A readonly view does not freeze the underlying buffer. Memory<T> and ReadOnlyMemory<T> are ordinary structs that can be retained across asynchronous operations; their Span properties expose temporary ref-like views."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L5.T2.St1.S1",
+            "parent": "M4.L5.T2.St1",
+            "title": "Slicing and aliasing",
+            "level": "Section",
+            "text": "Slice changes the range of a view while preserving the backing storage. Mutating the slice changes the corresponding array element."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L5.T2.St1.E01",
+            "parent": "M4.L5.T2.St1.S1",
+            "title": "Slicing and aliasing",
+            "code": "using System;\nint[] values = { 10, 20, 30 };\nSpan<int> span = values.AsSpan();\nSpan<int> slice = span.Slice(1, 2);\nslice[0] = 99;\nConsole.WriteLine(values[1]);",
+            "output": "99",
+            "explanation": "The slice starts at index one and aliases that part of the array.",
+            "language": "csharp",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L5.T2.St2",
+            "parent": "M4.L5.T2",
+            "title": "Async and iterator restrictions",
+            "level": "Subtopic",
+            "text": "C# 13 and later allow ref struct locals in async and iterator methods when they do not need to survive suspension. A ref-like value cannot be preserved across await or yield return. The generated state machine may be heap-resident, so storing a ref-like value in it is prohibited. Use Memory<T> or another suitable owner across suspension, and acquire a span only in a non-suspending region. The caller must keep pooled memory leased until all consumers finish."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L5.T2.St2.S1",
+            "parent": "M4.L5.T2.St2",
+            "title": "Memory across await",
+            "level": "Section",
+            "text": "A Memory<int> value survives an await. A synchronous helper acquires a span afterwards, keeping the ref-like view outside the state machine's suspended state."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L5.T2.St2.E01",
+            "parent": "M4.L5.T2.St2.S1",
+            "title": "Memory across await",
+            "code": "using System;\nusing System.Threading.Tasks;\nMemory<int> memory = new int[] { 2, 3 };\nawait Task.Yield();\nConsole.WriteLine(Sum(memory));\nstatic int Sum(Memory<int> memory)\n{\n    ReadOnlySpan<int> span = memory.Span;\n    return span[0] + span[1];\n}",
+            "output": "5",
+            "explanation": "Memory is storable; the span exists only during the synchronous helper.",
+            "language": "csharp",
+            "isFragment": false
+        }
+    ],
+    "references": [
+        {
+            "id": "M4.L5.T2.AR01",
+            "title": "Engineering trade-offs and verification",
+            "overview": "Use synchronous spans for bounded work and memory plus ownership contracts for asynchronous pipelines.",
+            "details": "Do not retain a span across suspension or return pooled memory before asynchronous consumers finish. Memory<T> is an ordinary struct representing a storable region; Span<T> is ref-like and cannot be hoisted across suspension. Verify assumptions using compiler diagnostics, focused tests and representative runtime measurements.",
+            "examples": []
+        }
+    ],
+    "interview": {
+        "traps": [
+            "Do not retain a span across suspension or return pooled memory before asynchronous consumers finish."
+        ],
+        "takeaway": "Use synchronous spans for bounded work and memory plus ownership contracts for asynchronous pipelines.",
+        "questions": [
+            {
+                "id": "M4.L5.T2.IQ01",
+                "question": "Why can Memory<T> cross await when Span<T> cannot?",
+                "answer": "Memory<T> is an ordinary struct representing a storable region; Span<T> is ref-like and cannot be hoisted across suspension."
+            }
+        ],
+        "quiz": [
+            {
+                "id": "M4.L5.T2.Q01",
+                "question": "Does slicing a Span<int> copy its elements?",
+                "options": [
+                    "Yes, always",
+                    "No, it creates another view",
+                    "Only if the array is managed"
+                ],
+                "correctIndex": 1,
+                "rationale": "Slice adjusts the view's range while retaining the same backing storage."
+            }
+        ]
+    }
+}

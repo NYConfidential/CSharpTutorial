@@ -1,0 +1,100 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L3.T1",
+    "version": 1,
+    "title": "Tuples",
+    "status": "draft",
+    "provenance": "New draft based on canonical M4 curriculum; expected outputs not executed; full A037 and technical review pending.",
+    "introduction": "Tuples group heterogeneous values without requiring a new nominal type. Distinguish reference-type System.Tuple from value-type System.ValueTuple; the latter underlies C# tuple syntax.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L3.T1.St1",
+            "parent": "M4.L3.T1",
+            "title": "ValueTuple",
+            "level": "Subtopic",
+            "text": "System.ValueTuple is a family of mutable structs. The non-generic empty ValueTuple also provides factory methods. Generic arities one through seven contain Item1 through ItemN fields; the eight-parameter form uses TRest for nested representation. System.Tuple is a reference-type family with a non-generic static factory class and generic arities one through eight, using properties rather than mutable public fields. C# tuple assignment copies the value, but references inside remain shared. Boxing a value tuple creates a boxed copy; the JIT may optimize physical copying."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L3.T1.St1.S1",
+            "parent": "M4.L3.T1.St1",
+            "title": "Value representation and aliasing",
+            "level": "Section",
+            "text": "A tuple containing a reference field demonstrates shallow copying. Tuple equality operators compare elements using applicable operators, whereas ValueTuple.Equals uses default equality comparers; these are not universally equivalent."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L3.T1.St1.E01",
+            "parent": "M4.L3.T1.St1.S1",
+            "title": "Value representation and aliasing",
+            "code": "using System;\nusing System.Collections.Generic;\n(int Count, List<int> Items) first = (1, new List<int> { 10 });\n(int Count, List<int> Items) second = first;\nsecond.Count = 2;\nsecond.Items.Add(20);\nConsole.WriteLine(first.Count);\nConsole.WriteLine(first.Items.Count);",
+            "output": "1\n2",
+            "explanation": "Count is copied independently. Both Items fields point to the same List<int>.",
+            "language": "csharp",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L3.T1.St2",
+            "parent": "M4.L3.T1",
+            "title": "Tuple names",
+            "level": "Subtopic",
+            "text": "Tuple element names are compile-time aliases for underlying ItemN fields. They do not create distinct runtime types or affect structural type identity. TupleElementNamesAttribute can encode names on metadata-bearing declarations. Names are useful for readability but are not a substitute for a nominal public contract. Conversions operate elementwise where applicable; assignment may warn about ignored names."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L3.T1.St2.S1",
+            "parent": "M4.L3.T1.St2",
+            "title": "Names and runtime type",
+            "level": "Section",
+            "text": "Different names do not create different generic instantiations. Reflection on the tuple runtime type exposes Item1 and Item2, not the source aliases."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L3.T1.St2.E01",
+            "parent": "M4.L3.T1.St2.S1",
+            "title": "Names and runtime type",
+            "code": "using System;\n(int X, int Y) point = (3, 4);\n(int Width, int Height) size = point;\nConsole.WriteLine(size.Width);\nConsole.WriteLine(point.GetType() == size.GetType());",
+            "output": "3\nTrue",
+            "explanation": "Both values have runtime type System.ValueTuple<int,int>; assignment copies elements.",
+            "language": "csharp",
+            "isFragment": false
+        }
+    ],
+    "references": [
+        {
+            "id": "M4.L3.T1.AR01",
+            "title": "Engineering trade-offs and verification",
+            "overview": "Use named tuples for local results and nominal types for durable APIs with invariants.",
+            "details": "Do not assume tuple names participate in equality or create domain types. The eighth generic argument is a nested rest tuple, recursively encoding remaining elements. The language presents flattened tuple syntax. Verify assumptions using compiler diagnostics, focused tests and representative runtime measurements.",
+            "examples": []
+        }
+    ],
+    "interview": {
+        "traps": [
+            "Do not assume tuple names participate in equality or create domain types."
+        ],
+        "takeaway": "Use named tuples for local results and nominal types for durable APIs with invariants.",
+        "questions": [
+            {
+                "id": "M4.L3.T1.IQ01",
+                "question": "How are tuples with more than seven elements represented?",
+                "answer": "The eighth generic argument is a nested rest tuple, recursively encoding remaining elements. The language presents flattened tuple syntax."
+            }
+        ],
+        "quiz": [
+            {
+                "id": "M4.L3.T1.Q01",
+                "question": "Which declaration changes runtime tuple identity?",
+                "options": [
+                    "Renaming element X to Width",
+                    "Changing an element type from int to string",
+                    "Changing a local variable name"
+                ],
+                "correctIndex": 1,
+                "rationale": "Generic element types determine the constructed runtime type; source names do not."
+            }
+        ]
+    }
+}

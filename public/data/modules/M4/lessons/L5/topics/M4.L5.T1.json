@@ -1,0 +1,100 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L5.T1",
+    "version": 1,
+    "title": "Lifetime",
+    "status": "draft",
+    "provenance": "New draft based on canonical M4 curriculum; expected outputs not executed; full A037 and technical review pending.",
+    "introduction": "Ref-like types express bounded lifetimes and restrict escape. A ref struct can hold managed references into storage that must remain valid for its use.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L5.T1.St1",
+            "parent": "M4.L5.T1",
+            "title": "Stack-only restrictions",
+            "level": "Subtopic",
+            "text": "A ref struct cannot be boxed, stored as a field of an ordinary class or non-ref struct, or used as an array element. It cannot be captured by a lambda. Modern C# permits ref structs to implement interfaces, but conversion to an interface reference would box and is prohibited. Generic use requires an appropriately declared allows ref struct anti-constraint. These restrictions concern lifetime and escape, not a guarantee that the JIT physically stores every value on a stack."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L5.T1.St1.S1",
+            "parent": "M4.L5.T1.St1",
+            "title": "A view over stack storage",
+            "level": "Section",
+            "text": "A Span<int> can refer to stackalloc storage. It can also refer to heap arrays or unmanaged memory; the span itself is ref-like."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L5.T1.St1.E01",
+            "parent": "M4.L5.T1.St1.S1",
+            "title": "A view over stack storage",
+            "code": "using System;\nSpan<int> values = stackalloc int[2];\nvalues[0] = 4;\nvalues[1] = 6;\nConsole.WriteLine(values[0] + values[1]);",
+            "output": "10",
+            "explanation": "The view is usable within the permitted lifetime of the stack storage.",
+            "language": "csharp",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L5.T1.St2",
+            "parent": "M4.L5.T1",
+            "title": "Ref safety",
+            "level": "Subtopic",
+            "text": "The compiler reasons about safe-context and ref-safe-context to prevent references and ref-like values from escaping their valid storage. scoped restricts escape of a parameter or local. Ref returns may expose sufficiently long-lived storage, such as an array element, but cannot return a reference to an ordinary local. The caller must preserve ownership and avoid invalidating externally managed storage."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L5.T1.St2.S1",
+            "parent": "M4.L5.T1.St2",
+            "title": "Returning an alias to an array element",
+            "level": "Section",
+            "text": "An array element can be returned by reference. The managed reference aliases storage owned by the array, not a local copy."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L5.T1.St2.E01",
+            "parent": "M4.L5.T1.St2.S1",
+            "title": "Returning an alias to an array element",
+            "code": "using System;\nint[] values = { 1, 2 };\nref int element = ref First(values);\nelement = 9;\nConsole.WriteLine(values[0]);\nstatic ref int First(int[] values) => ref values[0];",
+            "output": "9",
+            "explanation": "The ref return and ref local preserve aliasing to the element.",
+            "language": "csharp",
+            "isFragment": false
+        }
+    ],
+    "references": [
+        {
+            "id": "M4.L5.T1.AR01",
+            "title": "Engineering trade-offs and verification",
+            "overview": "Use scoped and ref-like types to communicate bounded borrowing; retain explicit ownership contracts for external buffers.",
+            "details": "Stack-only is not synonymous with stack-backed data; never infer lifetime from an address alone. A boxed object could survive the lifetime of references held by the ref-like value, defeating escape restrictions. Verify assumptions using compiler diagnostics, focused tests and representative runtime measurements.",
+            "examples": []
+        }
+    ],
+    "interview": {
+        "traps": [
+            "Stack-only is not synonymous with stack-backed data; never infer lifetime from an address alone."
+        ],
+        "takeaway": "Use scoped and ref-like types to communicate bounded borrowing; retain explicit ownership contracts for external buffers.",
+        "questions": [
+            {
+                "id": "M4.L5.T1.IQ01",
+                "question": "Why is boxing a ref struct prohibited?",
+                "answer": "A boxed object could survive the lifetime of references held by the ref-like value, defeating escape restrictions."
+            }
+        ],
+        "quiz": [
+            {
+                "id": "M4.L5.T1.Q01",
+                "question": "Which operation is prohibited?",
+                "options": [
+                    "Creating a span over an array",
+                    "Boxing a Span<int>",
+                    "Passing a span to a synchronous method"
+                ],
+                "correctIndex": 1,
+                "rationale": "Boxing would place a ref-like value in an object capable of escaping its safe lifetime."
+            }
+        ]
+    }
+}

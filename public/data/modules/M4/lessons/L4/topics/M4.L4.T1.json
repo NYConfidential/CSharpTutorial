@@ -1,0 +1,100 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L4.T1",
+    "version": 1,
+    "title": "Analysis",
+    "status": "draft",
+    "provenance": "New draft based on canonical M4 curriculum; expected outputs not executed; full A037 and technical review pending.",
+    "introduction": "Nullable reference types describe intended nullability and enable compiler analysis; they do not introduce a distinct CLR reference type or automatic runtime checks.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L4.T1.St1",
+            "parent": "M4.L4.T1",
+            "title": "Nullable annotations",
+            "level": "Subtopic",
+            "text": "With nullable annotations enabled, string denotes an intended non-null reference and string? denotes a reference that may be null. Both use System.String at runtime. Nullable<T> for value types is different: int? is a constructed value type. Nullability metadata can be consumed by tools and frameworks; it does not enforce a runtime guard. Annotation and warning contexts can be configured separately."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L4.T1.St1.S1",
+            "parent": "M4.L4.T1.St1",
+            "title": "Runtime identity and annotations",
+            "level": "Section",
+            "text": "A nullable reference variable can contain a non-null string or null. The example illustrates ordinary runtime behavior, not a new wrapper type."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L4.T1.St1.E01",
+            "parent": "M4.L4.T1.St1.S1",
+            "title": "Runtime identity and annotations",
+            "code": "#nullable enable\nusing System;\nstring? optional = \"Ada\";\nstring required = \"Ada\";\nConsole.WriteLine(optional.GetType() == required.GetType());\noptional = null;\nConsole.WriteLine(optional is null);",
+            "output": "True\nTrue",
+            "explanation": "The compiler recognizes the initial non-null state; both references initially refer to strings.",
+            "language": "csharp",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L4.T1.St2",
+            "parent": "M4.L4.T1",
+            "title": "Flow analysis",
+            "level": "Subtopic",
+            "text": "The compiler tracks null-state along control-flow paths. A null test, throw guard or recognized contract can refine a maybe-null value to not-null. The analysis is conservative and cannot guarantee arbitrary aliasing or concurrent mutation invariants. Prefer capturing a property result into a local before checking and using it when its getter may change."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L4.T1.St2.S1",
+            "parent": "M4.L4.T1.St2",
+            "title": "Guard and narrowing",
+            "level": "Section",
+            "text": "The early return removes the null path from subsequent code. The compiler can therefore accept dereferencing the local parameter without suppression."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L4.T1.St2.E01",
+            "parent": "M4.L4.T1.St2.S1",
+            "title": "Guard and narrowing",
+            "code": "#nullable enable\nusing System;\nPrintLength(null);\nPrintLength(\"abc\");\nstatic void PrintLength(string? value)\n{\n    if (value is null) return;\n    Console.WriteLine(value.Length);\n}",
+            "output": "3",
+            "explanation": "The first call exits. On the remaining path, value has a not-null flow state.",
+            "language": "csharp",
+            "isFragment": false
+        }
+    ],
+    "references": [
+        {
+            "id": "M4.L4.T1.AR01",
+            "title": "Engineering trade-offs and verification",
+            "overview": "Use explicit validation at trust boundaries and prefer flow-proven local values over repeated mutable property reads.",
+            "details": "Nullable annotations do not prevent null arriving from legacy code, reflection or external input. Nullable<T> requires a non-nullable value type. string? is an annotated reference type with the same runtime identity as string. Verify assumptions using compiler diagnostics, focused tests and representative runtime measurements.",
+            "examples": []
+        }
+    ],
+    "interview": {
+        "traps": [
+            "Nullable annotations do not prevent null arriving from legacy code, reflection or external input."
+        ],
+        "takeaway": "Use explicit validation at trust boundaries and prefer flow-proven local values over repeated mutable property reads.",
+        "questions": [
+            {
+                "id": "M4.L4.T1.IQ01",
+                "question": "Why is string? not equivalent to Nullable<string>?",
+                "answer": "Nullable<T> requires a non-nullable value type. string? is an annotated reference type with the same runtime identity as string."
+            }
+        ],
+        "quiz": [
+            {
+                "id": "M4.L4.T1.Q01",
+                "question": "What changes after a recognized null guard?",
+                "options": [
+                    "The runtime type changes",
+                    "The compiler's tracked null-state changes",
+                    "A new object is allocated"
+                ],
+                "correctIndex": 1,
+                "rationale": "Flow analysis narrows the possible null-state on the surviving path."
+            }
+        ]
+    }
+}

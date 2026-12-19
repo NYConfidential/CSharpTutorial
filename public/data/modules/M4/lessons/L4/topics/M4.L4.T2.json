@@ -1,0 +1,100 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L4.T2",
+    "version": 1,
+    "title": "Contracts",
+    "status": "draft",
+    "provenance": "New draft based on canonical M4 curriculum; expected outputs not executed; full A037 and technical review pending.",
+    "introduction": "Nullability contracts communicate facts that ordinary signatures cannot express. Suppression bypasses warnings without repairing invalid runtime values.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L4.T2.St1",
+            "parent": "M4.L4.T2",
+            "title": "Nullability attributes",
+            "level": "Subtopic",
+            "text": "System.Diagnostics.CodeAnalysis attributes express relationships between inputs, results and member state. NotNullWhen communicates a conditional output guarantee; MaybeNull permits a possibly null output despite a non-nullable declaration; NotNullIfNotNull relates an output to a named input; MemberNotNull describes initialized members after a call. These are contracts for static analysis, not automatically enforced runtime assertions."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L4.T2.St1.S1",
+            "parent": "M4.L4.T2.St1",
+            "title": "Try-pattern contract",
+            "level": "Section",
+            "text": "The conditional attribute lets the compiler infer that the out value is non-null when the method returns true. Implementations must actually honor the contract."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L4.T2.St1.E01",
+            "parent": "M4.L4.T2.St1.S1",
+            "title": "Try-pattern contract",
+            "code": "#nullable enable\nusing System;\nusing System.Diagnostics.CodeAnalysis;\nif (TryName(true, out string? name)) Console.WriteLine(name.Length);\nstatic bool TryName(bool available, [NotNullWhen(true)] out string? name)\n{\n    name = available ? \"Ada\" : null;\n    return available;\n}",
+            "output": "3",
+            "explanation": "A true return narrows name to not-null at the call site.",
+            "language": "csharp",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L4.T2.St2",
+            "parent": "M4.L4.T2",
+            "title": "Suppression",
+            "level": "Subtopic",
+            "text": "The postfix null-forgiving operator changes the compiler's null-state for an expression. It does not check, allocate, convert, or substitute a value at runtime. Suppression is appropriate only when a real invariant exists outside the compiler's reasoning. Prefer explicit guards, better contracts and narrowly scoped suppression rather than disabling nullable warnings globally."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L4.T2.St2.S1",
+            "parent": "M4.L4.T2.St2",
+            "title": "Suppression cannot prevent an exception",
+            "level": "Section",
+            "text": "The example deliberately violates a nullability assumption. Catching the runtime exception demonstrates that suppression does not insert a null check."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L4.T2.St2.E01",
+            "parent": "M4.L4.T2.St2.S1",
+            "title": "Suppression cannot prevent an exception",
+            "code": "#nullable enable\nusing System;\nstring? value = null;\ntry { Console.WriteLine(value!.Length); }\ncatch (NullReferenceException) { Console.WriteLine(\"Null reference\"); }",
+            "output": "Null reference",
+            "explanation": "The ! operator suppresses the diagnostic; dereferencing null still throws.",
+            "language": "csharp",
+            "isFragment": false
+        }
+    ],
+    "references": [
+        {
+            "id": "M4.L4.T2.AR01",
+            "title": "Engineering trade-offs and verification",
+            "overview": "Treat attributes as API contracts and test all branches that establish conditional guarantees.",
+            "details": "Do not add ! merely to silence warnings or use attributes to promise behavior the implementation does not provide. The attribute conveys a static contract; it does not enforce the promise at runtime. The method must establish it. Verify assumptions using compiler diagnostics, focused tests and representative runtime measurements.",
+            "examples": []
+        }
+    ],
+    "interview": {
+        "traps": [
+            "Do not add ! merely to silence warnings or use attributes to promise behavior the implementation does not provide."
+        ],
+        "takeaway": "Treat attributes as API contracts and test all branches that establish conditional guarantees.",
+        "questions": [
+            {
+                "id": "M4.L4.T2.IQ01",
+                "question": "What is the runtime effect of NotNullWhen(true)?",
+                "answer": "The attribute conveys a static contract; it does not enforce the promise at runtime. The method must establish it."
+            }
+        ],
+        "quiz": [
+            {
+                "id": "M4.L4.T2.Q01",
+                "question": "What does value! do at runtime?",
+                "options": [
+                    "Throws immediately if null",
+                    "Replaces null with a default value",
+                    "Nothing by itself"
+                ],
+                "correctIndex": 2,
+                "rationale": "The null-forgiving operator only affects compiler analysis."
+            }
+        ]
+    }
+}

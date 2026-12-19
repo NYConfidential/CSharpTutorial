@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.2.1",
+  "contentVersion": "0.2.2",
   "documents": [
     {
       "id": "M4",
@@ -509,6 +509,106 @@
       "examples": []
     },
     {
+      "id": "M4.L3.T1",
+      "path": "modules/M4/lessons/L3/topics/M4.L3.T1.json",
+      "bookmarkIds": [
+        "M4.L3.T1.St1",
+        "M4.L3.T1.St1.S1",
+        "M4.L3.T1.St1.E01",
+        "M4.L3.T1.St2",
+        "M4.L3.T1.St2.S1",
+        "M4.L3.T1.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M4.L3.T1.St1",
+          "parent": "M4.L3.T1",
+          "title": "ValueTuple",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M4.L3.T1.St1.S1",
+          "parent": "M4.L3.T1.St1",
+          "title": "Value representation and aliasing",
+          "level": "Section"
+        },
+        {
+          "id": "M4.L3.T1.St2",
+          "parent": "M4.L3.T1",
+          "title": "Tuple names",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M4.L3.T1.St2.S1",
+          "parent": "M4.L3.T1.St2",
+          "title": "Names and runtime type",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M4.L3.T1.St1.E01",
+          "parent": "M4.L3.T1.St1.S1",
+          "title": "Value representation and aliasing"
+        },
+        {
+          "id": "M4.L3.T1.St2.E01",
+          "parent": "M4.L3.T1.St2.S1",
+          "title": "Names and runtime type"
+        }
+      ]
+    },
+    {
+      "id": "M4.L3.T2",
+      "path": "modules/M4/lessons/L3/topics/M4.L3.T2.json",
+      "bookmarkIds": [
+        "M4.L3.T2.St1",
+        "M4.L3.T2.St1.S1",
+        "M4.L3.T2.St1.E01",
+        "M4.L3.T2.St2",
+        "M4.L3.T2.St2.S1",
+        "M4.L3.T2.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M4.L3.T2.St1",
+          "parent": "M4.L3.T2",
+          "title": "Patterns",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M4.L3.T2.St1.S1",
+          "parent": "M4.L3.T2.St1",
+          "title": "Positional pattern matching",
+          "level": "Section"
+        },
+        {
+          "id": "M4.L3.T2.St2",
+          "parent": "M4.L3.T2",
+          "title": "Custom deconstruct methods",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M4.L3.T2.St2.S1",
+          "parent": "M4.L3.T2.St2",
+          "title": "Explicit projection",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M4.L3.T2.St1.E01",
+          "parent": "M4.L3.T2.St1.S1",
+          "title": "Positional pattern matching"
+        },
+        {
+          "id": "M4.L3.T2.St2.E01",
+          "parent": "M4.L3.T2.St2.S1",
+          "title": "Explicit projection"
+        }
+      ]
+    },
+    {
       "id": "M4.L4",
       "path": "modules/M4/lessons/L4/M4.L4.json",
       "bookmarkIds": [
@@ -532,6 +632,106 @@
       "examples": []
     },
     {
+      "id": "M4.L4.T1",
+      "path": "modules/M4/lessons/L4/topics/M4.L4.T1.json",
+      "bookmarkIds": [
+        "M4.L4.T1.St1",
+        "M4.L4.T1.St1.S1",
+        "M4.L4.T1.St1.E01",
+        "M4.L4.T1.St2",
+        "M4.L4.T1.St2.S1",
+        "M4.L4.T1.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M4.L4.T1.St1",
+          "parent": "M4.L4.T1",
+          "title": "Nullable annotations",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M4.L4.T1.St1.S1",
+          "parent": "M4.L4.T1.St1",
+          "title": "Runtime identity and annotations",
+          "level": "Section"
+        },
+        {
+          "id": "M4.L4.T1.St2",
+          "parent": "M4.L4.T1",
+          "title": "Flow analysis",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M4.L4.T1.St2.S1",
+          "parent": "M4.L4.T1.St2",
+          "title": "Guard and narrowing",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M4.L4.T1.St1.E01",
+          "parent": "M4.L4.T1.St1.S1",
+          "title": "Runtime identity and annotations"
+        },
+        {
+          "id": "M4.L4.T1.St2.E01",
+          "parent": "M4.L4.T1.St2.S1",
+          "title": "Guard and narrowing"
+        }
+      ]
+    },
+    {
+      "id": "M4.L4.T2",
+      "path": "modules/M4/lessons/L4/topics/M4.L4.T2.json",
+      "bookmarkIds": [
+        "M4.L4.T2.St1",
+        "M4.L4.T2.St1.S1",
+        "M4.L4.T2.St1.E01",
+        "M4.L4.T2.St2",
+        "M4.L4.T2.St2.S1",
+        "M4.L4.T2.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M4.L4.T2.St1",
+          "parent": "M4.L4.T2",
+          "title": "Nullability attributes",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M4.L4.T2.St1.S1",
+          "parent": "M4.L4.T2.St1",
+          "title": "Try-pattern contract",
+          "level": "Section"
+        },
+        {
+          "id": "M4.L4.T2.St2",
+          "parent": "M4.L4.T2",
+          "title": "Suppression",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M4.L4.T2.St2.S1",
+          "parent": "M4.L4.T2.St2",
+          "title": "Suppression cannot prevent an exception",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M4.L4.T2.St1.E01",
+          "parent": "M4.L4.T2.St1.S1",
+          "title": "Try-pattern contract"
+        },
+        {
+          "id": "M4.L4.T2.St2.E01",
+          "parent": "M4.L4.T2.St2.S1",
+          "title": "Suppression cannot prevent an exception"
+        }
+      ]
+    },
+    {
       "id": "M4.L5",
       "path": "modules/M4/lessons/L5/M4.L5.json",
       "bookmarkIds": [
@@ -553,6 +753,106 @@
         }
       ],
       "examples": []
+    },
+    {
+      "id": "M4.L5.T1",
+      "path": "modules/M4/lessons/L5/topics/M4.L5.T1.json",
+      "bookmarkIds": [
+        "M4.L5.T1.St1",
+        "M4.L5.T1.St1.S1",
+        "M4.L5.T1.St1.E01",
+        "M4.L5.T1.St2",
+        "M4.L5.T1.St2.S1",
+        "M4.L5.T1.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M4.L5.T1.St1",
+          "parent": "M4.L5.T1",
+          "title": "Stack-only restrictions",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M4.L5.T1.St1.S1",
+          "parent": "M4.L5.T1.St1",
+          "title": "A view over stack storage",
+          "level": "Section"
+        },
+        {
+          "id": "M4.L5.T1.St2",
+          "parent": "M4.L5.T1",
+          "title": "Ref safety",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M4.L5.T1.St2.S1",
+          "parent": "M4.L5.T1.St2",
+          "title": "Returning an alias to an array element",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M4.L5.T1.St1.E01",
+          "parent": "M4.L5.T1.St1.S1",
+          "title": "A view over stack storage"
+        },
+        {
+          "id": "M4.L5.T1.St2.E01",
+          "parent": "M4.L5.T1.St2.S1",
+          "title": "Returning an alias to an array element"
+        }
+      ]
+    },
+    {
+      "id": "M4.L5.T2",
+      "path": "modules/M4/lessons/L5/topics/M4.L5.T2.json",
+      "bookmarkIds": [
+        "M4.L5.T2.St1",
+        "M4.L5.T2.St1.S1",
+        "M4.L5.T2.St1.E01",
+        "M4.L5.T2.St2",
+        "M4.L5.T2.St2.S1",
+        "M4.L5.T2.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M4.L5.T2.St1",
+          "parent": "M4.L5.T2",
+          "title": "Span",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M4.L5.T2.St1.S1",
+          "parent": "M4.L5.T2.St1",
+          "title": "Slicing and aliasing",
+          "level": "Section"
+        },
+        {
+          "id": "M4.L5.T2.St2",
+          "parent": "M4.L5.T2",
+          "title": "Async and iterator restrictions",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M4.L5.T2.St2.S1",
+          "parent": "M4.L5.T2.St2",
+          "title": "Memory across await",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M4.L5.T2.St1.E01",
+          "parent": "M4.L5.T2.St1.S1",
+          "title": "Slicing and aliasing"
+        },
+        {
+          "id": "M4.L5.T2.St2.E01",
+          "parent": "M4.L5.T2.St2.S1",
+          "title": "Memory across await"
+        }
+      ]
     }
   ]
 }

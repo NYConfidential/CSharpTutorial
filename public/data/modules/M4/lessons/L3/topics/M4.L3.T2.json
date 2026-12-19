@@ -1,0 +1,100 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L3.T2",
+    "version": 1,
+    "title": "Deconstruction",
+    "status": "draft",
+    "provenance": "New draft based on canonical M4 curriculum; expected outputs not executed; full A037 and technical review pending.",
+    "introduction": "Deconstruction extracts components into destinations. Pattern matching tests shape and optionally binds values; deconstruction assignment does not itself test whether a pattern matches.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L3.T2.St1",
+            "parent": "M4.L3.T2",
+            "title": "Patterns",
+            "level": "Subtopic",
+            "text": "Positional patterns use tuple structure or an applicable Deconstruct method. They can combine nested patterns, relational patterns and discards. A matching expression evaluates its input and selects matching alternatives; a discard accepts any applicable value without introducing a named variable. A null reference cannot match a non-null positional pattern."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L3.T2.St1.S1",
+            "parent": "M4.L3.T2.St1",
+            "title": "Positional pattern matching",
+            "level": "Section",
+            "text": "A tuple is classified by a switch expression. More specific arms precede general arms, and the final discard covers remaining possibilities."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L3.T2.St1.E01",
+            "parent": "M4.L3.T2.St1.S1",
+            "title": "Positional pattern matching",
+            "code": "using System;\n(int X, int Y) point = (0, 5);\nstring result = point switch\n{\n    (0, 0) => \"origin\",\n    (0, _) => \"vertical axis\",\n    (_, 0) => \"horizontal axis\",\n    _ => \"other\"\n};\nConsole.WriteLine(result);",
+            "output": "vertical axis",
+            "explanation": "The first arm fails; the second matches the first element and discards the second.",
+            "language": "csharp",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L3.T2.St2",
+            "parent": "M4.L3.T2",
+            "title": "Custom deconstruct methods",
+            "level": "Subtopic",
+            "text": "A suitable instance or extension Deconstruct method returns void and supplies out parameters. Arity and overload resolution determine which method is chosen. Records may synthesize Deconstruct for positional members. Deconstruction can expose a deliberate projection, not necessarily every internal field. Avoid unexpected side effects because patterns and assignments may invoke the method."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L3.T2.St2.S1",
+            "parent": "M4.L3.T2.St2",
+            "title": "Explicit projection",
+            "level": "Section",
+            "text": "The class chooses to expose two properties through its Deconstruct method. Deconstruction assignment invokes the method and assigns its outputs."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L3.T2.St2.E01",
+            "parent": "M4.L3.T2.St2.S1",
+            "title": "Explicit projection",
+            "code": "using System;\nCoordinate coordinate = new Coordinate(7, 9);\n(int x, int y) = coordinate;\nConsole.WriteLine($\"{x},{y}\");\nsealed class Coordinate\n{\n    public int X { get; }\n    public int Y { get; }\n    public Coordinate(int x, int y) { X = x; Y = y; }\n    public void Deconstruct(out int x, out int y) { x = X; y = Y; }\n}",
+            "output": "7,9",
+            "explanation": "The compiler resolves the two-output Deconstruct method. No tuple allocation is required by the language.",
+            "language": "csharp",
+            "isFragment": false
+        }
+    ],
+    "references": [
+        {
+            "id": "M4.L3.T2.AR01",
+            "title": "Engineering trade-offs and verification",
+            "overview": "Design projections intentionally and keep pattern-facing Deconstruct methods predictable.",
+            "details": "Deconstruct is not a constructor in reverse and need not expose all fields. A positional pattern tests its components and can fail; assignment extracts components into destinations without a pattern-success result. Verify assumptions using compiler diagnostics, focused tests and representative runtime measurements.",
+            "examples": []
+        }
+    ],
+    "interview": {
+        "traps": [
+            "Deconstruct is not a constructor in reverse and need not expose all fields."
+        ],
+        "takeaway": "Design projections intentionally and keep pattern-facing Deconstruct methods predictable.",
+        "questions": [
+            {
+                "id": "M4.L3.T2.IQ01",
+                "question": "How does positional pattern matching differ from deconstruction assignment?",
+                "answer": "A positional pattern tests its components and can fail; assignment extracts components into destinations without a pattern-success result."
+            }
+        ],
+        "quiz": [
+            {
+                "id": "M4.L3.T2.Q01",
+                "question": "What is the required return type of a conventional Deconstruct method?",
+                "options": [
+                    "bool",
+                    "object",
+                    "void"
+                ],
+                "correctIndex": 2,
+                "rationale": "Components are supplied through out parameters."
+            }
+        ]
+    }
+}
