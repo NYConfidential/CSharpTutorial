@@ -44,6 +44,28 @@ try {
     const order = e.knownOrder(nodes, manifest.documents, "M4");
 
     const checks = [
+        ["C17 complete M4 publication and index consistency", () => {
+            const expected = nodes.filter((n) => e.isWithin(n.id, "M4") && n.kind !== "Subtopic");
+            assert.equal(expected.length, 16);
+            for (const n of expected) {
+                const entry = manifest.documents.find((d) => d.id === n.id);
+                assert.ok(entry, n.id);
+                const document = JSON.parse(fs.readFileSync(path.join(root, "public/data", entry.path), "utf8"));
+                assert.equal(document.title, n.title);
+                assert.deepEqual(e.indexDocument(document, entry.path), entry);
+                for (const child of nodes.filter((c) => c.parent === n.id && c.kind === "Subtopic"))
+                    assert.ok(document.blocks.some((b) => b.kind === "heading" && b.id === child.id));
+            }
+        }],
+        ["C18 navigation registers newly published predecessors without changing saved history", () => {
+            const restored = [...initial.progress.histories.M4];
+            const selected = e.selectThrough(restored, order, checkpoint);
+            assert.equal(restored.length, 14);
+            assert.equal(selected.at(-1), checkpoint);
+            assert.ok(selected.includes("M4.S1"));
+            assert.ok(selected.includes("M4.L1.S1"));
+            assert.ok(restored.every((id) => selected.includes(id)));
+        }],
         [
             "C01 exact checkpoint and 14 selections",
             () => {
@@ -66,7 +88,7 @@ try {
             "C05 initial bookmark predecessors",
             () =>
                 assert.deepEqual(
-                    e.selectThrough([], order, checkpoint),
+                    e.selectThrough([], e.knownOrder(nodes, [index], "M4"), checkpoint),
                     initial.progress.histories.M4,
                 ),
         ],
@@ -74,7 +96,7 @@ try {
             "C06 preserve later selections",
             () => {
                 const h = e.selectThrough(initial.progress.histories.M4, order, "M4.L1.T1.St1.E05");
-                assert.equal(h.length, 14);
+                assert.equal(h.length, new Set([...initial.progress.histories.M4, ...order.slice(0, order.indexOf("M4.L1.T1.St1.E05") + 1)]).size);
                 assert.ok(h.includes(checkpoint));
                 assert.equal(h.at(-1), "M4.L1.T1.St1.E05");
             },

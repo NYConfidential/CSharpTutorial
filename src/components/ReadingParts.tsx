@@ -240,7 +240,7 @@ export function RenderBlock({ block, doc }: { block: Block; doc: TutorialDocumen
     const componentPath = useComponentPath("RenderBlock");
     return (
         <ComponentScope name="RenderBlock">
-            <Box data-testid={`RenderBlock.${block.kind}.${"id" in block ? block.id : doc.id}`} data-component-path={componentPath}>
+            <Box data-testid={"id" in block ? `RenderBlock.${block.id}` : undefined} data-component-path={componentPath}>
                 <BlockContent block={block} doc={doc} />
             </Box>
         </ComponentScope>

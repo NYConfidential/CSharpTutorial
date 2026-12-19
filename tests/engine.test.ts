@@ -61,3 +61,23 @@ test("rejects changed canonical titles, duplicate local IDs and invalid scores",
         }),
     ).toThrow();
 });
+
+test("all M4 reading units validate against the publication manifest", () => {
+    const manifest = manifestSchema.parse(json("manifest.json"));
+    const expected = curriculum.filter((n) => (n.id === "M4" || n.id.startsWith("M4.")) && n.kind !== "Subtopic");
+    expect(expected).toHaveLength(16);
+    for (const node of expected) {
+        const entry = manifest.documents.find((d) => d.id === node.id);
+        expect(entry).toBeDefined();
+        const doc = parseTutorial(json(entry!.path));
+        expect(indexDocument(doc, entry!.path)).toEqual(entry);
+        for (const child of curriculum.filter((n) => n.parent === node.id && n.kind === "Subtopic"))
+            expect(doc.blocks.some((b) => b.kind === "heading" && b.id === child.id)).toBe(true);
+    }
+    const initial = parseSnapshot(initialSnapshot());
+    const checkpoint = currentBookmark(initial.progress);
+    const selected = selectThrough(initial.progress.histories.M4, knownOrder(curriculum, manifest.documents, "M4"), checkpoint);
+    expect(initial.progress.histories.M4).toHaveLength(14);
+    expect(selected).toEqual(expect.arrayContaining(["M4.S1", "M4.L1.S1", ...initial.progress.histories.M4]));
+    expect(selected.at(-1)).toBe(checkpoint);
+});
