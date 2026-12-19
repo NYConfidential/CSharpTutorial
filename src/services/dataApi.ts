@@ -1,16 +1,13 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { z } from "zod";
 
-import type { CanonicalNode,Manifest, TutorialDocument } from "../core/model";
-import {
-    configurationSchema,
-    curriculumSchema,
-    manifestSchema,
-    parseTutorial,
-} from "../core/schemas";
+import { baseUrl } from "../config/baseUrl";
+import type { CanonicalNode, Manifest, TutorialDocument } from "../core/model";
+import { configurationSchema, curriculumSchema, manifestSchema, parseTutorial } from "../core/schemas";
+
 export const dataApi = createApi({
     reducerPath: "dataApi",
-    baseQuery: fetchBaseQuery({ baseUrl: `${import.meta.env.BASE_URL}data/` }),
+    baseQuery: fetchBaseQuery({ baseUrl: `${baseUrl}data/` }),
     keepUnusedDataFor: 300,
     endpoints: (builder) => ({
         curriculum: builder.query<
@@ -37,5 +34,4 @@ export const dataApi = createApi({
         }),
     }),
 });
-export const { useCurriculumQuery, useManifestQuery, useConfigurationQuery, useDocumentQuery } =
-    dataApi;
+export const { useCurriculumQuery, useManifestQuery, useConfigurationQuery, useDocumentQuery } = dataApi;
