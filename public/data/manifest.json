@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.3.2",
+  "contentVersion": "0.3.3",
   "documents": [
     {
       "id": "M1",
@@ -1033,6 +1033,308 @@
           "id": "M1.L5.T2.St2.E01",
           "parent": "M1.L5.T2.St2.S1",
           "title": "Explicit specialized API"
+        }
+      ]
+    },
+    {
+      "id": "M1.L6",
+      "path": "modules/M1/lessons/L6/M1.L6.json",
+      "bookmarkIds": [
+        "M1.L6.S1",
+        "M1.L6.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L6.S1",
+          "parent": "M1.L6",
+          "title": "Library architecture",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L6.S2",
+          "parent": "M1.L6",
+          "title": "Compatibility and contracts",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L6.T1",
+      "path": "modules/M1/lessons/L6/topics/M1.L6.T1.json",
+      "bookmarkIds": [
+        "M1.L6.T1.St1",
+        "M1.L6.T1.St1.S1",
+        "M1.L6.T1.St1.E01",
+        "M1.L6.T1.St1.S2",
+        "M1.L6.T1.St2",
+        "M1.L6.T1.St2.S1",
+        "M1.L6.T1.St2.E01",
+        "M1.L6.T1.St2.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L6.T1.St1",
+          "parent": "M1.L6.T1",
+          "title": "Core APIs",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L6.T1.St1.S1",
+          "parent": "M1.L6.T1.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L6.T1.St1.S2",
+          "parent": "M1.L6.T1.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L6.T1.St2",
+          "parent": "M1.L6.T1",
+          "title": "Collections and I/O",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L6.T1.St2.S1",
+          "parent": "M1.L6.T1.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L6.T1.St2.S2",
+          "parent": "M1.L6.T1.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L6.T1.St1.E01",
+          "parent": "M1.L6.T1.St1.S1",
+          "title": "Ordinal identity versus display"
+        },
+        {
+          "id": "M1.L6.T1.St2.E01",
+          "parent": "M1.L6.T1.St2.S1",
+          "title": "Collection and memory stream"
+        }
+      ]
+    },
+    {
+      "id": "M1.L6.T2",
+      "path": "modules/M1/lessons/L6/topics/M1.L6.T2.json",
+      "bookmarkIds": [
+        "M1.L6.T2.St1",
+        "M1.L6.T2.St1.S1",
+        "M1.L6.T2.St1.E01",
+        "M1.L6.T2.St1.S2",
+        "M1.L6.T2.St2",
+        "M1.L6.T2.St2.S1",
+        "M1.L6.T2.St2.E01",
+        "M1.L6.T2.St2.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L6.T2.St1",
+          "parent": "M1.L6.T2",
+          "title": "Platform APIs",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L6.T2.St1.S1",
+          "parent": "M1.L6.T2.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L6.T2.St1.S2",
+          "parent": "M1.L6.T2.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L6.T2.St2",
+          "parent": "M1.L6.T2",
+          "title": "Library contracts",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L6.T2.St2.S1",
+          "parent": "M1.L6.T2.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L6.T2.St2.S2",
+          "parent": "M1.L6.T2.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L6.T2.St1.E01",
+          "parent": "M1.L6.T2.St1.S1",
+          "title": "Guard and portable fallback"
+        },
+        {
+          "id": "M1.L6.T2.St2.E01",
+          "parent": "M1.L6.T2.St2.S1",
+          "title": "Compatible forwarding overload"
+        }
+      ]
+    },
+    {
+      "id": "M1.L7",
+      "path": "modules/M1/lessons/L7/M1.L7.json",
+      "bookmarkIds": [
+        "M1.L7.S1",
+        "M1.L7.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L7.S1",
+          "parent": "M1.L7",
+          "title": "Compilation",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L7.S2",
+          "parent": "M1.L7",
+          "title": "Execution",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L7.T1",
+      "path": "modules/M1/lessons/L7/topics/M1.L7.T1.json",
+      "bookmarkIds": [
+        "M1.L7.T1.St1",
+        "M1.L7.T1.St1.S1",
+        "M1.L7.T1.St1.E01",
+        "M1.L7.T1.St1.S2",
+        "M1.L7.T1.St2",
+        "M1.L7.T1.St2.S1",
+        "M1.L7.T1.St2.E01",
+        "M1.L7.T1.St2.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L7.T1.St1",
+          "parent": "M1.L7.T1",
+          "title": "Source to IL",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L7.T1.St1.S1",
+          "parent": "M1.L7.T1.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L7.T1.St1.S2",
+          "parent": "M1.L7.T1.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L7.T1.St2",
+          "parent": "M1.L7.T1",
+          "title": "Metadata and assemblies",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L7.T1.St2.S1",
+          "parent": "M1.L7.T1.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L7.T1.St2.S2",
+          "parent": "M1.L7.T1.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L7.T1.St1.E01",
+          "parent": "M1.L7.T1.St1.S1",
+          "title": "Simple method and observable result"
+        },
+        {
+          "id": "M1.L7.T1.St2.E01",
+          "parent": "M1.L7.T1.St2.S1",
+          "title": "Inspect a method signature"
+        }
+      ]
+    },
+    {
+      "id": "M1.L7.T2",
+      "path": "modules/M1/lessons/L7/topics/M1.L7.T2.json",
+      "bookmarkIds": [
+        "M1.L7.T2.St1",
+        "M1.L7.T2.St1.S1",
+        "M1.L7.T2.St1.E01",
+        "M1.L7.T2.St1.S2",
+        "M1.L7.T2.St2",
+        "M1.L7.T2.St2.S1",
+        "M1.L7.T2.St2.E01",
+        "M1.L7.T2.St2.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L7.T2.St1",
+          "parent": "M1.L7.T2",
+          "title": "Loading and verification",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L7.T2.St1.S1",
+          "parent": "M1.L7.T2.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L7.T2.St1.S2",
+          "parent": "M1.L7.T2.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L7.T2.St2",
+          "parent": "M1.L7.T2",
+          "title": "Native code generation",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L7.T2.St2.S1",
+          "parent": "M1.L7.T2.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L7.T2.St2.S2",
+          "parent": "M1.L7.T2.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L7.T2.St1.E01",
+          "parent": "M1.L7.T2.St1.S1",
+          "title": "Inspect the default loading context"
+        },
+        {
+          "id": "M1.L7.T2.St2.E01",
+          "parent": "M1.L7.T2.St2.S1",
+          "title": "Capability rather than assumption"
         }
       ]
     },

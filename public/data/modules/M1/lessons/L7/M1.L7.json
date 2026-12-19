@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L7",
+  "version": 1,
+  "title": "Compilation and execution pipeline",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, not execution-tested; technical review pending.",
+  "introduction": "Compilation transforms source into a representation that can be loaded and executed. The ordinary managed pipeline produces CIL and metadata, then the runtime supplies native execution; publishing can perform additional ahead-of-time transformations.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L7.S1",
+      "parent": "M1.L7",
+      "title": "Compilation",
+      "level": "Section",
+      "text": "Roslyn binds C# expressions, checks types, lowers high-level constructs and emits method bodies and metadata into a CLI assembly. Debug information maps emitted code to source. Metadata describes identities, signatures and relationships; it is distinct from instructions."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L7.S2",
+      "parent": "M1.L7",
+      "title": "Execution",
+      "level": "Section",
+      "text": "The host locates dependencies and starts the runtime. The runtime loads assemblies, resolves types and methods, and obtains executable native code. JIT compilation typically occurs when code is needed, while precompiled artifacts can reduce work during startup. Managed execution includes runtime checks and exception handling."
+    }
+  ],
+  "references": [],
+  "interview": {
+    "traps": [
+      "CIL is not x64 machine code.",
+      "A PDB is not required to execute an ordinary assembly.",
+      "Successful compilation does not guarantee dependency resolution."
+    ],
+    "takeaway": "Distinguish language lowering, metadata binding, runtime loading and machine-code generation.",
+    "questions": [
+      {
+        "id": "M1.L7.IQ01",
+        "question": "What is CIL?",
+        "answer": "A standardized instruction representation used by CLI assemblies; it describes computation independently of a particular CPU instruction set."
+      },
+      {
+        "id": "M1.L7.IQ02",
+        "question": "Why is metadata necessary?",
+        "answer": "It describes type and member definitions, references and signatures required for binding, reflection and runtime operations."
+      },
+      {
+        "id": "M1.L7.IQ03",
+        "question": "Does the compiler emit final CPU code in the ordinary build?",
+        "answer": "Normally it emits CIL and metadata; native code comes from runtime JIT or publish-time native compilation."
+      }
+    ],
+    "quiz": []
+  }
+}

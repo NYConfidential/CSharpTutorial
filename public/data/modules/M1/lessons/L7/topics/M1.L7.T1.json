@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L7.T1",
+  "version": 1,
+  "title": "Compilation",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, not execution-tested; technical review pending.",
+  "introduction": "Managed compilation translates language-level semantics into CLI-compatible artifacts. The compiler and runtime divide responsibility for enforcing contracts.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L7.T1.St1",
+      "parent": "M1.L7.T1",
+      "title": "Source to IL",
+      "level": "Subtopic",
+      "text": "C# source is parsed, bound and lowered before code and metadata are emitted. CIL is stack-oriented intermediate code defined by the CLI."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L7.T1.St1.S1",
+      "parent": "M1.L7.T1.St1",
+      "title": "Mechanism and usage",
+      "level": "Section",
+      "text": "A compiler builds syntax trees, resolves symbols and overloads, performs flow and type analysis, and lowers constructs such as foreach, closures and async methods. Lowering is an implementation strategy, not a promise of particular generated names. CIL method instructions operate on an evaluation stack and reference metadata tokens. The evaluation stack is a logical execution model; a JIT may map values to registers instead of materializing that stack. ECMA-335 defines the CLI: https://ecma-international.org/publications-and-standards/standards/ecma-335/ ."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L7.T1.St1.E01",
+      "parent": "M1.L7.T1.St1.S1",
+      "title": "Simple method and observable result",
+      "code": "using System;\n\nConsole.WriteLine(Calculator.Add(2, 3)); // 5\nstatic class Calculator\n{\n    public static int Add(int left, int right) => left + right;\n}",
+      "output": "5",
+      "explanation": "A representative CIL body loads arguments (ldarg.0, ldarg.1), adds them (add), and returns (ret). Actual emitted IL depends on compiler and settings.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L7.T1.St1.S2",
+      "parent": "M1.L7.T1.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "level": "Section",
+      "text": "Debug and Release builds can differ in emitted instructions, local variables and sequence points. The JIT may further optimize. Inspect actual emitted IL when investigating boxing, calls or generated state machines rather than treating one illustrative listing as universal."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L7.T1.St2",
+      "parent": "M1.L7.T1",
+      "title": "Metadata and assemblies",
+      "level": "Subtopic",
+      "text": "Assemblies package metadata and implementation artifacts into deployment and identity units. Metadata describes assembly identity, types, signatures and references."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L7.T1.St2.S1",
+      "parent": "M1.L7.T1.St2",
+      "title": "Mechanism and usage",
+      "level": "Section",
+      "text": "A managed PE image contains CLI metadata and typically method bodies. Metadata tables contain definitions and references, with signatures describing parameter and return types. Tokens refer to entries within an image, so token values are not global identifiers. An assembly manifest records assembly identity, referenced assemblies and relevant files/resources. PDBs contain source mapping and debugging information, not the runtime's primary type contract."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L7.T1.St2.E01",
+      "parent": "M1.L7.T1.St2.S1",
+      "title": "Inspect a method signature",
+      "code": "using System;\nusing System.Reflection;\n\nMethodInfo method = typeof(Calculator).GetMethod(nameof(Calculator.Add))!;\nConsole.WriteLine(method.ReturnType == typeof(int)); // True\nConsole.WriteLine(method.GetParameters().Length); // 2\nstatic class Calculator\n{\n    public static int Add(int left, int right) => left + right;\n}",
+      "output": "True\n2",
+      "explanation": "Reflection retrieves method metadata without executing Calculator.Add. The null-forgiving operator expresses the known presence of this method.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L7.T1.St2.S2",
+      "parent": "M1.L7.T1.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "level": "Section",
+      "text": "Reflection exposes much of the runtime metadata but is not a direct dump of every table. System.Reflection.Metadata supports lower-level PE/metadata inspection. Publish-time trimming can remove unneeded definitions; a reflection-heavy design must describe dynamic dependencies. Native AOT has further reflection limitations. Do not assume that every deployed assembly has a physical file path, especially in single-file deployment."
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L7.T1.AR01",
+      "title": "Compiler lowering and evidence",
+      "overview": "Source syntax defines observable language semantics. Lowering rewrites high-level constructs into simpler implementation forms. Metadata provides the type contracts needed by other components. Debug information maps instructions to source. The runtime can further optimize independently of the compiler.",
+      "details": "When diagnosing a hot path, inspect the C# source, actual emitted IL and native disassembly separately. A closure may create a display class, a generic interface call may use constrained dispatch, and an async method may use a synthesized state machine; these transformations are context-sensitive. The presence of an IL allocation instruction does not by itself prove the final native path allocates in every execution, because runtime optimization can change implementation. Conversely, apparently simple source can cause hidden allocations or copies. Use measured allocation and throughput evidence, and document the runtime and build configuration. Official overview: https://learn.microsoft.com/dotnet/standard/managed-execution-process .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "An illustrative IL listing is not a verified compiler dump.",
+      "Metadata tokens are module-relative.",
+      "Reflection is not guaranteed to discover trimmed members."
+    ],
+    "takeaway": "Reason from language semantics, then inspect actual emitted artifacts when implementation details matter.",
+    "questions": [
+      {
+        "id": "M1.L7.T1.IQ01",
+        "question": "Does the IL evaluation stack require a physical machine stack slot for every value?",
+        "answer": "No. It is an abstract machine model; native code generation can use registers or eliminate intermediate values."
+      },
+      {
+        "id": "M1.L7.T1.IQ02",
+        "question": "What happens to async methods during compilation?",
+        "answer": "The compiler typically synthesizes a state machine and supporting logic; the runtime and task machinery execute the resulting code. The exact generated implementation depends on compiler and context."
+      },
+      {
+        "id": "M1.L7.T1.IQ03",
+        "question": "What is a metadata token?",
+        "answer": "A compact identifier for a metadata table entry in a particular module/image. It is not globally stable across assemblies or rebuilds."
+      },
+      {
+        "id": "M1.L7.T1.IQ04",
+        "question": "Why can reflection fail after trimming?",
+        "answer": "Members referenced only dynamically may be removed if the tool cannot establish their usage; preserve required metadata with supported annotations or source-generated approaches."
+      }
+    ],
+    "quiz": []
+  }
+}

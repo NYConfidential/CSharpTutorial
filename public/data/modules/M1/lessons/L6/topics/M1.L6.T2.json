@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L6.T2",
+  "version": 1,
+  "title": "Compatibility",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, not execution-tested; technical review pending.",
+  "introduction": "Compatibility is a combination of available API signatures, documented semantics and the environment in which they execute.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L6.T2.St1",
+      "parent": "M1.L6.T2",
+      "title": "Platform APIs",
+      "level": "Subtopic",
+      "text": "Platform APIs expose facilities whose implementation or availability depends on an operating system, architecture or deployment model."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L6.T2.St1.S1",
+      "parent": "M1.L6.T2.St1",
+      "title": "Mechanism and usage",
+      "level": "Section",
+      "text": "The platform compatibility analyzer uses annotations such as SupportedOSPlatformAttribute to identify calls that may not be valid on all target platforms. OperatingSystem.IsWindows and related guards can communicate control-flow conditions to analysis. A Windows-specific TFM can declare a platform-specific contract; it does not make a Windows API work on Linux. Portable libraries should keep OS-specific adapters behind clear interfaces."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L6.T2.St1.E01",
+      "parent": "M1.L6.T2.St1.S1",
+      "title": "Guard and portable fallback",
+      "code": "using System;\n\nstring result = OperatingSystem.IsWindows() ? \"Windows adapter\" : \"Portable adapter\";\nConsole.WriteLine(result.EndsWith(\"adapter\", StringComparison.Ordinal)); // True",
+      "output": "True",
+      "explanation": "The selected branch depends on the OS; the output asserts a shared contract without assuming the machine's platform.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L6.T2.St1.S2",
+      "parent": "M1.L6.T2.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "level": "Section",
+      "text": "A runtime guard prevents executing a branch on an unsupported platform, but cannot guarantee a native dependency exists, an account has permissions or a device supports a feature. Avoid catching PlatformNotSupportedException as the primary selection mechanism when capabilities are known. Test the actual OS and architecture combinations. The analyzer may report limitations on custom guard abstractions; use supported guard annotations where justified."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L6.T2.St2",
+      "parent": "M1.L6.T2",
+      "title": "Library contracts",
+      "level": "Subtopic",
+      "text": "Library contracts define observable behavior through signatures, documented preconditions, results, side effects, failure cases and compatibility promises."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L6.T2.St2.S1",
+      "parent": "M1.L6.T2.St2",
+      "title": "Mechanism and usage",
+      "level": "Section",
+      "text": "An API change can preserve source compatibility but break binary compatibility when a method signature is removed or changed. Changing equality or ordering can break behavior without changing signatures. Adding an overload can change binding when source is recompiled. Nullable annotations communicate static contracts but do not automatically validate runtime inputs. Interface and abstract-class changes require consideration of existing implementations."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L6.T2.St2.E01",
+      "parent": "M1.L6.T2.St2.S1",
+      "title": "Compatible forwarding overload",
+      "code": "using System;\n\nConsole.WriteLine(Formatter.Format(\"order\")); // [order]\nConsole.WriteLine(Formatter.Format(\"order\", false)); // order\nstatic class Formatter\n{\n    public static string Format(string value) => Format(value, true);\n    public static string Format(string value, bool brackets) => brackets ? $\"[{value}]\" : value;\n}",
+      "output": "[order]\norder",
+      "explanation": "The original one-parameter signature remains available and forwards to the new overload.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L6.T2.St2.S2",
+      "parent": "M1.L6.T2.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "level": "Section",
+      "text": "Adding optional parameters to an existing method changes its metadata signature if the old overload is removed; precompiled callers still reference the old signature. Preserve overloads when compatibility matters. Optional default values are commonly embedded in compiled callers; changing the default does not update already compiled consumers. Test both rebuilt and previously compiled clients when promising binary compatibility."
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L6.T2.AR01",
+      "title": "Compatibility review across package versions",
+      "overview": "Reference assemblies describe compile-time APIs. Runtime assemblies implement them. Metadata signatures determine binary binding. Platform annotations communicate availability. Behavioral tests protect contracts that signatures cannot express.",
+      "details": "For a reusable library, review the public API surface when publishing a new version. Compare signatures and target frameworks, check platform analyzer warnings, and test downstream clients on supported operating systems. Maintain a baseline of previous compiled consumers if binary compatibility is contractual. A public API accepting nullable values must document how null is handled; compile-time annotations are not runtime validation. Avoid depending on incidental ordering, hash codes or internal assembly names. Review dependency changes as carefully as your own code because runtime asset resolution may select a different implementation. See https://learn.microsoft.com/dotnet/core/compatibility/ and https://learn.microsoft.com/dotnet/standard/analyzers/platform-compat-analyzer .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "A compatible signature does not guarantee compatible behavior.",
+      "A platform guard is not a deployment validation.",
+      "Adding an overload can affect recompilation."
+    ],
+    "takeaway": "Treat public library behavior, binary identity and platform support as separate compatibility obligations.",
+    "questions": [
+      {
+        "id": "M1.L6.T2.IQ01",
+        "question": "How does a TFM differ from a platform guard?",
+        "answer": "A TFM selects a compile-time reference contract. A guard determines runtime control flow and can inform platform analysis."
+      },
+      {
+        "id": "M1.L6.T2.IQ02",
+        "question": "Why might a guarded native call still fail?",
+        "answer": "The library can be absent or incompatible, an entry point can be missing, or the OS operation can fail due to permissions or capabilities."
+      },
+      {
+        "id": "M1.L6.T2.IQ03",
+        "question": "Why can changing an optional default be surprising?",
+        "answer": "Existing compiled call sites generally contain the old default argument; recompilation can produce different behavior."
+      },
+      {
+        "id": "M1.L6.T2.IQ04",
+        "question": "What is behavioral compatibility?",
+        "answer": "Preservation of documented externally observable semantics, including output, error handling, ordering and side effects, not merely signature availability."
+      }
+    ],
+    "quiz": []
+  }
+}

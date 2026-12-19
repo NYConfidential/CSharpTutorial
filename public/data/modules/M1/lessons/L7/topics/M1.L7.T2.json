@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L7.T2",
+  "version": 1,
+  "title": "Execution",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, not execution-tested; technical review pending.",
+  "introduction": "Execution combines host resolution, managed loading, runtime checks and native code generation. Each stage has distinct diagnostics and failure modes.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L7.T2.St1",
+      "parent": "M1.L7.T2",
+      "title": "Loading and verification",
+      "level": "Subtopic",
+      "text": "Loading resolves assemblies, types and dependencies into a runtime context. Verification and runtime checks help enforce valid execution, subject to the code and runtime model."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L7.T2.St1.S1",
+      "parent": "M1.L7.T2.St1",
+      "title": "Mechanism and usage",
+      "level": "Section",
+      "text": "The .NET host selects the runtime and application assets using configuration and deployment information. AssemblyLoadContext supports dependency resolution and isolation in modern .NET. Type identity includes assembly identity and load context, so identical-looking type names can be incompatible when loaded separately. Runtime validation and JIT import enforce many type and IL constraints; modern .NET does not perform a universal full verification pass over every assembly at startup. Unsafe code and native interop can bypass managed safety guarantees."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L7.T2.St1.E01",
+      "parent": "M1.L7.T2.St1.S1",
+      "title": "Inspect the default loading context",
+      "code": "using System;\nusing System.Runtime.Loader;\n\nConsole.WriteLine(AssemblyLoadContext.GetLoadContext(typeof(string).Assembly) == AssemblyLoadContext.Default); // True\nConsole.WriteLine(typeof(string).IsAssignableFrom(typeof(int))); // False",
+      "output": "True\nFalse",
+      "explanation": "Core library types are shared through the default context in normal modern .NET execution. Type compatibility is not established by arbitrary conversion availability.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L7.T2.St1.S2",
+      "parent": "M1.L7.T2.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "level": "Section",
+      "text": "Distinguish FileNotFoundException for missing dependencies, BadImageFormatException for incompatible or invalid images, TypeLoadException for unresolved type requirements and MissingMethodException for unresolved methods. The exact exception can depend on when the failing reference is used. Collectible load contexts unload only when no external roots keep their objects, types, delegates or execution alive. They are not a security sandbox."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L7.T2.St2",
+      "parent": "M1.L7.T2",
+      "title": "Native code generation",
+      "level": "Subtopic",
+      "text": "Native code generation converts executable method representations into CPU instructions appropriate to the runtime and target architecture."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L7.T2.St2.S1",
+      "parent": "M1.L7.T2.St2",
+      "title": "Mechanism and usage",
+      "level": "Section",
+      "text": "CoreCLR normally JIT-compiles methods as needed, with tiered compilation permitting quick initial code and later optimized versions. ReadyToRun images can provide precompiled native code for compatible targets while retaining IL for fallback and other cases. Native AOT publishing compiles ahead of time and changes dynamic-code and deployment constraints. Generic methods, virtual calls and intrinsics may receive specialized code according to runtime information."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L7.T2.St2.E01",
+      "parent": "M1.L7.T2.St2.S1",
+      "title": "Capability rather than assumption",
+      "code": "using System;\nusing System.Runtime.CompilerServices;\n\nstring mode = RuntimeFeature.IsDynamicCodeSupported ? \"dynamic supported\" : \"dynamic restricted\";\nConsole.WriteLine(mode.StartsWith(\"dynamic \", StringComparison.Ordinal)); // True",
+      "output": "True",
+      "explanation": "The result does not assume that this application is running under a JIT; it checks a runtime capability.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L7.T2.St2.S2",
+      "parent": "M1.L7.T2.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "level": "Section",
+      "text": "JIT timing is not guaranteed to align one-to-one with source method calls: inlining, precompilation and tiering affect it. Profile cold startup and steady state separately. Do not depend on instruction selection, object layout or inlining as public behavior. Dynamic code generation may be unavailable in Native AOT; RuntimeFeature.IsDynamicCodeSupported is a runtime capability indicator."
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L7.T2.AR01",
+      "title": "Diagnosing the execution pipeline",
+      "overview": "Host resolution precedes ordinary managed execution. Assembly loading establishes context and identity. Type and method resolution can be lazy. Native generation can be precompiled or runtime-driven. Diagnostics should identify which layer actually failed.",
+      "details": "Start with the application's runtime configuration, dependency manifest and deployment target when a process cannot start. For assembly failures, inspect the requested assembly identity and its load context, rather than blindly copying DLLs into the output directory. For method resolution failures, compare the compiled reference signature against the implementation selected at runtime. For performance, distinguish loader work, static initialization, JIT and actual application work. Use runtime tracing and representative startup measurements; avoid assuming every delay is garbage collection. Official references: https://learn.microsoft.com/dotnet/core/dependency-loading/understanding-assemblyloadcontext and https://learn.microsoft.com/dotnet/core/deploying/ready-to-run .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Assembly loading is not an isolation security boundary.",
+      "JIT compilation is not guaranteed on every method entry.",
+      "A successful launch does not validate all lazy references."
+    ],
+    "takeaway": "Identify the failing execution stage before changing deployment or code.",
+    "questions": [
+      {
+        "id": "M1.L7.T2.IQ01",
+        "question": "Why can a plugin type fail a cast to a host interface with the same name?",
+        "answer": "The plugin may load a separate copy of the contract assembly in another load context, creating a distinct runtime type identity. Share the contract from the host context."
+      },
+      {
+        "id": "M1.L7.T2.IQ02",
+        "question": "Does managed loading imply all dependencies have already been resolved?",
+        "answer": "No. Resolution and method/type loading can occur lazily; successful startup does not prove every code path can bind."
+      },
+      {
+        "id": "M1.L7.T2.IQ03",
+        "question": "Does every method get JIT-compiled exactly once?",
+        "answer": "No. Precompiled code, inlining, generic sharing, tiered compilation and runtime policy affect whether and how often compilation occurs."
+      },
+      {
+        "id": "M1.L7.T2.IQ04",
+        "question": "How does ReadyToRun differ from Native AOT?",
+        "answer": "ReadyToRun is a precompiled managed image strategy that can coexist with JIT. Native AOT publishes an application as native code with required runtime support and tighter dynamic-feature constraints."
+      }
+    ],
+    "quiz": []
+  }
+}

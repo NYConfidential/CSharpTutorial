@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L6.T1",
+  "version": 1,
+  "title": "Library architecture",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, not execution-tested; technical review pending.",
+  "introduction": "The BCL exposes reusable primitives and abstractions. Its value lies in well-defined contracts that hide implementation complexity while allowing efficient composition.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L6.T1.St1",
+      "parent": "M1.L6.T1",
+      "title": "Core APIs",
+      "level": "Subtopic",
+      "text": "Core APIs include System.Object, String, numeric primitives, DateTime, TimeSpan, Guid, Math and Exception. These types establish common representation and operations across languages and hosts."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L6.T1.St1.S1",
+      "parent": "M1.L6.T1.St1",
+      "title": "Mechanism and usage",
+      "level": "Section",
+      "text": "System.Object is the ultimate base class for ordinary managed class hierarchies; value types derive indirectly through ValueType and can be boxed. String is an immutable sequence of UTF-16 code units. Numeric methods distinguish checked conversion, arithmetic and formatting. DateTimeOffset is useful for representing an instant with its offset, but an offset is not a time-zone rule. Prefer explicitly selected culture for persisted text and protocol values. Relevant API contracts are documented at https://learn.microsoft.com/dotnet/api/system.object?view=net-10.0 and https://learn.microsoft.com/dotnet/api/system.string?view=net-10.0 ."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L6.T1.St1.E01",
+      "parent": "M1.L6.T1.St1.S1",
+      "title": "Ordinal identity versus display",
+      "code": "using System;\nusing System.Globalization;\n\nstring identifier = \"ORDER-42\";\nConsole.WriteLine(string.Equals(identifier, \"order-42\", StringComparison.OrdinalIgnoreCase)); // True\nConsole.WriteLine(12.5m.ToString(CultureInfo.InvariantCulture)); // 12.5",
+      "output": "True\n12.5",
+      "explanation": "Ordinal comparison is independent of linguistic sorting. Invariant formatting gives stable decimal text for this example.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L6.T1.St1.S2",
+      "parent": "M1.L6.T1.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "level": "Section",
+      "text": "Do not assume a character equals a Unicode scalar or user-perceived grapheme. Use ordinal comparisons for identifiers when culture is irrelevant. Use culture-sensitive operations intentionally for display and linguistic behavior. Avoid persisting object hash codes: they need not remain stable across processes. For time-based business rules, distinguish instants, local wall-clock times and zone rules."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L6.T1.St2",
+      "parent": "M1.L6.T1",
+      "title": "Collections and I/O",
+      "level": "Subtopic",
+      "text": "Collections represent groups of elements; I/O abstractions move bytes or characters between a program and storage, memory or network endpoints."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L6.T1.St2.S1",
+      "parent": "M1.L6.T1.St2",
+      "title": "Mechanism and usage",
+      "level": "Section",
+      "text": "List<T> supplies ordered indexed storage, Dictionary<TKey,TValue> associates unique keys with values, and HashSet<T> models uniqueness. Their complexity depends on the operation and implementation: List insertion in the middle shifts elements; dictionary lookup is normally amortized constant time with a suitable hash distribution. Stream is an abstract byte-oriented API; implementations vary in seekability, buffering and ownership. TextReader/TextWriter provide character-oriented abstraction. Using declarations express deterministic disposal."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L6.T1.St2.E01",
+      "parent": "M1.L6.T1.St2.S1",
+      "title": "Collection and memory stream",
+      "code": "using System;\nusing System.Collections.Generic;\nusing System.IO;\n\nDictionary<string, int> counts = new(StringComparer.Ordinal);\ncounts[\"orders\"] = 3;\nConsole.WriteLine(counts.TryGetValue(\"orders\", out int count)); // True\nConsole.WriteLine(count); // 3\nusing MemoryStream stream = new();\nstream.WriteByte(42);\nstream.Position = 0;\nConsole.WriteLine(stream.ReadByte()); // 42\nConsole.WriteLine(stream.ReadByte()); // -1",
+      "output": "True\n3\n42\n-1",
+      "explanation": "TryGetValue distinguishes absence from a default value. ReadByte returns -1 at EOF, not a valid byte.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L6.T1.St2.S2",
+      "parent": "M1.L6.T1.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "level": "Section",
+      "text": "An IEnumerable<T> contract does not promise count, indexing, repeatability or materialization. A stream read may return fewer bytes than requested even before EOF; use a loop or ReadExactly where the protocol requires a fixed byte count. Dispose resources once ownership ends, including on exceptions. For a wrapper stream, verify leaveOpen behavior. Concurrent access requires synchronization or a documented concurrent collection."
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L6.T1.AR01",
+      "title": "Resource ownership and API abstractions",
+      "overview": "A collection contract specifies supported operations. A stream contract specifies byte transport. Concrete implementations introduce different costs. Disposal represents deterministic lifetime management. Consumers must respect the guarantees of the declared abstraction.",
+      "details": "A library accepting Stream should document whether it consumes, leaves open or transfers ownership of that stream. Do not assume Length, Position or Seek work for network streams. A library accepting IEnumerable<T> should avoid hidden repeated enumeration, because enumeration can perform I/O, have side effects or produce different results. Choose IReadOnlyList<T> when indexed access and count are required, while remembering that a read-only interface is not an immutable object. Measure allocations and copying on realistic data sizes before replacing simple APIs with pooled buffers. Official references: https://learn.microsoft.com/dotnet/api/system.io.stream?view=net-10.0 and https://learn.microsoft.com/dotnet/api/system.collections.generic?view=net-10.0 .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Read-only collection interfaces do not guarantee deep immutability.",
+      "EOF is not necessarily equivalent to a short read.",
+      "Dictionary lookup does not guarantee constant worst-case time."
+    ],
+    "takeaway": "Choose the narrowest abstraction that expresses the actual operation and ownership contract.",
+    "questions": [
+      {
+        "id": "M1.L6.T1.IQ01",
+        "question": "Why select StringComparison explicitly?",
+        "answer": "It documents whether the comparison uses ordinal code-unit semantics or linguistic rules. Protocol identifiers often require ordinal behavior; user-facing sorting may need culture-aware comparison."
+      },
+      {
+        "id": "M1.L6.T1.IQ02",
+        "question": "Why is DateTimeOffset not a time-zone identifier?",
+        "answer": "It contains a date/time and UTC offset, but it does not encode historical or future daylight-saving rules. A time zone is required for recurring local-time schedules."
+      },
+      {
+        "id": "M1.L6.T1.IQ03",
+        "question": "Why is one Stream.Read insufficient for fixed-size data?",
+        "answer": "The contract permits partial reads; only the returned count tells how many bytes were delivered. ReadExactly or a loop is required for fixed-length records."
+      },
+      {
+        "id": "M1.L6.T1.IQ04",
+        "question": "Why use a comparer when creating a dictionary?",
+        "answer": "Equality and hash-code policy define key identity; a stable comparer makes lookups match the domain's semantics."
+      }
+    ],
+    "quiz": []
+  }
+}
