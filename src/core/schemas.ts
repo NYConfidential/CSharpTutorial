@@ -71,6 +71,7 @@ const example = z.object({
     code: text,
     language: z.enum(["csharp", "cil", "text"]),
     output: text,
+    outputInline: z.boolean().optional(),
     explanation: text,
     isFragment: z.boolean(),
 });

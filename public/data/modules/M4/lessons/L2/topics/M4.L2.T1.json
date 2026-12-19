@@ -1,161 +1,165 @@
 {
-    "schemaVersion": 1,
-    "id": "M4.L2.T1",
-    "version": 2,
-    "title": "Records",
-    "status": "draft",
-    "provenance": "Expanded senior-level teaching and interview preparation; examples have expected outputs but have not been executed. Full A037 acceptance review pending.",
-    "introduction": "Records provide synthesized equality, printing and copying features; their underlying class or struct kind still determines storage and assignment semantics.",
-    "blocks": [
-        {
-            "kind": "heading",
-            "id": "M4.L2.T1.St1",
-            "parent": "M4.L2.T1",
-            "title": "Record classes",
-            "level": "Subtopic",
-            "text": "A record class is a reference type with synthesized value-oriented equality and a copy mechanism used by with expressions. Equality normally considers runtime record type and instance fields, including fields generated for properties. Positional parameters synthesize init-only properties for record classes. Derived records participate in an equality contract; two records of different runtime types are not equal merely because their base state matches."
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L2.T1.St1.S1",
-            "parent": "M4.L2.T1.St1",
-            "title": "Identity versus equality",
-            "level": "Section",
-            "text": "Distinct record instances can compare equal without sharing object identity. This is useful for value-oriented DTOs but does not remove the need to design domain invariants."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L2.T1.St1.E01",
-            "parent": "M4.L2.T1.St1.S1",
-            "title": "Identity versus equality",
-            "code": "using System;\nPerson first = new Person(\"Ada\");\nPerson second = new Person(\"Ada\");\nConsole.WriteLine(first == second);\nConsole.WriteLine(ReferenceEquals(first, second));\nrecord Person(string Name);",
-            "output": "True\nFalse",
-            "explanation": "The synthesized equality operator compares record values. ReferenceEquals compares object identity.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L2.T1.St1.S2",
-            "parent": "M4.L2.T1.St1",
-            "title": "Synthesized members, inheritance and domain modeling",
-            "level": "Section",
-            "text": "A positional record class declaration synthesizes a primary constructor and public init-only properties for its positional parameters, unless corresponding explicit members are supplied. It also synthesizes Deconstruct, typed equality, object equality, GetHashCode, equality operators, ToString and printing support, plus a copy constructor and a compiler-reserved clone member used by with. These are language features, not a System.Record base type. A record class derives from object or another record class, and participates in a runtime equality contract; generated equality checks compatible record type and relevant instance fields, including backing fields. A non-positional record can declare explicit constructors and properties to enforce validation. Init limits assignment contexts but not later mutation of referenced objects. Use explicit constructors and immutable members when a data transfer object (DTO) has invariants; deserialization may require additional validation. Record classes are appropriate for value-oriented messages and snapshots; entities with stable identity often need equality based on a domain identifier rather than all current state."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L2.T1.St1.E02",
-            "parent": "M4.L2.T1.St1.S2",
-            "title": "Record inheritance and equality",
-            "code": "using System;\n\nrecord Person(string Name);\nrecord Employee(string Name, int EmployeeId) : Person(Name);\n\nstatic class Program\n{\n    static void Main()\n    {\n        Person first = new Person(\"Ada\");\n        Person second = new Employee(\"Ada\", 7);\n        Person third = new Employee(\"Ada\", 7);\n        Console.WriteLine(first == second); // False\n        Console.WriteLine(second == third); // True\n        Console.WriteLine(ReferenceEquals(second, third)); // False\n    }\n}",
-            "output": "False\nTrue\nFalse",
-            "explanation": "Generated record-class equality incorporates the equality contract and derived state, while ReferenceEquals observes identity.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L2.T1.St2",
-            "parent": "M4.L2.T1",
-            "title": "Record structs",
-            "level": "Subtopic",
-            "text": "A record struct is a value type. Positional properties are read-write by default unless the record struct is readonly. Assignment copies the fields, and with operates on a copied value. Synthesized equality uses field equality; there is no record-class inheritance or clone dispatch. The default value still exists and can bypass constructor invariants."
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L2.T1.St2.S1",
-            "parent": "M4.L2.T1.St2",
-            "title": "Copying a mutable positional record struct",
-            "level": "Section",
-            "text": "Mutation of a copied record struct changes the copy, not the original. A readonly record struct would prohibit this property assignment after initialization."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L2.T1.St2.E01",
-            "parent": "M4.L2.T1.St2.S1",
-            "title": "Copying a mutable positional record struct",
-            "code": "using System;\nPoint first = new Point(1, 2);\nPoint second = first;\nsecond.X = 9;\nConsole.WriteLine(first.X);\nConsole.WriteLine(second.X);\nrecord struct Point(int X, int Y);",
-            "output": "1\n9",
-            "explanation": "The assignment copies the two integer fields. The positional properties of a non-readonly record struct have setters.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L2.T1.St2.S2",
-            "parent": "M4.L2.T1.St2",
-            "title": "Record struct representation and initialization",
-            "level": "Section",
-            "text": "A record struct is a value type derived from System.ValueType, not a record-class subtype. It synthesizes typed equality and hashing, equality operators, printing and positional deconstruction as applicable, but no record-class virtual clone protocol. Ordinary positional record structs synthesize get/set properties; readonly positional record structs synthesize get/init properties. A with expression copies the value and assigns specified members. Non-positional record structs can explicitly define constructors and properties. The all-zero default representation remains possible even when constructors validate parameters: default(T), array initialization and generic code can expose it. Plan invariants accordingly; a value type may need an explicit invalid/default state. Record struct equality can avoid ordinary boxing via IEquatable<T>, but interface/object conversions may box. Larger value records can be more expensive to copy than a reference-type record, and reference fields remain shallow-copied. Do not choose one solely to avoid allocation."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L2.T1.St2.E02",
-            "parent": "M4.L2.T1.St2.S2",
-            "title": "Default bypasses a validating constructor",
-            "code": "using System;\n\nreadonly record struct Positive\n{\n    public int Value { get; }\n    public Positive(int value)\n    {\n        if (value <= 0) throw new ArgumentOutOfRangeException(nameof(value));\n        Value = value;\n    }\n}\n\nstatic class Program\n{\n    static void Main()\n    {\n        Positive positive = new Positive(3);\n        Positive empty = default;\n        Console.WriteLine(positive.Value); // 3\n        Console.WriteLine(empty.Value); // 0\n    }\n}",
-            "output": "3\n0",
-            "explanation": "The explicit constructor enforces positive values, but default initialization zeroes the fields without calling it.",
-            "language": "csharp",
-            "isFragment": false
-        }
-    ],
-    "references": [
-        {
-            "id": "M4.L2.T1.AR01",
-            "title": "Engineering trade-offs and verification",
-            "overview": "Records automate boilerplate but do not determine ownership or deep immutability. Record classes preserve object identity and support record inheritance. Record structs use value semantics and admit default initialization. Generated equality must match the domain contract. Serialization and hot-path costs deserve explicit design decisions.",
-            "details": "Distinguish compiler synthesis from domain modeling. A record class with init-only properties can still expose mutable state through a collection property. A record struct may have a default state that its normal constructor rejects. Design serialization boundaries so deserialized values are validated, and test equality using distinct equal values and unequal derived types. Avoid mutable equality components for dictionary keys. If a model represents an entity whose identity survives changes to its fields, a normal class with explicit identity equality may be clearer. Measure allocation, copies and boxing separately rather than assuming record struct is universally faster.",
-            "examples": []
-        }
-    ],
-    "interview": {
-        "traps": [
-            "Record does not imply immutable, and record class does not imply value type.",
-            "Record is not a synonym for immutable.",
-            "Record classes do not become value types.",
-            "Constructors do not eliminate default struct values."
-        ],
-        "takeaway": "Select the class or struct representation first; evaluate synthesized member semantics against the domain contract.",
-        "questions": [
-            {
-                "id": "M4.L2.T1.IQ01",
-                "question": "What changes when record class becomes readonly record struct?",
-                "answer": "Assignment becomes value copying, reference identity is no longer intrinsic, positional properties become init-only, and inheritance is not supported."
-            },
-            {
-                "id": "M4.L2.T1.IQ02",
-                "question": "What members are normally synthesized for a positional record class?",
-                "answer": "A primary constructor, positional properties, deconstruction, equality/hash/printing members and the record copying mechanism, unless applicable members are explicitly supplied."
-            },
-            {
-                "id": "M4.L2.T1.IQ03",
-                "question": "How does record inheritance affect equality?",
-                "answer": "Generated equality incorporates the runtime equality contract and state across the record hierarchy. Equal base fields alone are insufficient."
-            },
-            {
-                "id": "M4.L2.T1.IQ04",
-                "question": "Why is default a design issue for record structs?",
-                "answer": "Zero initialization can bypass explicit constructors, so invariants must account for default or validate at consumption."
-            },
-            {
-                "id": "M4.L2.T1.IQ05",
-                "question": "When should you avoid synthesized record equality?",
-                "answer": "When equality means stable entity identity, domain-specific normalization, or deep collection comparison not provided by member equality."
-            }
-        ],
-        "quiz": [
-            {
-                "id": "M4.L2.T1.Q01",
-                "question": "Which type is a value type?",
-                "options": [
-                    "record class",
-                    "record struct",
-                    "abstract record class"
-                ],
-                "correctIndex": 1,
-                "rationale": "A record struct is a struct regardless of its synthesized members."
-            }
-        ]
+  "schemaVersion": 1,
+  "id": "M4.L2.T1",
+  "version": 3,
+  "title": "Records",
+  "status": "draft",
+  "provenance": "Expanded senior-level teaching and interview preparation; examples have expected outputs but have not been executed. Full A037 acceptance review pending.",
+  "introduction": "Records provide synthesized equality, printing and copying features; their underlying class or struct kind still determines storage and assignment semantics.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M4.L2.T1.St1",
+      "parent": "M4.L2.T1",
+      "title": "Record classes",
+      "level": "Subtopic",
+      "text": "A record class is a reference type with synthesized value-oriented equality and a copy mechanism used by with expressions. Equality normally considers runtime record type and instance fields, including fields generated for properties. Positional parameters synthesize init-only properties for record classes. Derived records participate in an equality contract; two records of different runtime types are not equal merely because their base state matches."
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L2.T1.St1.S1",
+      "parent": "M4.L2.T1.St1",
+      "title": "Identity versus equality",
+      "level": "Section",
+      "text": "Distinct record instances can compare equal without sharing object identity. This is useful for value-oriented DTOs but does not remove the need to design domain invariants."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L2.T1.St1.E01",
+      "parent": "M4.L2.T1.St1.S1",
+      "title": "Identity versus equality",
+      "code": "using System;\nPerson first = new Person(\"Ada\");\nPerson second = new Person(\"Ada\");\nConsole.WriteLine(first == second); // True\nConsole.WriteLine(ReferenceEquals(first, second)); // False\nrecord Person(string Name);",
+      "output": "True\nFalse",
+      "explanation": "The synthesized equality operator compares record values. ReferenceEquals compares object identity.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L2.T1.St1.S2",
+      "parent": "M4.L2.T1.St1",
+      "title": "Synthesized members, inheritance and domain modeling",
+      "level": "Section",
+      "text": "A positional record class declaration synthesizes a primary constructor and public init-only properties for its positional parameters, unless corresponding explicit members are supplied. It also synthesizes Deconstruct, typed equality, object equality, GetHashCode, equality operators, ToString and printing support, plus a copy constructor and a compiler-reserved clone member used by with. These are language features, not a System.Record base type. A record class derives from object or another record class, and participates in a runtime equality contract; generated equality checks compatible record type and relevant instance fields, including backing fields. A non-positional record can declare explicit constructors and properties to enforce validation. Init limits assignment contexts but not later mutation of referenced objects. Use explicit constructors and immutable members when a data transfer object (DTO) has invariants; deserialization may require additional validation. Record classes are appropriate for value-oriented messages and snapshots; entities with stable identity often need equality based on a domain identifier rather than all current state."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L2.T1.St1.E02",
+      "parent": "M4.L2.T1.St1.S2",
+      "title": "Record inheritance and equality",
+      "code": "using System;\n\nrecord Person(string Name);\nrecord Employee(string Name, int EmployeeId) : Person(Name);\n\nstatic class Program\n{\n    static void Main()\n    {\n        Person first = new Person(\"Ada\");\n        Person second = new Employee(\"Ada\", 7);\n        Person third = new Employee(\"Ada\", 7);\n        Console.WriteLine(first == second); // False\n        Console.WriteLine(second == third); // True\n        Console.WriteLine(ReferenceEquals(second, third)); // False\n    }\n}",
+      "output": "False\nTrue\nFalse",
+      "explanation": "Generated record-class equality incorporates the equality contract and derived state, while ReferenceEquals observes identity.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L2.T1.St2",
+      "parent": "M4.L2.T1",
+      "title": "Record structs",
+      "level": "Subtopic",
+      "text": "A record struct is a value type. Positional properties are read-write by default unless the record struct is readonly. Assignment copies the fields, and with operates on a copied value. Synthesized equality uses field equality; there is no record-class inheritance or clone dispatch. The default value still exists and can bypass constructor invariants."
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L2.T1.St2.S1",
+      "parent": "M4.L2.T1.St2",
+      "title": "Copying a mutable positional record struct",
+      "level": "Section",
+      "text": "Mutation of a copied record struct changes the copy, not the original. A readonly record struct would prohibit this property assignment after initialization."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L2.T1.St2.E01",
+      "parent": "M4.L2.T1.St2.S1",
+      "title": "Copying a mutable positional record struct",
+      "code": "using System;\nPoint first = new Point(1, 2);\nPoint second = first;\nsecond.X = 9;\nConsole.WriteLine(first.X); // 1\nConsole.WriteLine(second.X); // 9\nrecord struct Point(int X, int Y);",
+      "output": "1\n9",
+      "explanation": "The assignment copies the two integer fields. The positional properties of a non-readonly record struct have setters.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L2.T1.St2.S2",
+      "parent": "M4.L2.T1.St2",
+      "title": "Record struct representation and initialization",
+      "level": "Section",
+      "text": "A record struct is a value type derived from System.ValueType, not a record-class subtype. It synthesizes typed equality and hashing, equality operators, printing and positional deconstruction as applicable, but no record-class virtual clone protocol. Ordinary positional record structs synthesize get/set properties; readonly positional record structs synthesize get/init properties. A with expression copies the value and assigns specified members. Non-positional record structs can explicitly define constructors and properties. The all-zero default representation remains possible even when constructors validate parameters: default(T), array initialization and generic code can expose it. Plan invariants accordingly; a value type may need an explicit invalid/default state. Record struct equality can avoid ordinary boxing via IEquatable<T>, but interface/object conversions may box. Larger value records can be more expensive to copy than a reference-type record, and reference fields remain shallow-copied. Do not choose one solely to avoid allocation."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L2.T1.St2.E02",
+      "parent": "M4.L2.T1.St2.S2",
+      "title": "Default bypasses a validating constructor",
+      "code": "using System;\n\nreadonly record struct Positive\n{\n    public int Value { get; }\n    public Positive(int value)\n    {\n        if (value <= 0) throw new ArgumentOutOfRangeException(nameof(value));\n        Value = value;\n    }\n}\n\nstatic class Program\n{\n    static void Main()\n    {\n        Positive positive = new Positive(3);\n        Positive empty = default;\n        Console.WriteLine(positive.Value); // 3\n        Console.WriteLine(empty.Value); // 0\n    }\n}",
+      "output": "3\n0",
+      "explanation": "The explicit constructor enforces positive values, but default initialization zeroes the fields without calling it.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
     }
+  ],
+  "references": [
+    {
+      "id": "M4.L2.T1.AR01",
+      "title": "Engineering trade-offs and verification",
+      "overview": "Records automate boilerplate but do not determine ownership or deep immutability. Record classes preserve object identity and support record inheritance. Record structs use value semantics and admit default initialization. Generated equality must match the domain contract. Serialization and hot-path costs deserve explicit design decisions.",
+      "details": "Distinguish compiler synthesis from domain modeling. A record class with init-only properties can still expose mutable state through a collection property. A record struct may have a default state that its normal constructor rejects. Design serialization boundaries so deserialized values are validated, and test equality using distinct equal values and unequal derived types. Avoid mutable equality components for dictionary keys. If a model represents an entity whose identity survives changes to its fields, a normal class with explicit identity equality may be clearer. Measure allocation, copies and boxing separately rather than assuming record struct is universally faster.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Record does not imply immutable, and record class does not imply value type.",
+      "Record is not a synonym for immutable.",
+      "Record classes do not become value types.",
+      "Constructors do not eliminate default struct values."
+    ],
+    "takeaway": "Select the class or struct representation first; evaluate synthesized member semantics against the domain contract.",
+    "questions": [
+      {
+        "id": "M4.L2.T1.IQ01",
+        "question": "What changes when record class becomes readonly record struct?",
+        "answer": "Assignment becomes value copying, reference identity is no longer intrinsic, positional properties become init-only, and inheritance is not supported."
+      },
+      {
+        "id": "M4.L2.T1.IQ02",
+        "question": "What members are normally synthesized for a positional record class?",
+        "answer": "A primary constructor, positional properties, deconstruction, equality/hash/printing members and the record copying mechanism, unless applicable members are explicitly supplied."
+      },
+      {
+        "id": "M4.L2.T1.IQ03",
+        "question": "How does record inheritance affect equality?",
+        "answer": "Generated equality incorporates the runtime equality contract and state across the record hierarchy. Equal base fields alone are insufficient."
+      },
+      {
+        "id": "M4.L2.T1.IQ04",
+        "question": "Why is default a design issue for record structs?",
+        "answer": "Zero initialization can bypass explicit constructors, so invariants must account for default or validate at consumption."
+      },
+      {
+        "id": "M4.L2.T1.IQ05",
+        "question": "When should you avoid synthesized record equality?",
+        "answer": "When equality means stable entity identity, domain-specific normalization, or deep collection comparison not provided by member equality."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "M4.L2.T1.Q01",
+        "question": "Which type is a value type?",
+        "options": [
+          "record class",
+          "record struct",
+          "abstract record class"
+        ],
+        "correctIndex": 1,
+        "rationale": "A record struct is a struct regardless of its synthesized members."
+      }
+    ]
+  }
 }

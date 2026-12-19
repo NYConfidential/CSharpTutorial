@@ -1,161 +1,165 @@
 {
-    "schemaVersion": 1,
-    "id": "M4.L1.T2",
-    "version": 2,
-    "title": "Performance",
-    "status": "draft",
-    "provenance": "Expanded senior-level teaching and interview preparation; examples have expected outputs but have not been executed. Full A037 acceptance review pending.",
-    "introduction": "Performance depends on copy semantics, receiver mutability, layout and actual generated machine code; a struct is not automatically faster than a class.",
-    "blocks": [
-        {
-            "kind": "heading",
-            "id": "M4.L1.T2.St1",
-            "parent": "M4.L1.T2",
-            "title": "Defensive copies",
-            "level": "Subtopic",
-            "text": "A readonly receiver (including an in parameter or readonly field outside construction) cannot be modified through that access path. Invoking a non-readonly instance member of a mutable struct therefore acts on a temporary copy. Marking observational members readonly allows the compiler to invoke them directly without that semantic copy. A readonly alias is not a snapshot: another writable alias can still change the original. The JIT may eliminate copies if observable behavior is preserved."
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L1.T2.St1.S1",
-            "parent": "M4.L1.T2.St1",
-            "title": "Receiver mutation and temporary storage",
-            "level": "Section",
-            "text": "The non-readonly method changes only a temporary when invoked through an in parameter. Reading the original afterwards demonstrates the distinction. Inspect release IL and native disassembly before assigning a performance cost."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L1.T2.St1.E01",
-            "parent": "M4.L1.T2.St1.S1",
-            "title": "Receiver mutation and temporary storage",
-            "code": "using System;\nCounter counter = new Counter { Value = 4 };\nRead(in counter);\nConsole.WriteLine(counter.Value);\nstatic void Read(in Counter counter)\n{\n    counter.Increment();\n    Console.WriteLine(counter.Value);\n}\nstruct Counter\n{\n    public int Value;\n    public void Increment() => Value++;\n}",
-            "output": "4\n4",
-            "explanation": "The call to Increment cannot mutate the readonly receiver; the compiler creates a copy. The second read accesses the original value.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L1.T2.St1.S2",
-            "parent": "M4.L1.T2.St1",
-            "title": "Readonly access paths and compiler lowering",
-            "level": "Section",
-            "text": "An in parameter is a readonly managed reference. A readonly field of a mutable struct is likewise a readonly receiver outside its permitted initialization context. A mutating instance member requires a writable this reference, so the compiler can load the value into a temporary and pass its address instead. This is observable when a method mutates its receiver: the original field is unchanged. A readonly instance member can be invoked directly through a readonly receiver, while a readonly struct makes the readonly intent pervasive. A getter on a mutable struct can also be non-readonly; repeated property access through an in parameter may therefore introduce repeated copies. By-value parameters already represent a copy semantically, but the ABI (Application Binary Interface) and JIT (Just-In-Time compiler) may pass small values in registers or eliminate physical copies. Ref and in are aliases, not ownership transfers. In particular, another writable alias can modify the value observed by an in parameter. Inspect release CIL (Common Intermediate Language) and native code; measure allocated bytes separately from copy costs. Avoid automatically adding in to small structs, and benchmark realistic hot paths."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L1.T2.St1.E02",
-            "parent": "M4.L1.T2.St1.S2",
-            "title": "Copy elimination and aliasing",
-            "code": "using System;\n\nstruct Counter\n{\n    public int Value;\n    public int ReadAndIncrement() => Value++;\n    public readonly int Read() => Value;\n}\n\nstatic class Program\n{\n    static void Observe(in Counter counter)\n    {\n        Console.WriteLine(counter.ReadAndIncrement()); // 5\n        Console.WriteLine(counter.Read());             // 5\n    }\n\n    static void Main()\n    {\n        Counter counter = new Counter { Value = 5 };\n        Observe(in counter);\n        Console.WriteLine(counter.Value);              // 5\n    }\n}",
-            "output": "5\n5\n5",
-            "explanation": "The non-readonly call operates on a temporary; the readonly method observes the original. Neither call changes the original.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L1.T2.St2",
-            "parent": "M4.L1.T2",
-            "title": "Layout",
-            "level": "Subtopic",
-            "text": "Managed layout, unmanaged marshalling layout and physical placement are separate concepts. Sequential layout preserves declared field order subject to alignment and padding; explicit layout assigns offsets. Auto layout permits runtime decisions and is unsuitable as a stable interop contract. Reference fields are subject to GC tracking rules. Packing can reduce padding but may cause unaligned accesses."
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L1.T2.St2.S1",
-            "parent": "M4.L1.T2.St2",
-            "title": "Measuring marshalled layout",
-            "level": "Section",
-            "text": "Marshal.SizeOf and Marshal.OffsetOf report unmanaged representation; they do not generally establish managed size. Here the explicit sequential packing and primitive fields make the result predictable."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L1.T2.St2.E01",
-            "parent": "M4.L1.T2.St2.S1",
-            "title": "Measuring marshalled layout",
-            "code": "using System;\nusing System.Runtime.InteropServices;\nConsole.WriteLine(Marshal.SizeOf<Packet>());\nConsole.WriteLine(Marshal.OffsetOf<Packet>(nameof(Packet.Number)));\n[StructLayout(LayoutKind.Sequential, Pack = 1)]\nstruct Packet\n{\n    public byte Tag;\n    public int Number;\n}",
-            "output": "5\n1",
-            "explanation": "With Pack = 1, the four-byte integer follows the one-byte tag immediately. This is not a recommendation to pack every managed struct.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L1.T2.St2.S2",
-            "parent": "M4.L1.T2.St2",
-            "title": "Managed size, padding and interoperability",
-            "level": "Section",
-            "text": "A managed value may be embedded inline in an object or array; its actual location is not determined by the struct keyword. Alignment requirements can insert padding between fields and at the end of a structure to keep array elements aligned. Reordering fields can change size, but the result depends on target architecture and layout. Sequential and explicit layout are especially relevant to native interop. The unmanaged marshaller can transform fields (for example, a managed bool and its default unmanaged representation can have different sizes), so Marshal.SizeOf<T>() is not a universal managed-size measurement. Unsafe.SizeOf<T>() returns the managed size of T; when T is a reference type it measures the reference, not its target object. A struct containing managed references is not an unmanaged type and must respect GC (Garbage Collector) reference tracking. Avoid explicit-layout overlaps involving managed references. Pack = 1 is useful only when required by a binary contract; it may increase unaligned accesses. Native protocols also require explicit byte order, widths and versioning. Prefer BinaryPrimitives for explicit wire encoding rather than serializing raw memory indiscriminately."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L1.T2.St2.E02",
-            "parent": "M4.L1.T2.St2.S2",
-            "title": "Managed versus marshalled Boolean size",
-            "code": "using System;\nusing System.Runtime.CompilerServices;\nusing System.Runtime.InteropServices;\n\nstatic class Program\n{\n    static void Main()\n    {\n        Console.WriteLine(Unsafe.SizeOf<bool>()); // 1\n        Console.WriteLine(Marshal.SizeOf<bool>()); // 4\n    }\n}",
-            "output": "1\n4",
-            "explanation": "The managed Boolean occupies one byte; the default unmanaged Boolean representation used by Marshal.SizeOf is four bytes. Custom marshalling and field attributes can change interop behavior.",
-            "language": "csharp",
-            "isFragment": false
-        }
-    ],
-    "references": [
-        {
-            "id": "M4.L1.T2.AR01",
-            "title": "Engineering trade-offs and verification",
-            "overview": "A defensive copy protects the original value, not the entire object graph. Passing a value by readonly reference can save a large copy yet introduce temporary copies at member calls. Managed and unmanaged sizes answer different questions. Packing should follow a native contract rather than a generic speed rule. Native disassembly and representative benchmarks distinguish semantic costs from optimizer behavior.",
-            "details": "Start with the observable semantics, then inspect the implementation: a mutable struct member can be invoked on a local copy, while a readonly member can use the readonly receiver directly. In hot loops, compare by-value and in versions with representative struct sizes, release optimization and warm-up. Use allocation diagnostics to detect boxing; copying an unboxed struct is not itself a heap allocation. For layout, use Unsafe.SizeOf<T>() to answer managed size questions and Marshal.SizeOf<T>()/Marshal.OffsetOf<T>() for the supported unmanaged representation. A binary protocol must specify endianness and field widths independently of the runtime layout. Interview takeaway: optimization decisions require knowing the access path, representation and measurement environment.",
-            "examples": []
-        }
-    ],
-    "interview": {
-        "traps": [
-            "Do not assume in parameters always improve performance. Small structs may be cheaper by value, and non-readonly members may cause copies.",
-            "A readonly alias is not a frozen snapshot.",
-            "Struct copies do not inherently allocate heap objects.",
-            "Marshal.SizeOf is not a general managed object-size API."
-        ],
-        "takeaway": "Compare layout using Marshal.SizeOf for interop and Unsafe.SizeOf<T> for managed size where appropriate; benchmark realistic calling patterns.",
-        "questions": [
-            {
-                "id": "M4.L1.T2.IQ01",
-                "question": "Why can an in parameter be slower than a by-value parameter?",
-                "answer": "An in parameter introduces an alias and can require defensive copies for non-readonly member calls. The JIT may optimize either form; measure actual workloads."
-            },
-            {
-                "id": "M4.L1.T2.IQ02",
-                "question": "Why might a readonly property access on a mutable struct copy its receiver?",
-                "answer": "Unless the getter is readonly, the compiler cannot assume it preserves the receiver and may create a defensive copy."
-            },
-            {
-                "id": "M4.L1.T2.IQ03",
-                "question": "How do you prove an in optimization helps?",
-                "answer": "Compare representative by-value and in implementations under release optimization, inspect CIL/native code and benchmark with appropriate warm-up and allocation measurements."
-            },
-            {
-                "id": "M4.L1.T2.IQ04",
-                "question": "Why can Marshal.SizeOf and Unsafe.SizeOf differ?",
-                "answer": "They measure unmanaged representation and managed value size respectively; marshalling can change field representation."
-            },
-            {
-                "id": "M4.L1.T2.IQ05",
-                "question": "What makes a packed struct unsuitable as a universal wire format?",
-                "answer": "Platform alignment, native layout, byte order, reference fields and versioning are independent contract concerns. Encode explicitly when portability matters."
-            }
-        ],
-        "quiz": [
-            {
-                "id": "M4.L1.T2.Q01",
-                "question": "Which declaration lets an observational instance method avoid a defensive copy on a readonly receiver?",
-                "options": [
-                    "readonly instance method",
-                    "static field",
-                    "volatile local"
-                ],
-                "correctIndex": 0,
-                "rationale": "A readonly instance method promises not to mutate the struct receiver."
-            }
-        ]
+  "schemaVersion": 1,
+  "id": "M4.L1.T2",
+  "version": 3,
+  "title": "Performance",
+  "status": "draft",
+  "provenance": "Expanded senior-level teaching and interview preparation; examples have expected outputs but have not been executed. Full A037 acceptance review pending.",
+  "introduction": "Performance depends on copy semantics, receiver mutability, layout and actual generated machine code; a struct is not automatically faster than a class.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M4.L1.T2.St1",
+      "parent": "M4.L1.T2",
+      "title": "Defensive copies",
+      "level": "Subtopic",
+      "text": "A readonly receiver (including an in parameter or readonly field outside construction) cannot be modified through that access path. Invoking a non-readonly instance member of a mutable struct therefore acts on a temporary copy. Marking observational members readonly allows the compiler to invoke them directly without that semantic copy. A readonly alias is not a snapshot: another writable alias can still change the original. The JIT may eliminate copies if observable behavior is preserved."
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L1.T2.St1.S1",
+      "parent": "M4.L1.T2.St1",
+      "title": "Receiver mutation and temporary storage",
+      "level": "Section",
+      "text": "The non-readonly method changes only a temporary when invoked through an in parameter. Reading the original afterwards demonstrates the distinction. Inspect release IL and native disassembly before assigning a performance cost."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L1.T2.St1.E01",
+      "parent": "M4.L1.T2.St1.S1",
+      "title": "Receiver mutation and temporary storage",
+      "code": "using System;\nCounter counter = new Counter { Value = 4 };\nRead(in counter);\nConsole.WriteLine(counter.Value); // 4\nstatic void Read(in Counter counter)\n{\n    counter.Increment();\n    Console.WriteLine(counter.Value); // 4\n}\nstruct Counter\n{\n    public int Value;\n    public void Increment() => Value++;\n}",
+      "output": "4\n4",
+      "explanation": "The call to Increment cannot mutate the readonly receiver; the compiler creates a copy. The second read accesses the original value.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L1.T2.St1.S2",
+      "parent": "M4.L1.T2.St1",
+      "title": "Readonly access paths and compiler lowering",
+      "level": "Section",
+      "text": "An in parameter is a readonly managed reference. A readonly field of a mutable struct is likewise a readonly receiver outside its permitted initialization context. A mutating instance member requires a writable this reference, so the compiler can load the value into a temporary and pass its address instead. This is observable when a method mutates its receiver: the original field is unchanged. A readonly instance member can be invoked directly through a readonly receiver, while a readonly struct makes the readonly intent pervasive. A getter on a mutable struct can also be non-readonly; repeated property access through an in parameter may therefore introduce repeated copies. By-value parameters already represent a copy semantically, but the ABI (Application Binary Interface) and JIT (Just-In-Time compiler) may pass small values in registers or eliminate physical copies. Ref and in are aliases, not ownership transfers. In particular, another writable alias can modify the value observed by an in parameter. Inspect release CIL (Common Intermediate Language) and native code; measure allocated bytes separately from copy costs. Avoid automatically adding in to small structs, and benchmark realistic hot paths."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L1.T2.St1.E02",
+      "parent": "M4.L1.T2.St1.S2",
+      "title": "Copy elimination and aliasing",
+      "code": "using System;\n\nstruct Counter\n{\n    public int Value;\n    public int ReadAndIncrement() => Value++;\n    public readonly int Read() => Value;\n}\n\nstatic class Program\n{\n    static void Observe(in Counter counter)\n    {\n        Console.WriteLine(counter.ReadAndIncrement()); // 5\n        Console.WriteLine(counter.Read());             // 5\n    }\n\n    static void Main()\n    {\n        Counter counter = new Counter { Value = 5 };\n        Observe(in counter);\n        Console.WriteLine(counter.Value);              // 5\n    }\n}",
+      "output": "5\n5\n5",
+      "explanation": "The non-readonly call operates on a temporary; the readonly method observes the original. Neither call changes the original.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L1.T2.St2",
+      "parent": "M4.L1.T2",
+      "title": "Layout",
+      "level": "Subtopic",
+      "text": "Managed layout, unmanaged marshalling layout and physical placement are separate concepts. Sequential layout preserves declared field order subject to alignment and padding; explicit layout assigns offsets. Auto layout permits runtime decisions and is unsuitable as a stable interop contract. Reference fields are subject to GC tracking rules. Packing can reduce padding but may cause unaligned accesses."
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L1.T2.St2.S1",
+      "parent": "M4.L1.T2.St2",
+      "title": "Measuring marshalled layout",
+      "level": "Section",
+      "text": "Marshal.SizeOf and Marshal.OffsetOf report unmanaged representation; they do not generally establish managed size. Here the explicit sequential packing and primitive fields make the result predictable."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L1.T2.St2.E01",
+      "parent": "M4.L1.T2.St2.S1",
+      "title": "Measuring marshalled layout",
+      "code": "using System;\nusing System.Runtime.InteropServices;\nConsole.WriteLine(Marshal.SizeOf<Packet>()); // 5\nConsole.WriteLine(Marshal.OffsetOf<Packet>(nameof(Packet.Number))); // 1\n[StructLayout(LayoutKind.Sequential, Pack = 1)]\nstruct Packet\n{\n    public byte Tag;\n    public int Number;\n}",
+      "output": "5\n1",
+      "explanation": "With Pack = 1, the four-byte integer follows the one-byte tag immediately. This is not a recommendation to pack every managed struct.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L1.T2.St2.S2",
+      "parent": "M4.L1.T2.St2",
+      "title": "Managed size, padding and interoperability",
+      "level": "Section",
+      "text": "A managed value may be embedded inline in an object or array; its actual location is not determined by the struct keyword. Alignment requirements can insert padding between fields and at the end of a structure to keep array elements aligned. Reordering fields can change size, but the result depends on target architecture and layout. Sequential and explicit layout are especially relevant to native interop. The unmanaged marshaller can transform fields (for example, a managed bool and its default unmanaged representation can have different sizes), so Marshal.SizeOf<T>() is not a universal managed-size measurement. Unsafe.SizeOf<T>() returns the managed size of T; when T is a reference type it measures the reference, not its target object. A struct containing managed references is not an unmanaged type and must respect GC (Garbage Collector) reference tracking. Avoid explicit-layout overlaps involving managed references. Pack = 1 is useful only when required by a binary contract; it may increase unaligned accesses. Native protocols also require explicit byte order, widths and versioning. Prefer BinaryPrimitives for explicit wire encoding rather than serializing raw memory indiscriminately."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L1.T2.St2.E02",
+      "parent": "M4.L1.T2.St2.S2",
+      "title": "Managed versus marshalled Boolean size",
+      "code": "using System;\nusing System.Runtime.CompilerServices;\nusing System.Runtime.InteropServices;\n\nstatic class Program\n{\n    static void Main()\n    {\n        Console.WriteLine(Unsafe.SizeOf<bool>()); // 1\n        Console.WriteLine(Marshal.SizeOf<bool>()); // 4\n    }\n}",
+      "output": "1\n4",
+      "explanation": "The managed Boolean occupies one byte; the default unmanaged Boolean representation used by Marshal.SizeOf is four bytes. Custom marshalling and field attributes can change interop behavior.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
     }
+  ],
+  "references": [
+    {
+      "id": "M4.L1.T2.AR01",
+      "title": "Engineering trade-offs and verification",
+      "overview": "A defensive copy protects the original value, not the entire object graph. Passing a value by readonly reference can save a large copy yet introduce temporary copies at member calls. Managed and unmanaged sizes answer different questions. Packing should follow a native contract rather than a generic speed rule. Native disassembly and representative benchmarks distinguish semantic costs from optimizer behavior.",
+      "details": "Start with the observable semantics, then inspect the implementation: a mutable struct member can be invoked on a local copy, while a readonly member can use the readonly receiver directly. In hot loops, compare by-value and in versions with representative struct sizes, release optimization and warm-up. Use allocation diagnostics to detect boxing; copying an unboxed struct is not itself a heap allocation. For layout, use Unsafe.SizeOf<T>() to answer managed size questions and Marshal.SizeOf<T>()/Marshal.OffsetOf<T>() for the supported unmanaged representation. A binary protocol must specify endianness and field widths independently of the runtime layout. Interview takeaway: optimization decisions require knowing the access path, representation and measurement environment.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Do not assume in parameters always improve performance. Small structs may be cheaper by value, and non-readonly members may cause copies.",
+      "A readonly alias is not a frozen snapshot.",
+      "Struct copies do not inherently allocate heap objects.",
+      "Marshal.SizeOf is not a general managed object-size API."
+    ],
+    "takeaway": "Compare layout using Marshal.SizeOf for interop and Unsafe.SizeOf<T> for managed size where appropriate; benchmark realistic calling patterns.",
+    "questions": [
+      {
+        "id": "M4.L1.T2.IQ01",
+        "question": "Why can an in parameter be slower than a by-value parameter?",
+        "answer": "An in parameter introduces an alias and can require defensive copies for non-readonly member calls. The JIT may optimize either form; measure actual workloads."
+      },
+      {
+        "id": "M4.L1.T2.IQ02",
+        "question": "Why might a readonly property access on a mutable struct copy its receiver?",
+        "answer": "Unless the getter is readonly, the compiler cannot assume it preserves the receiver and may create a defensive copy."
+      },
+      {
+        "id": "M4.L1.T2.IQ03",
+        "question": "How do you prove an in optimization helps?",
+        "answer": "Compare representative by-value and in implementations under release optimization, inspect CIL/native code and benchmark with appropriate warm-up and allocation measurements."
+      },
+      {
+        "id": "M4.L1.T2.IQ04",
+        "question": "Why can Marshal.SizeOf and Unsafe.SizeOf differ?",
+        "answer": "They measure unmanaged representation and managed value size respectively; marshalling can change field representation."
+      },
+      {
+        "id": "M4.L1.T2.IQ05",
+        "question": "What makes a packed struct unsuitable as a universal wire format?",
+        "answer": "Platform alignment, native layout, byte order, reference fields and versioning are independent contract concerns. Encode explicitly when portability matters."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "M4.L1.T2.Q01",
+        "question": "Which declaration lets an observational instance method avoid a defensive copy on a readonly receiver?",
+        "options": [
+          "readonly instance method",
+          "static field",
+          "volatile local"
+        ],
+        "correctIndex": 0,
+        "rationale": "A readonly instance method promises not to mutate the struct receiver."
+      }
+    ]
+  }
 }

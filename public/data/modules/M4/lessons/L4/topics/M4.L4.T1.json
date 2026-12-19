@@ -1,160 +1,164 @@
 {
-    "schemaVersion": 1,
-    "id": "M4.L4.T1",
-    "version": 2,
-    "title": "Analysis",
-    "status": "draft",
-    "provenance": "Expanded senior-level content; example outputs are authored expectations pending .NET execution and full A037 review.",
-    "introduction": "Nullable reference types describe intended nullability and enable compiler analysis; they do not introduce a distinct CLR reference type or automatic runtime checks.",
-    "blocks": [
-        {
-            "kind": "heading",
-            "id": "M4.L4.T1.St1",
-            "parent": "M4.L4.T1",
-            "title": "Nullable annotations",
-            "level": "Subtopic",
-            "text": "With nullable annotations enabled, string denotes an intended non-null reference and string? denotes a reference that may be null. Both use System.String at runtime. Nullable<T> for value types is different: int? is a constructed value type. Nullability metadata can be consumed by tools and frameworks; it does not enforce a runtime guard. Annotation and warning contexts can be configured separately."
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L4.T1.St1.S1",
-            "parent": "M4.L4.T1.St1",
-            "title": "Runtime identity and annotations",
-            "level": "Section",
-            "text": "A nullable reference variable can contain a non-null string or null. The example illustrates ordinary runtime behavior, not a new wrapper type."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L4.T1.St1.E01",
-            "parent": "M4.L4.T1.St1.S1",
-            "title": "Runtime identity and annotations",
-            "code": "#nullable enable\nusing System;\nstring? optional = \"Ada\";\nstring required = \"Ada\";\nConsole.WriteLine(optional.GetType() == required.GetType());\noptional = null;\nConsole.WriteLine(optional is null);",
-            "output": "True\nTrue",
-            "explanation": "The compiler recognizes the initial non-null state; both references initially refer to strings.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L4.T1.St1.S2",
-            "parent": "M4.L4.T1.St1",
-            "title": "Annotation contexts and runtime contracts",
-            "level": "Section",
-            "text": "Nullable reference analysis is a compiler feature with annotation and warning contexts. An enabled annotation context gives reference declarations intended null contracts; an enabled warning context reports possible violations. Legacy code compiled without annotations can expose oblivious types, so the compiler cannot infer the same guarantees at boundaries. Nullable<T> is different: it represents a nullable value type, exposing HasValue and Value and following special boxing rules. A nullable value with no value boxes to null; a populated nullable value boxes its underlying value. Nullable reference annotations do not create a new CLR type, although metadata may encode them for reflection and frameworks. A non-nullable field may still be null if initialization or deserialization violates the intended contract. Enabling nullable analysis on a legacy project requires deliberate boundary review, not wholesale suppression."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L4.T1.St1.E02",
-            "parent": "M4.L4.T1.St1.S2",
-            "title": "Nullable value boxing versus reference annotations",
-            "code": "#nullable enable\nusing System;\n\nstatic class Program\n{\n    static void Main()\n    {\n        int? number = 7;\n        object? boxed = number;\n        int? empty = null;\n        object? missing = empty;\n        string? text = \"Ada\";\n        Console.WriteLine(boxed is int); // True\n        Console.WriteLine(missing is null); // True\n        Console.WriteLine(text is string); // True\n    }\n}",
-            "output": "True\nTrue\nTrue",
-            "explanation": "Nullable value types have special boxing behavior. Nullable reference annotations do not change the runtime object type.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L4.T1.St2",
-            "parent": "M4.L4.T1",
-            "title": "Flow analysis",
-            "level": "Subtopic",
-            "text": "The compiler tracks null-state along control-flow paths. A null test, throw guard or recognized contract can refine a maybe-null value to not-null. The analysis is conservative and cannot guarantee arbitrary aliasing or concurrent mutation invariants. Prefer capturing a property result into a local before checking and using it when its getter may change."
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L4.T1.St2.S1",
-            "parent": "M4.L4.T1.St2",
-            "title": "Guard and narrowing",
-            "level": "Section",
-            "text": "The early return removes the null path from subsequent code. The compiler can therefore accept dereferencing the local parameter without suppression."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L4.T1.St2.E01",
-            "parent": "M4.L4.T1.St2.S1",
-            "title": "Guard and narrowing",
-            "code": "#nullable enable\nusing System;\nPrintLength(null);\nPrintLength(\"abc\");\nstatic void PrintLength(string? value)\n{\n    if (value is null) return;\n    Console.WriteLine(value.Length);\n}",
-            "output": "3",
-            "explanation": "The first call exits. On the remaining path, value has a not-null flow state.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L4.T1.St2.S2",
-            "parent": "M4.L4.T1.St2",
-            "title": "Flow refinement and trust boundaries",
-            "level": "Section",
-            "text": "Flow analysis tracks whether a reference expression is maybe-null or not-null along paths. Guards, pattern tests, assignments and recognized attributes refine this information. A return or throw eliminates a control-flow path. The compiler does not prove every relationship between properties, arbitrary methods, aliases, threads or external code. Capture a potentially changing property into a local, validate that local, and use the validated value. This avoids a repeated getter returning a different reference and is more robust than adding suppression. It does not make the referenced object thread-safe. Runtime validation remains appropriate for public entry points, untrusted deserialized data and external libraries. ArgumentNullException.ThrowIfNull both validates at runtime and communicates a null-state guarantee. Null-conditional access and null-coalescing operators solve different problems: one propagates absence through access, while the other selects a fallback or throw."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L4.T1.St2.E02",
-            "parent": "M4.L4.T1.St2.S2",
-            "title": "Local snapshot and explicit validation",
-            "code": "#nullable enable\nusing System;\n\nsealed class Request\n{\n    public string? Name { get; set; }\n}\n\nstatic class Program\n{\n    static void Print(Request request)\n    {\n        string? name = request.Name;\n        ArgumentNullException.ThrowIfNull(name);\n        Console.WriteLine(name.Length);\n    }\n\n    static void Main()\n    {\n        Print(new Request { Name = \"Ada\" }); // 3\n        try { Print(new Request()); }\n        catch (ArgumentNullException) { Console.WriteLine(\"missing\"); }\n    }\n}",
-            "output": "3\nmissing",
-            "explanation": "The local is checked and its flow state becomes not-null. The guard also rejects invalid runtime input.",
-            "language": "csharp",
-            "isFragment": false
-        }
-    ],
-    "references": [
-        {
-            "id": "M4.L4.T1.AR01",
-            "title": "Nullable analysis versus runtime enforcement",
-            "overview": "Annotations communicate intent, while flow analysis describes what is known at a program point. Neither creates a runtime reference wrapper. Legacy and external inputs can violate contracts. Local snapshots avoid some unstable-read problems. Explicit runtime validation complements compiler analysis.",
-            "details": "Enable nullable analysis as part of the application's API contract. During migration, identify oblivious APIs and boundary objects instead of simply replacing warnings with suppression. Use guards to establish real invariants, and prefer local snapshots when getters can return different values. The compiler tracks null-state conservatively, not ownership or thread safety. Inspect diagnostics on negative examples and test runtime behavior on unexpected nulls. For reflection-driven frameworks, nullability metadata may affect behavior, but such framework behavior is separate from CLR type identity. A populated Nullable<T> boxes as T and an empty value boxes as null; this mechanism is unrelated to nullable reference annotations.",
-            "examples": []
-        }
-    ],
-    "interview": {
-        "traps": [
-            "Nullable annotations do not prevent null arriving from legacy code, reflection or external input.",
-            "A reference from a context without meaningful nullable annotations, for which analysis lacks the ordinary explicit nullability contract.",
-            "A populated nullable boxes the underlying int; an empty nullable boxes to null."
-        ],
-        "takeaway": "Use explicit validation at trust boundaries and prefer flow-proven local values over repeated mutable property reads.",
-        "questions": [
-            {
-                "id": "M4.L4.T1.IQ01",
-                "question": "Why is string? not equivalent to Nullable<string>?",
-                "answer": "Nullable<T> requires a non-nullable value type. string? is an annotated reference type with the same runtime identity as string."
-            },
-            {
-                "id": "M4.L4.T1.IQ02",
-                "question": "What is an oblivious reference type?",
-                "answer": "A reference from a context without meaningful nullable annotations, for which analysis lacks the ordinary explicit nullability contract."
-            },
-            {
-                "id": "M4.L4.T1.IQ03",
-                "question": "What happens when int? boxes?",
-                "answer": "A populated nullable boxes the underlying int; an empty nullable boxes to null."
-            },
-            {
-                "id": "M4.L4.T1.IQ04",
-                "question": "Why capture a property in a local before guarding it?",
-                "answer": "The guard then validates the same reference used later, avoiding a repeated getter that may return a different value."
-            },
-            {
-                "id": "M4.L4.T1.IQ05",
-                "question": "Can nullable warnings prove thread safety?",
-                "answer": "No. Null-state analysis does not establish synchronization, object immutability or freedom from concurrent mutation."
-            }
-        ],
-        "quiz": [
-            {
-                "id": "M4.L4.T1.Q01",
-                "question": "What changes after a recognized null guard?",
-                "options": [
-                    "The runtime type changes",
-                    "The compiler's tracked null-state changes",
-                    "A new object is allocated"
-                ],
-                "correctIndex": 1,
-                "rationale": "Flow analysis narrows the possible null-state on the surviving path."
-            }
-        ]
+  "schemaVersion": 1,
+  "id": "M4.L4.T1",
+  "version": 3,
+  "title": "Analysis",
+  "status": "draft",
+  "provenance": "Expanded senior-level content; example outputs are authored expectations pending .NET execution and full A037 review.",
+  "introduction": "Nullable reference types describe intended nullability and enable compiler analysis; they do not introduce a distinct CLR reference type or automatic runtime checks.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M4.L4.T1.St1",
+      "parent": "M4.L4.T1",
+      "title": "Nullable annotations",
+      "level": "Subtopic",
+      "text": "With nullable annotations enabled, string denotes an intended non-null reference and string? denotes a reference that may be null. Both use System.String at runtime. Nullable<T> for value types is different: int? is a constructed value type. Nullability metadata can be consumed by tools and frameworks; it does not enforce a runtime guard. Annotation and warning contexts can be configured separately."
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L4.T1.St1.S1",
+      "parent": "M4.L4.T1.St1",
+      "title": "Runtime identity and annotations",
+      "level": "Section",
+      "text": "A nullable reference variable can contain a non-null string or null. The example illustrates ordinary runtime behavior, not a new wrapper type."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L4.T1.St1.E01",
+      "parent": "M4.L4.T1.St1.S1",
+      "title": "Runtime identity and annotations",
+      "code": "#nullable enable\nusing System;\nstring? optional = \"Ada\";\nstring required = \"Ada\";\nConsole.WriteLine(optional.GetType() == required.GetType()); // True\noptional = null;\nConsole.WriteLine(optional is null); // True",
+      "output": "True\nTrue",
+      "explanation": "The compiler recognizes the initial non-null state; both references initially refer to strings.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L4.T1.St1.S2",
+      "parent": "M4.L4.T1.St1",
+      "title": "Annotation contexts and runtime contracts",
+      "level": "Section",
+      "text": "Nullable reference analysis is a compiler feature with annotation and warning contexts. An enabled annotation context gives reference declarations intended null contracts; an enabled warning context reports possible violations. Legacy code compiled without annotations can expose oblivious types, so the compiler cannot infer the same guarantees at boundaries. Nullable<T> is different: it represents a nullable value type, exposing HasValue and Value and following special boxing rules. A nullable value with no value boxes to null; a populated nullable value boxes its underlying value. Nullable reference annotations do not create a new CLR type, although metadata may encode them for reflection and frameworks. A non-nullable field may still be null if initialization or deserialization violates the intended contract. Enabling nullable analysis on a legacy project requires deliberate boundary review, not wholesale suppression."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L4.T1.St1.E02",
+      "parent": "M4.L4.T1.St1.S2",
+      "title": "Nullable value boxing versus reference annotations",
+      "code": "#nullable enable\nusing System;\n\nstatic class Program\n{\n    static void Main()\n    {\n        int? number = 7;\n        object? boxed = number;\n        int? empty = null;\n        object? missing = empty;\n        string? text = \"Ada\";\n        Console.WriteLine(boxed is int); // True\n        Console.WriteLine(missing is null); // True\n        Console.WriteLine(text is string); // True\n    }\n}",
+      "output": "True\nTrue\nTrue",
+      "explanation": "Nullable value types have special boxing behavior. Nullable reference annotations do not change the runtime object type.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L4.T1.St2",
+      "parent": "M4.L4.T1",
+      "title": "Flow analysis",
+      "level": "Subtopic",
+      "text": "The compiler tracks null-state along control-flow paths. A null test, throw guard or recognized contract can refine a maybe-null value to not-null. The analysis is conservative and cannot guarantee arbitrary aliasing or concurrent mutation invariants. Prefer capturing a property result into a local before checking and using it when its getter may change."
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L4.T1.St2.S1",
+      "parent": "M4.L4.T1.St2",
+      "title": "Guard and narrowing",
+      "level": "Section",
+      "text": "The early return removes the null path from subsequent code. The compiler can therefore accept dereferencing the local parameter without suppression."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L4.T1.St2.E01",
+      "parent": "M4.L4.T1.St2.S1",
+      "title": "Guard and narrowing",
+      "code": "#nullable enable\nusing System;\nPrintLength(null);\nPrintLength(\"abc\");\nstatic void PrintLength(string? value)\n{\n    if (value is null) return;\n    Console.WriteLine(value.Length); // 3\n}",
+      "output": "3",
+      "explanation": "The first call exits. On the remaining path, value has a not-null flow state.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L4.T1.St2.S2",
+      "parent": "M4.L4.T1.St2",
+      "title": "Flow refinement and trust boundaries",
+      "level": "Section",
+      "text": "Flow analysis tracks whether a reference expression is maybe-null or not-null along paths. Guards, pattern tests, assignments and recognized attributes refine this information. A return or throw eliminates a control-flow path. The compiler does not prove every relationship between properties, arbitrary methods, aliases, threads or external code. Capture a potentially changing property into a local, validate that local, and use the validated value. This avoids a repeated getter returning a different reference and is more robust than adding suppression. It does not make the referenced object thread-safe. Runtime validation remains appropriate for public entry points, untrusted deserialized data and external libraries. ArgumentNullException.ThrowIfNull both validates at runtime and communicates a null-state guarantee. Null-conditional access and null-coalescing operators solve different problems: one propagates absence through access, while the other selects a fallback or throw."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L4.T1.St2.E02",
+      "parent": "M4.L4.T1.St2.S2",
+      "title": "Local snapshot and explicit validation",
+      "code": "#nullable enable\nusing System;\n\nsealed class Request\n{\n    public string? Name { get; set; }\n}\n\nstatic class Program\n{\n    static void Print(Request request)\n    {\n        string? name = request.Name;\n        ArgumentNullException.ThrowIfNull(name);\n        Console.WriteLine(name.Length); // 3\n    }\n\n    static void Main()\n    {\n        Print(new Request { Name = \"Ada\" });\n        try { Print(new Request()); }\n        catch (ArgumentNullException) { Console.WriteLine(\"missing\"); } // missing\n    }\n}",
+      "output": "3\nmissing",
+      "explanation": "The local is checked and its flow state becomes not-null. The guard also rejects invalid runtime input.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
     }
+  ],
+  "references": [
+    {
+      "id": "M4.L4.T1.AR01",
+      "title": "Nullable analysis versus runtime enforcement",
+      "overview": "Annotations communicate intent, while flow analysis describes what is known at a program point. Neither creates a runtime reference wrapper. Legacy and external inputs can violate contracts. Local snapshots avoid some unstable-read problems. Explicit runtime validation complements compiler analysis.",
+      "details": "Enable nullable analysis as part of the application's API contract. During migration, identify oblivious APIs and boundary objects instead of simply replacing warnings with suppression. Use guards to establish real invariants, and prefer local snapshots when getters can return different values. The compiler tracks null-state conservatively, not ownership or thread safety. Inspect diagnostics on negative examples and test runtime behavior on unexpected nulls. For reflection-driven frameworks, nullability metadata may affect behavior, but such framework behavior is separate from CLR type identity. A populated Nullable<T> boxes as T and an empty value boxes as null; this mechanism is unrelated to nullable reference annotations.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Nullable annotations do not prevent null arriving from legacy code, reflection or external input.",
+      "A reference from a context without meaningful nullable annotations, for which analysis lacks the ordinary explicit nullability contract.",
+      "A populated nullable boxes the underlying int; an empty nullable boxes to null."
+    ],
+    "takeaway": "Use explicit validation at trust boundaries and prefer flow-proven local values over repeated mutable property reads.",
+    "questions": [
+      {
+        "id": "M4.L4.T1.IQ01",
+        "question": "Why is string? not equivalent to Nullable<string>?",
+        "answer": "Nullable<T> requires a non-nullable value type. string? is an annotated reference type with the same runtime identity as string."
+      },
+      {
+        "id": "M4.L4.T1.IQ02",
+        "question": "What is an oblivious reference type?",
+        "answer": "A reference from a context without meaningful nullable annotations, for which analysis lacks the ordinary explicit nullability contract."
+      },
+      {
+        "id": "M4.L4.T1.IQ03",
+        "question": "What happens when int? boxes?",
+        "answer": "A populated nullable boxes the underlying int; an empty nullable boxes to null."
+      },
+      {
+        "id": "M4.L4.T1.IQ04",
+        "question": "Why capture a property in a local before guarding it?",
+        "answer": "The guard then validates the same reference used later, avoiding a repeated getter that may return a different value."
+      },
+      {
+        "id": "M4.L4.T1.IQ05",
+        "question": "Can nullable warnings prove thread safety?",
+        "answer": "No. Null-state analysis does not establish synchronization, object immutability or freedom from concurrent mutation."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "M4.L4.T1.Q01",
+        "question": "What changes after a recognized null guard?",
+        "options": [
+          "The runtime type changes",
+          "The compiler's tracked null-state changes",
+          "A new object is allocated"
+        ],
+        "correctIndex": 1,
+        "rationale": "Flow analysis narrows the possible null-state on the surviving path."
+      }
+    ]
+  }
 }

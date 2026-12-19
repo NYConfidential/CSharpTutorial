@@ -81,3 +81,26 @@ test("all M4 reading units validate against the publication manifest", () => {
     expect(selected).toEqual(expect.arrayContaining(["M4.S1", "M4.L1.S1", ...initial.progress.histories.M4]));
     expect(selected.at(-1)).toBe(checkpoint);
 });
+
+test("published console examples carry their expected output inline", () => {
+    const manifest = manifestSchema.parse(json("manifest.json"));
+    for (const entry of manifest.documents) {
+        const doc = parseTutorial(json(entry.path));
+        const examples = [
+            ...doc.blocks.filter((block) => block.kind === "example"),
+            ...doc.references.flatMap((reference) => reference.examples),
+        ];
+        for (const example of examples) {
+            if (example.language !== "csharp" || !example.code.includes("Console.WriteLine(")) continue;
+            expect(example.outputInline).toBe(true);
+            const annotations = example.code
+                .split("\n")
+                .filter((line) => line.includes("Console.WriteLine("))
+                .map((line) => line.match(/\/\/ (.*)$/)?.[1]);
+            expect(annotations.every((annotation) => annotation !== undefined)).toBe(true);
+            expect(annotations.filter((annotation) => !annotation?.endsWith("; no output"))).toEqual(
+                example.output.split("\n"),
+            );
+        }
+    }
+});

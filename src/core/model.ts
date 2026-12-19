@@ -24,6 +24,8 @@ export interface Example {
     code: string;
     language: "csharp" | "cil" | "text";
     output: string;
+    /** Expected output is documented beside the producing statements. */
+    outputInline?: boolean;
     explanation: string;
     isFragment: boolean;
 }

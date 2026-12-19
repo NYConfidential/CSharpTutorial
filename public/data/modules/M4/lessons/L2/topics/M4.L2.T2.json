@@ -1,161 +1,165 @@
 {
-    "schemaVersion": 1,
-    "id": "M4.L2.T2",
-    "version": 2,
-    "title": "Semantics",
-    "status": "draft",
-    "provenance": "Expanded senior-level teaching and interview preparation; examples have expected outputs but have not been executed. Full A037 acceptance review pending.",
-    "introduction": "Value-oriented equality and non-destructive mutation are useful abstractions, but equality and copying are only as deep as the participating members.",
-    "blocks": [
-        {
-            "kind": "heading",
-            "id": "M4.L2.T2.St1",
-            "parent": "M4.L2.T2",
-            "title": "Value equality",
-            "level": "Subtopic",
-            "text": "Synthesized record equality compares corresponding fields using EqualityComparer<T>.Default. For reference types without value equality this means identity comparison. Hash codes must remain consistent with equality; a key whose equality-relevant state changes after insertion can become unreachable through normal hash lookup. Do not depend on hash values being stable across processes."
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L2.T2.St1.S1",
-            "parent": "M4.L2.T2.St1",
-            "title": "Reference-valued members",
-            "level": "Section",
-            "text": "Arrays use reference equality by default. Two separately allocated arrays with the same elements do not make their containing records equal."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L2.T2.St1.E01",
-            "parent": "M4.L2.T2.St1.S1",
-            "title": "Reference-valued members",
-            "code": "using System;\nBatch first = new Batch(new int[] { 1, 2 });\nBatch second = new Batch(new int[] { 1, 2 });\nBatch third = new Batch(first.Items);\nConsole.WriteLine(first == second);\nConsole.WriteLine(first == third);\nrecord Batch(int[] Items);",
-            "output": "False\nTrue",
-            "explanation": "The generated comparison uses array reference equality, not SequenceEqual.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L2.T2.St1.S2",
-            "parent": "M4.L2.T2.St1",
-            "title": "Equality contracts, hashing and collection behavior",
-            "level": "Section",
-            "text": "Generated record equality is based on corresponding instance fields using their default equality comparers, not a recursive structural traversal of every object. For arrays the default comparer uses reference identity; strings use value equality. Two distinct records with equal scalar state can therefore compare equal while two records containing distinct equal-looking arrays compare unequal. Equality should be reflexive, symmetric and transitive, and equal objects must produce equal hash codes. Unequal objects may collide. Hash values are not durable identifiers, and may vary across processes or runtime versions. A hash collection uses hash and equality together, so changing a key's equality-relevant state while stored can invalidate ordinary lookup. For domain-specific comparison use an explicit IEqualityComparer<T>, or implement matching equality and hashing on an appropriate immutable model. Content-based equality must account for order, normalization and nested collection semantics."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L2.T2.St1.E02",
-            "parent": "M4.L2.T2.St1.S2",
-            "title": "Domain-specific comparison without changing record equality",
-            "code": "using System;\nusing System.Linq;\nusing System.Collections.Generic;\n\nrecord Batch(int[] Items);\n\nsealed class BatchComparer : IEqualityComparer<Batch>\n{\n    public bool Equals(Batch? first, Batch? second) =>\n        ReferenceEquals(first, second) ||\n        (first is not null && second is not null &&\n         first.Items.SequenceEqual(second.Items));\n\n    public int GetHashCode(Batch batch)\n    {\n        HashCode hash = new HashCode();\n        foreach (int item in batch.Items) hash.Add(item);\n        return hash.ToHashCode();\n    }\n}\n\nstatic class Program\n{\n    static void Main()\n    {\n        Batch first = new Batch(new[] { 1, 2 });\n        Batch second = new Batch(new[] { 1, 2 });\n        HashSet<Batch> set = new HashSet<Batch>(new BatchComparer());\n        set.Add(first);\n        Console.WriteLine(first == second); // False\n        Console.WriteLine(set.Contains(second)); // True\n    }\n}",
-            "output": "False\nTrue",
-            "explanation": "The comparer supplies consistent sequence-based equality and hashing for this set. The arrays must not change while used as keys.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L2.T2.St2",
-            "parent": "M4.L2.T2",
-            "title": "With expressions and shallow copies",
-            "level": "Subtopic",
-            "text": "A record class with expression uses the record copy mechanism, then applies member initializers. The ordinary synthesized copy constructor copies fields shallowly. For structs, copying the value likewise preserves references to the same referenced objects. A custom record-class copy constructor can change copy semantics but must maintain inheritance and invariants. Immutable collections are often a clearer design than ad hoc deep cloning."
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L2.T2.St2.S1",
-            "parent": "M4.L2.T2.St2",
-            "title": "Shared mutable data after with",
-            "level": "Section",
-            "text": "The two records are distinct objects but their list references are identical. Mutating the list affects both observations."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L2.T2.St2.E01",
-            "parent": "M4.L2.T2.St2.S1",
-            "title": "Shared mutable data after with",
-            "code": "using System;\nusing System.Collections.Generic;\nOrder first = new Order(1, new List<string> { \"A\" });\nOrder second = first with { Id = 2 };\nsecond.Items.Add(\"B\");\nConsole.WriteLine(first.Items.Count);\nConsole.WriteLine(ReferenceEquals(first.Items, second.Items));\nrecord Order(int Id, List<string> Items);",
-            "output": "2\nTrue",
-            "explanation": "The with expression replaces Id without cloning Items.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L2.T2.St2.S2",
-            "parent": "M4.L2.T2.St2",
-            "title": "Non-destructive mutation and ownership boundaries",
-            "level": "Section",
-            "text": "A record-class with expression evaluates its receiver, obtains a copy via the record clone/copy mechanism and applies the specified assignments. Runtime record type is preserved by the synthesized record-class clone protocol. A record-struct with expression copies its value and applies assignments without that virtual clone mechanism. Neither automatically copies nested reference objects. A custom record-class copy constructor can alter ownership semantics but must preserve base-state and invariants; it should not create surprising expensive behavior. An immutable collection supports persistent updates, returning a new value while sharing safe internal structure. This avoids observable mutation of earlier snapshots without requiring wholesale deep copying. However, immutable collections are not automatically structurally equal merely because they contain the same items; equality must still be designed separately. Also consider computed properties: a property initialized once from another member can become stale after with changes the source member. Prefer computed getters for derived values or explicit validated factory methods."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L2.T2.St2.E02",
-            "parent": "M4.L2.T2.St2.S2",
-            "title": "Immutable update and snapshot isolation",
-            "code": "using System;\nusing System.Collections.Immutable;\n\nrecord Order(int Id, ImmutableList<string> Items);\n\nstatic class Program\n{\n    static void Main()\n    {\n        Order first = new Order(1, ImmutableList.Create(\"A\"));\n        Order second = first with { Items = first.Items.Add(\"B\") };\n        Console.WriteLine(first.Items.Count); // 1\n        Console.WriteLine(second.Items.Count); // 2\n    }\n}",
-            "output": "1\n2",
-            "explanation": "The collection update returns a new immutable list; earlier snapshots cannot be mutated through that list API. Equality semantics remain a separate concern.",
-            "language": "csharp",
-            "isFragment": false
-        }
-    ],
-    "references": [
-        {
-            "id": "M4.L2.T2.AR01",
-            "title": "Engineering trade-offs and verification",
-            "overview": "Copying and equality are independent contracts. Default record comparison delegates to member comparers, while default copying preserves reference-valued fields. A collection can be immutable without providing the desired structural equality. Hash-key state must remain stable while stored. Explicit domain comparers and immutable ownership boundaries make these decisions visible.",
-            "details": "Choose equality according to how the object is used. An external comparer is useful when one collection needs a different definition from the record's natural equality. It must produce equal hashes for equal objects and handle null consistently. For copying, distinguish a shallow copy of an object graph's root from persistent updates of immutable members and explicit deep copying. Deep copying can be expensive and complicated by shared nodes, cycles and external resources; do not assume it is always the correct solution. Use immutable snapshots for events or state transitions where previous observations must remain stable. Test both equality and isolation; neither follows automatically from the record keyword.",
-            "examples": []
-        }
-    ],
-    "interview": {
-        "traps": [
-            "Do not put mutable equality-relevant fields into hash keys or assume with deep-clones nested state.",
-            "Equal-looking arrays are not necessarily equal members.",
-            "Immutable collections do not necessarily implement sequence equality.",
-            "A with expression can retain stale initialized derived properties."
-        ],
-        "takeaway": "Prefer explicit immutable value models and test equality, hash consistency and copy behavior together.",
-        "questions": [
-            {
-                "id": "M4.L2.T2.IQ01",
-                "question": "Why can two records with identical array elements compare unequal?",
-                "answer": "The synthesized equality uses the array's default equality, which compares references rather than element sequences."
-            },
-            {
-                "id": "M4.L2.T2.IQ02",
-                "question": "What is the minimum equality/hash contract?",
-                "answer": "Equal values must have equal hashes, equality should be reflexive, symmetric and transitive, and hash-relevant state must remain stable for collection membership."
-            },
-            {
-                "id": "M4.L2.T2.IQ03",
-                "question": "Why use an external comparer?",
-                "answer": "It expresses a collection-specific domain equality contract without altering the record's natural equality everywhere."
-            },
-            {
-                "id": "M4.L2.T2.IQ04",
-                "question": "How do record-class and record-struct with expressions differ?",
-                "answer": "Record classes use their copy mechanism and preserve runtime record type; structs copy their value. Both apply requested member assignments afterwards."
-            },
-            {
-                "id": "M4.L2.T2.IQ05",
-                "question": "Why can a computed property become stale after with?",
-                "answer": "A stored property initialized from another member is copied before assignments; changing its source does not rerun the initialization. A computed getter avoids cached stale state."
-            }
-        ],
-        "quiz": [
-            {
-                "id": "M4.L2.T2.Q01",
-                "question": "What does a synthesized record-class copy normally do?",
-                "options": [
-                    "Recursively clones every referenced object",
-                    "Copies instance fields shallowly",
-                    "Mutates the original object"
-                ],
-                "correctIndex": 1,
-                "rationale": "The default copy preserves reference-valued fields unless customized."
-            }
-        ]
+  "schemaVersion": 1,
+  "id": "M4.L2.T2",
+  "version": 3,
+  "title": "Semantics",
+  "status": "draft",
+  "provenance": "Expanded senior-level teaching and interview preparation; examples have expected outputs but have not been executed. Full A037 acceptance review pending.",
+  "introduction": "Value-oriented equality and non-destructive mutation are useful abstractions, but equality and copying are only as deep as the participating members.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M4.L2.T2.St1",
+      "parent": "M4.L2.T2",
+      "title": "Value equality",
+      "level": "Subtopic",
+      "text": "Synthesized record equality compares corresponding fields using EqualityComparer<T>.Default. For reference types without value equality this means identity comparison. Hash codes must remain consistent with equality; a key whose equality-relevant state changes after insertion can become unreachable through normal hash lookup. Do not depend on hash values being stable across processes."
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L2.T2.St1.S1",
+      "parent": "M4.L2.T2.St1",
+      "title": "Reference-valued members",
+      "level": "Section",
+      "text": "Arrays use reference equality by default. Two separately allocated arrays with the same elements do not make their containing records equal."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L2.T2.St1.E01",
+      "parent": "M4.L2.T2.St1.S1",
+      "title": "Reference-valued members",
+      "code": "using System;\nBatch first = new Batch(new int[] { 1, 2 });\nBatch second = new Batch(new int[] { 1, 2 });\nBatch third = new Batch(first.Items);\nConsole.WriteLine(first == second); // False\nConsole.WriteLine(first == third); // True\nrecord Batch(int[] Items);",
+      "output": "False\nTrue",
+      "explanation": "The generated comparison uses array reference equality, not SequenceEqual.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L2.T2.St1.S2",
+      "parent": "M4.L2.T2.St1",
+      "title": "Equality contracts, hashing and collection behavior",
+      "level": "Section",
+      "text": "Generated record equality is based on corresponding instance fields using their default equality comparers, not a recursive structural traversal of every object. For arrays the default comparer uses reference identity; strings use value equality. Two distinct records with equal scalar state can therefore compare equal while two records containing distinct equal-looking arrays compare unequal. Equality should be reflexive, symmetric and transitive, and equal objects must produce equal hash codes. Unequal objects may collide. Hash values are not durable identifiers, and may vary across processes or runtime versions. A hash collection uses hash and equality together, so changing a key's equality-relevant state while stored can invalidate ordinary lookup. For domain-specific comparison use an explicit IEqualityComparer<T>, or implement matching equality and hashing on an appropriate immutable model. Content-based equality must account for order, normalization and nested collection semantics."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L2.T2.St1.E02",
+      "parent": "M4.L2.T2.St1.S2",
+      "title": "Domain-specific comparison without changing record equality",
+      "code": "using System;\nusing System.Linq;\nusing System.Collections.Generic;\n\nrecord Batch(int[] Items);\n\nsealed class BatchComparer : IEqualityComparer<Batch>\n{\n    public bool Equals(Batch? first, Batch? second) =>\n        ReferenceEquals(first, second) ||\n        (first is not null && second is not null &&\n         first.Items.SequenceEqual(second.Items));\n\n    public int GetHashCode(Batch batch)\n    {\n        HashCode hash = new HashCode();\n        foreach (int item in batch.Items) hash.Add(item);\n        return hash.ToHashCode();\n    }\n}\n\nstatic class Program\n{\n    static void Main()\n    {\n        Batch first = new Batch(new[] { 1, 2 });\n        Batch second = new Batch(new[] { 1, 2 });\n        HashSet<Batch> set = new HashSet<Batch>(new BatchComparer());\n        set.Add(first);\n        Console.WriteLine(first == second); // False\n        Console.WriteLine(set.Contains(second)); // True\n    }\n}",
+      "output": "False\nTrue",
+      "explanation": "The comparer supplies consistent sequence-based equality and hashing for this set. The arrays must not change while used as keys.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L2.T2.St2",
+      "parent": "M4.L2.T2",
+      "title": "With expressions and shallow copies",
+      "level": "Subtopic",
+      "text": "A record class with expression uses the record copy mechanism, then applies member initializers. The ordinary synthesized copy constructor copies fields shallowly. For structs, copying the value likewise preserves references to the same referenced objects. A custom record-class copy constructor can change copy semantics but must maintain inheritance and invariants. Immutable collections are often a clearer design than ad hoc deep cloning."
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L2.T2.St2.S1",
+      "parent": "M4.L2.T2.St2",
+      "title": "Shared mutable data after with",
+      "level": "Section",
+      "text": "The two records are distinct objects but their list references are identical. Mutating the list affects both observations."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L2.T2.St2.E01",
+      "parent": "M4.L2.T2.St2.S1",
+      "title": "Shared mutable data after with",
+      "code": "using System;\nusing System.Collections.Generic;\nOrder first = new Order(1, new List<string> { \"A\" });\nOrder second = first with { Id = 2 };\nsecond.Items.Add(\"B\");\nConsole.WriteLine(first.Items.Count); // 2\nConsole.WriteLine(ReferenceEquals(first.Items, second.Items)); // True\nrecord Order(int Id, List<string> Items);",
+      "output": "2\nTrue",
+      "explanation": "The with expression replaces Id without cloning Items.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L2.T2.St2.S2",
+      "parent": "M4.L2.T2.St2",
+      "title": "Non-destructive mutation and ownership boundaries",
+      "level": "Section",
+      "text": "A record-class with expression evaluates its receiver, obtains a copy via the record clone/copy mechanism and applies the specified assignments. Runtime record type is preserved by the synthesized record-class clone protocol. A record-struct with expression copies its value and applies assignments without that virtual clone mechanism. Neither automatically copies nested reference objects. A custom record-class copy constructor can alter ownership semantics but must preserve base-state and invariants; it should not create surprising expensive behavior. An immutable collection supports persistent updates, returning a new value while sharing safe internal structure. This avoids observable mutation of earlier snapshots without requiring wholesale deep copying. However, immutable collections are not automatically structurally equal merely because they contain the same items; equality must still be designed separately. Also consider computed properties: a property initialized once from another member can become stale after with changes the source member. Prefer computed getters for derived values or explicit validated factory methods."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L2.T2.St2.E02",
+      "parent": "M4.L2.T2.St2.S2",
+      "title": "Immutable update and snapshot isolation",
+      "code": "using System;\nusing System.Collections.Immutable;\n\nrecord Order(int Id, ImmutableList<string> Items);\n\nstatic class Program\n{\n    static void Main()\n    {\n        Order first = new Order(1, ImmutableList.Create(\"A\"));\n        Order second = first with { Items = first.Items.Add(\"B\") };\n        Console.WriteLine(first.Items.Count); // 1\n        Console.WriteLine(second.Items.Count); // 2\n    }\n}",
+      "output": "1\n2",
+      "explanation": "The collection update returns a new immutable list; earlier snapshots cannot be mutated through that list API. Equality semantics remain a separate concern.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
     }
+  ],
+  "references": [
+    {
+      "id": "M4.L2.T2.AR01",
+      "title": "Engineering trade-offs and verification",
+      "overview": "Copying and equality are independent contracts. Default record comparison delegates to member comparers, while default copying preserves reference-valued fields. A collection can be immutable without providing the desired structural equality. Hash-key state must remain stable while stored. Explicit domain comparers and immutable ownership boundaries make these decisions visible.",
+      "details": "Choose equality according to how the object is used. An external comparer is useful when one collection needs a different definition from the record's natural equality. It must produce equal hashes for equal objects and handle null consistently. For copying, distinguish a shallow copy of an object graph's root from persistent updates of immutable members and explicit deep copying. Deep copying can be expensive and complicated by shared nodes, cycles and external resources; do not assume it is always the correct solution. Use immutable snapshots for events or state transitions where previous observations must remain stable. Test both equality and isolation; neither follows automatically from the record keyword.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Do not put mutable equality-relevant fields into hash keys or assume with deep-clones nested state.",
+      "Equal-looking arrays are not necessarily equal members.",
+      "Immutable collections do not necessarily implement sequence equality.",
+      "A with expression can retain stale initialized derived properties."
+    ],
+    "takeaway": "Prefer explicit immutable value models and test equality, hash consistency and copy behavior together.",
+    "questions": [
+      {
+        "id": "M4.L2.T2.IQ01",
+        "question": "Why can two records with identical array elements compare unequal?",
+        "answer": "The synthesized equality uses the array's default equality, which compares references rather than element sequences."
+      },
+      {
+        "id": "M4.L2.T2.IQ02",
+        "question": "What is the minimum equality/hash contract?",
+        "answer": "Equal values must have equal hashes, equality should be reflexive, symmetric and transitive, and hash-relevant state must remain stable for collection membership."
+      },
+      {
+        "id": "M4.L2.T2.IQ03",
+        "question": "Why use an external comparer?",
+        "answer": "It expresses a collection-specific domain equality contract without altering the record's natural equality everywhere."
+      },
+      {
+        "id": "M4.L2.T2.IQ04",
+        "question": "How do record-class and record-struct with expressions differ?",
+        "answer": "Record classes use their copy mechanism and preserve runtime record type; structs copy their value. Both apply requested member assignments afterwards."
+      },
+      {
+        "id": "M4.L2.T2.IQ05",
+        "question": "Why can a computed property become stale after with?",
+        "answer": "A stored property initialized from another member is copied before assignments; changing its source does not rerun the initialization. A computed getter avoids cached stale state."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "M4.L2.T2.Q01",
+        "question": "What does a synthesized record-class copy normally do?",
+        "options": [
+          "Recursively clones every referenced object",
+          "Copies instance fields shallowly",
+          "Mutates the original object"
+        ],
+        "correctIndex": 1,
+        "rationale": "The default copy preserves reference-valued fields unless customized."
+      }
+    ]
+  }
 }

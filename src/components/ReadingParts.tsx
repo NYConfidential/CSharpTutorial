@@ -103,12 +103,20 @@ export function CodePanel({ example }: { example: Example }) {
                         <CodeText code={example.code} language={example.language} />
                     </code>
                 </pre>
-                <Typography variant="caption" sx={{ mt: 1, display: "block", fontWeight: 600 }}>
-                    Expected output / result (not execution-tested)
-                </Typography>
-                <pre className="output">
-                    <code>{example.output}</code>
-                </pre>
+                {example.outputInline ? (
+                    <Typography variant="caption" sx={{ mt: 1, display: "block", color: "text.secondary" }}>
+                        Expected output shown in comments (not execution-tested)
+                    </Typography>
+                ) : (
+                    <>
+                        <Typography variant="caption" sx={{ mt: 1, display: "block", fontWeight: 600 }}>
+                            Expected output / result (not execution-tested)
+                        </Typography>
+                        <pre className="output">
+                            <code>{example.output}</code>
+                        </pre>
+                    </>
+                )}
             </Box>
         </ComponentScope>
     );

@@ -1,160 +1,164 @@
 {
-    "schemaVersion": 1,
-    "id": "M4.L4.T2",
-    "version": 2,
-    "title": "Contracts",
-    "status": "draft",
-    "provenance": "Expanded senior-level content; example outputs are authored expectations pending .NET execution and full A037 review.",
-    "introduction": "Nullability contracts communicate facts that ordinary signatures cannot express. Suppression bypasses warnings without repairing invalid runtime values.",
-    "blocks": [
-        {
-            "kind": "heading",
-            "id": "M4.L4.T2.St1",
-            "parent": "M4.L4.T2",
-            "title": "Nullability attributes",
-            "level": "Subtopic",
-            "text": "System.Diagnostics.CodeAnalysis attributes express relationships between inputs, results and member state. NotNullWhen communicates a conditional output guarantee; MaybeNull permits a possibly null output despite a non-nullable declaration; NotNullIfNotNull relates an output to a named input; MemberNotNull describes initialized members after a call. These are contracts for static analysis, not automatically enforced runtime assertions."
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L4.T2.St1.S1",
-            "parent": "M4.L4.T2.St1",
-            "title": "Try-pattern contract",
-            "level": "Section",
-            "text": "The conditional attribute lets the compiler infer that the out value is non-null when the method returns true. Implementations must actually honor the contract."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L4.T2.St1.E01",
-            "parent": "M4.L4.T2.St1.S1",
-            "title": "Try-pattern contract",
-            "code": "#nullable enable\nusing System;\nusing System.Diagnostics.CodeAnalysis;\nif (TryName(true, out string? name)) Console.WriteLine(name.Length);\nstatic bool TryName(bool available, [NotNullWhen(true)] out string? name)\n{\n    name = available ? \"Ada\" : null;\n    return available;\n}",
-            "output": "3",
-            "explanation": "A true return narrows name to not-null at the call site.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L4.T2.St1.S2",
-            "parent": "M4.L4.T2.St1",
-            "title": "Preconditions, postconditions and conditional guarantees",
-            "level": "Section",
-            "text": "System.Diagnostics.CodeAnalysis attributes supplement nullable annotations. AllowNull and DisallowNull describe input preconditions; MaybeNull and NotNull describe output postconditions. NotNullWhen and MaybeNullWhen relate an output's null-state to a Boolean result. NotNullIfNotNull names an input whose non-null state implies a non-null result. MemberNotNull and MemberNotNullWhen describe initialized members after normal return or a specified Boolean result. DoesNotReturn and DoesNotReturnIf communicate control-flow termination. These attributes do not insert runtime checks; callers trust the declared contract and implementations must honor it. A false promise can hide a real null dereference. Prefer actual runtime checks and test each branch. Generic APIs deserve special attention because default(T) can represent null for reference instantiations and a zero-initialized value for value instantiations."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L4.T2.St1.E02",
-            "parent": "M4.L4.T2.St1.S2",
-            "title": "Conditional return contract",
-            "code": "#nullable enable\nusing System;\nusing System.Diagnostics.CodeAnalysis;\n\nstatic class Program\n{\n    [return: NotNullIfNotNull(nameof(value))]\n    static string? Trim(string? value) => value?.Trim();\n\n    static void Main()\n    {\n        string required = Trim(\" Ada \");\n        Console.WriteLine(required.Length); // 3\n        Console.WriteLine(Trim(null) is null); // True\n    }\n}",
-            "output": "3\nTrue",
-            "explanation": "The return annotation expresses a relationship between the input and result. The implementation actually fulfills that relationship.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L4.T2.St2",
-            "parent": "M4.L4.T2",
-            "title": "Suppression",
-            "level": "Subtopic",
-            "text": "The postfix null-forgiving operator changes the compiler's null-state for an expression. It does not check, allocate, convert, or substitute a value at runtime. Suppression is appropriate only when a real invariant exists outside the compiler's reasoning. Prefer explicit guards, better contracts and narrowly scoped suppression rather than disabling nullable warnings globally."
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L4.T2.St2.S1",
-            "parent": "M4.L4.T2.St2",
-            "title": "Suppression cannot prevent an exception",
-            "level": "Section",
-            "text": "The example deliberately violates a nullability assumption. Catching the runtime exception demonstrates that suppression does not insert a null check."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L4.T2.St2.E01",
-            "parent": "M4.L4.T2.St2.S1",
-            "title": "Suppression cannot prevent an exception",
-            "code": "#nullable enable\nusing System;\nstring? value = null;\ntry { Console.WriteLine(value!.Length); }\ncatch (NullReferenceException) { Console.WriteLine(\"Null reference\"); }",
-            "output": "Null reference",
-            "explanation": "The ! operator suppresses the diagnostic; dereferencing null still throws.",
-            "language": "csharp",
-            "isFragment": false
-        },
-        {
-            "kind": "heading",
-            "id": "M4.L4.T2.St2.S2",
-            "parent": "M4.L4.T2.St2",
-            "title": "Suppression alternatives and narrow invariants",
-            "level": "Section",
-            "text": "The postfix ! operator suppresses nullable warnings on an expression by treating its null-state as not-null for analysis. It is not a cast that validates the value, does not alter runtime representation and does not supply a fallback. Prefer a guard, a better API annotation, a null-coalescing throw, a constructor establishing required state or an explicit optional result. Suppression can be reasonable when a real invariant is enforced outside the compiler's reasoning, such as a tightly controlled framework initialization contract; document that invariant locally. Suppressing a warning on an entire file or project hides unrelated errors and makes future refactoring riskier. Tests should exercise both ordinary and missing values. Nullability diagnostics are warnings by default unless project settings elevate them; do not confuse a warning-free build with proof of runtime non-nullness."
-        },
-        {
-            "kind": "example",
-            "id": "M4.L4.T2.St2.E02",
-            "parent": "M4.L4.T2.St2.S2",
-            "title": "Explicit runtime contract rather than suppression",
-            "code": "#nullable enable\nusing System;\n\nstatic class Program\n{\n    static int Length(string? value) =>\n        (value ?? throw new ArgumentNullException(nameof(value))).Length;\n\n    static void Main()\n    {\n        Console.WriteLine(Length(\"Ada\")); // 3\n        try { Length(null); }\n        catch (ArgumentNullException) { Console.WriteLine(\"rejected\"); }\n    }\n}",
-            "output": "3\nrejected",
-            "explanation": "The null-coalescing throw establishes the invariant and enforces it at runtime, unlike !.",
-            "language": "csharp",
-            "isFragment": false
-        }
-    ],
-    "references": [
-        {
-            "id": "M4.L4.T2.AR01",
-            "title": "Static contracts and contract tests",
-            "overview": "Nullability attributes let APIs express facts beyond a simple nullable annotation. A caller's analysis depends on those promises. Runtime guards are still necessary where input is not trusted. Suppression should describe an already established invariant, never invent one. Tests should exercise each contract branch.",
-            "details": "Design the Try pattern around its success guarantee: return true only when the promised out value is valid. Use NotNullIfNotNull for transformations that preserve non-nullness, and member postconditions for initialization helpers. Keep declarations and implementation aligned; when an attribute promises a condition that cannot be established, change the contract rather than adding suppression. Test return true, return false, exceptional paths and missing inputs. A null-forgiving expression can compile without warnings while still causing NullReferenceException. In nullable migrations, count and review suppressions as technical debt, not evidence of safety. Consult the official System.Diagnostics.CodeAnalysis attribute documentation for exact targets and semantics.",
-            "examples": []
-        }
-    ],
-    "interview": {
-        "traps": [
-            "Do not add ! merely to silence warnings or use attributes to promise behavior the implementation does not provide.",
-            "NotNullWhen and MaybeNullWhen tie output state to a Boolean result; NotNullIfNotNull ties a result to a named input.",
-            "It tells analysis that specified members are non-null after the annotated method or property returns normally."
-        ],
-        "takeaway": "Treat attributes as API contracts and test all branches that establish conditional guarantees.",
-        "questions": [
-            {
-                "id": "M4.L4.T2.IQ01",
-                "question": "What is the runtime effect of NotNullWhen(true)?",
-                "answer": "The attribute conveys a static contract; it does not enforce the promise at runtime. The method must establish it."
-            },
-            {
-                "id": "M4.L4.T2.IQ02",
-                "question": "Which attributes describe conditional output guarantees?",
-                "answer": "NotNullWhen and MaybeNullWhen tie output state to a Boolean result; NotNullIfNotNull ties a result to a named input."
-            },
-            {
-                "id": "M4.L4.T2.IQ03",
-                "question": "What is the purpose of MemberNotNull?",
-                "answer": "It tells analysis that specified members are non-null after the annotated method or property returns normally."
-            },
-            {
-                "id": "M4.L4.T2.IQ04",
-                "question": "When is ! justified?",
-                "answer": "Only when an actual invariant already exists but analysis cannot represent it; prefer a guard or better contract where practical."
-            },
-            {
-                "id": "M4.L4.T2.IQ05",
-                "question": "Does treating nullable warnings as errors guarantee no runtime nulls?",
-                "answer": "No. It improves enforcement of static diagnostics but cannot enforce all external, reflection or suppressed paths."
-            }
-        ],
-        "quiz": [
-            {
-                "id": "M4.L4.T2.Q01",
-                "question": "What does value! do at runtime?",
-                "options": [
-                    "Throws immediately if null",
-                    "Replaces null with a default value",
-                    "Nothing by itself"
-                ],
-                "correctIndex": 2,
-                "rationale": "The null-forgiving operator only affects compiler analysis."
-            }
-        ]
+  "schemaVersion": 1,
+  "id": "M4.L4.T2",
+  "version": 3,
+  "title": "Contracts",
+  "status": "draft",
+  "provenance": "Expanded senior-level content; example outputs are authored expectations pending .NET execution and full A037 review.",
+  "introduction": "Nullability contracts communicate facts that ordinary signatures cannot express. Suppression bypasses warnings without repairing invalid runtime values.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M4.L4.T2.St1",
+      "parent": "M4.L4.T2",
+      "title": "Nullability attributes",
+      "level": "Subtopic",
+      "text": "System.Diagnostics.CodeAnalysis attributes express relationships between inputs, results and member state. NotNullWhen communicates a conditional output guarantee; MaybeNull permits a possibly null output despite a non-nullable declaration; NotNullIfNotNull relates an output to a named input; MemberNotNull describes initialized members after a call. These are contracts for static analysis, not automatically enforced runtime assertions."
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L4.T2.St1.S1",
+      "parent": "M4.L4.T2.St1",
+      "title": "Try-pattern contract",
+      "level": "Section",
+      "text": "The conditional attribute lets the compiler infer that the out value is non-null when the method returns true. Implementations must actually honor the contract."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L4.T2.St1.E01",
+      "parent": "M4.L4.T2.St1.S1",
+      "title": "Try-pattern contract",
+      "code": "#nullable enable\nusing System;\nusing System.Diagnostics.CodeAnalysis;\nif (TryName(true, out string? name)) Console.WriteLine(name.Length); // 3\nstatic bool TryName(bool available, [NotNullWhen(true)] out string? name)\n{\n    name = available ? \"Ada\" : null;\n    return available;\n}",
+      "output": "3",
+      "explanation": "A true return narrows name to not-null at the call site.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L4.T2.St1.S2",
+      "parent": "M4.L4.T2.St1",
+      "title": "Preconditions, postconditions and conditional guarantees",
+      "level": "Section",
+      "text": "System.Diagnostics.CodeAnalysis attributes supplement nullable annotations. AllowNull and DisallowNull describe input preconditions; MaybeNull and NotNull describe output postconditions. NotNullWhen and MaybeNullWhen relate an output's null-state to a Boolean result. NotNullIfNotNull names an input whose non-null state implies a non-null result. MemberNotNull and MemberNotNullWhen describe initialized members after normal return or a specified Boolean result. DoesNotReturn and DoesNotReturnIf communicate control-flow termination. These attributes do not insert runtime checks; callers trust the declared contract and implementations must honor it. A false promise can hide a real null dereference. Prefer actual runtime checks and test each branch. Generic APIs deserve special attention because default(T) can represent null for reference instantiations and a zero-initialized value for value instantiations."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L4.T2.St1.E02",
+      "parent": "M4.L4.T2.St1.S2",
+      "title": "Conditional return contract",
+      "code": "#nullable enable\nusing System;\nusing System.Diagnostics.CodeAnalysis;\n\nstatic class Program\n{\n    [return: NotNullIfNotNull(nameof(value))]\n    static string? Trim(string? value) => value?.Trim();\n\n    static void Main()\n    {\n        string required = Trim(\" Ada \");\n        Console.WriteLine(required.Length); // 3\n        Console.WriteLine(Trim(null) is null); // True\n    }\n}",
+      "output": "3\nTrue",
+      "explanation": "The return annotation expresses a relationship between the input and result. The implementation actually fulfills that relationship.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L4.T2.St2",
+      "parent": "M4.L4.T2",
+      "title": "Suppression",
+      "level": "Subtopic",
+      "text": "The postfix null-forgiving operator changes the compiler's null-state for an expression. It does not check, allocate, convert, or substitute a value at runtime. Suppression is appropriate only when a real invariant exists outside the compiler's reasoning. Prefer explicit guards, better contracts and narrowly scoped suppression rather than disabling nullable warnings globally."
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L4.T2.St2.S1",
+      "parent": "M4.L4.T2.St2",
+      "title": "Suppression cannot prevent an exception",
+      "level": "Section",
+      "text": "The example deliberately violates a nullability assumption. Catching the runtime exception demonstrates that suppression does not insert a null check."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L4.T2.St2.E01",
+      "parent": "M4.L4.T2.St2.S1",
+      "title": "Suppression cannot prevent an exception",
+      "code": "#nullable enable\nusing System;\nstring? value = null;\ntry { Console.WriteLine(value!.Length); } // Throws NullReferenceException; no output\ncatch (NullReferenceException) { Console.WriteLine(\"Null reference\"); } // Null reference",
+      "output": "Null reference",
+      "explanation": "The ! operator suppresses the diagnostic; dereferencing null still throws.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M4.L4.T2.St2.S2",
+      "parent": "M4.L4.T2.St2",
+      "title": "Suppression alternatives and narrow invariants",
+      "level": "Section",
+      "text": "The postfix ! operator suppresses nullable warnings on an expression by treating its null-state as not-null for analysis. It is not a cast that validates the value, does not alter runtime representation and does not supply a fallback. Prefer a guard, a better API annotation, a null-coalescing throw, a constructor establishing required state or an explicit optional result. Suppression can be reasonable when a real invariant is enforced outside the compiler's reasoning, such as a tightly controlled framework initialization contract; document that invariant locally. Suppressing a warning on an entire file or project hides unrelated errors and makes future refactoring riskier. Tests should exercise both ordinary and missing values. Nullability diagnostics are warnings by default unless project settings elevate them; do not confuse a warning-free build with proof of runtime non-nullness."
+    },
+    {
+      "kind": "example",
+      "id": "M4.L4.T2.St2.E02",
+      "parent": "M4.L4.T2.St2.S2",
+      "title": "Explicit runtime contract rather than suppression",
+      "code": "#nullable enable\nusing System;\n\nstatic class Program\n{\n    static int Length(string? value) =>\n        (value ?? throw new ArgumentNullException(nameof(value))).Length;\n\n    static void Main()\n    {\n        Console.WriteLine(Length(\"Ada\")); // 3\n        try { Length(null); }\n        catch (ArgumentNullException) { Console.WriteLine(\"rejected\"); } // rejected\n    }\n}",
+      "output": "3\nrejected",
+      "explanation": "The null-coalescing throw establishes the invariant and enforces it at runtime, unlike !.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
     }
+  ],
+  "references": [
+    {
+      "id": "M4.L4.T2.AR01",
+      "title": "Static contracts and contract tests",
+      "overview": "Nullability attributes let APIs express facts beyond a simple nullable annotation. A caller's analysis depends on those promises. Runtime guards are still necessary where input is not trusted. Suppression should describe an already established invariant, never invent one. Tests should exercise each contract branch.",
+      "details": "Design the Try pattern around its success guarantee: return true only when the promised out value is valid. Use NotNullIfNotNull for transformations that preserve non-nullness, and member postconditions for initialization helpers. Keep declarations and implementation aligned; when an attribute promises a condition that cannot be established, change the contract rather than adding suppression. Test return true, return false, exceptional paths and missing inputs. A null-forgiving expression can compile without warnings while still causing NullReferenceException. In nullable migrations, count and review suppressions as technical debt, not evidence of safety. Consult the official System.Diagnostics.CodeAnalysis attribute documentation for exact targets and semantics.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Do not add ! merely to silence warnings or use attributes to promise behavior the implementation does not provide.",
+      "NotNullWhen and MaybeNullWhen tie output state to a Boolean result; NotNullIfNotNull ties a result to a named input.",
+      "It tells analysis that specified members are non-null after the annotated method or property returns normally."
+    ],
+    "takeaway": "Treat attributes as API contracts and test all branches that establish conditional guarantees.",
+    "questions": [
+      {
+        "id": "M4.L4.T2.IQ01",
+        "question": "What is the runtime effect of NotNullWhen(true)?",
+        "answer": "The attribute conveys a static contract; it does not enforce the promise at runtime. The method must establish it."
+      },
+      {
+        "id": "M4.L4.T2.IQ02",
+        "question": "Which attributes describe conditional output guarantees?",
+        "answer": "NotNullWhen and MaybeNullWhen tie output state to a Boolean result; NotNullIfNotNull ties a result to a named input."
+      },
+      {
+        "id": "M4.L4.T2.IQ03",
+        "question": "What is the purpose of MemberNotNull?",
+        "answer": "It tells analysis that specified members are non-null after the annotated method or property returns normally."
+      },
+      {
+        "id": "M4.L4.T2.IQ04",
+        "question": "When is ! justified?",
+        "answer": "Only when an actual invariant already exists but analysis cannot represent it; prefer a guard or better contract where practical."
+      },
+      {
+        "id": "M4.L4.T2.IQ05",
+        "question": "Does treating nullable warnings as errors guarantee no runtime nulls?",
+        "answer": "No. It improves enforcement of static diagnostics but cannot enforce all external, reflection or suppressed paths."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "M4.L4.T2.Q01",
+        "question": "What does value! do at runtime?",
+        "options": [
+          "Throws immediately if null",
+          "Replaces null with a default value",
+          "Nothing by itself"
+        ],
+        "correctIndex": 2,
+        "rationale": "The null-forgiving operator only affects compiler analysis."
+      }
+    ]
+  }
 }
