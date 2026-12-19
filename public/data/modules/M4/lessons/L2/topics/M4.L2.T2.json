@@ -1,0 +1,100 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L2.T2",
+    "version": 1,
+    "title": "Semantics",
+    "status": "draft",
+    "provenance": "New draft based on canonical M4 curriculum; expected outputs not executed; full A037 and technical review pending.",
+    "introduction": "Value-oriented equality and non-destructive mutation are useful abstractions, but equality and copying are only as deep as the participating members.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L2.T2.St1",
+            "parent": "M4.L2.T2",
+            "title": "Value equality",
+            "level": "Subtopic",
+            "text": "Synthesized record equality compares corresponding fields using EqualityComparer<T>.Default. For reference types without value equality this means identity comparison. Hash codes must remain consistent with equality; a key whose equality-relevant state changes after insertion can become unreachable through normal hash lookup. Do not depend on hash values being stable across processes."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L2.T2.St1.S1",
+            "parent": "M4.L2.T2.St1",
+            "title": "Reference-valued members",
+            "level": "Section",
+            "text": "Arrays use reference equality by default. Two separately allocated arrays with the same elements do not make their containing records equal."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L2.T2.St1.E01",
+            "parent": "M4.L2.T2.St1.S1",
+            "title": "Reference-valued members",
+            "code": "using System;\nBatch first = new Batch(new int[] { 1, 2 });\nBatch second = new Batch(new int[] { 1, 2 });\nBatch third = new Batch(first.Items);\nConsole.WriteLine(first == second);\nConsole.WriteLine(first == third);\nrecord Batch(int[] Items);",
+            "output": "False\nTrue",
+            "explanation": "The generated comparison uses array reference equality, not SequenceEqual.",
+            "language": "csharp",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L2.T2.St2",
+            "parent": "M4.L2.T2",
+            "title": "With expressions and shallow copies",
+            "level": "Subtopic",
+            "text": "A record class with expression uses the record copy mechanism, then applies member initializers. The ordinary synthesized copy constructor copies fields shallowly. For structs, copying the value likewise preserves references to the same referenced objects. A custom record-class copy constructor can change copy semantics but must maintain inheritance and invariants. Immutable collections are often a clearer design than ad hoc deep cloning."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L2.T2.St2.S1",
+            "parent": "M4.L2.T2.St2",
+            "title": "Shared mutable data after with",
+            "level": "Section",
+            "text": "The two records are distinct objects but their list references are identical. Mutating the list affects both observations."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L2.T2.St2.E01",
+            "parent": "M4.L2.T2.St2.S1",
+            "title": "Shared mutable data after with",
+            "code": "using System;\nusing System.Collections.Generic;\nOrder first = new Order(1, new List<string> { \"A\" });\nOrder second = first with { Id = 2 };\nsecond.Items.Add(\"B\");\nConsole.WriteLine(first.Items.Count);\nConsole.WriteLine(ReferenceEquals(first.Items, second.Items));\nrecord Order(int Id, List<string> Items);",
+            "output": "2\nTrue",
+            "explanation": "The with expression replaces Id without cloning Items.",
+            "language": "csharp",
+            "isFragment": false
+        }
+    ],
+    "references": [
+        {
+            "id": "M4.L2.T2.AR01",
+            "title": "Engineering trade-offs and verification",
+            "overview": "Prefer explicit immutable value models and test equality, hash consistency and copy behavior together.",
+            "details": "Do not put mutable equality-relevant fields into hash keys or assume with deep-clones nested state. The synthesized equality uses the array's default equality, which compares references rather than element sequences. Verify assumptions with focused tests, compiler diagnostics and representative runtime measurements rather than relying on the type keyword alone.",
+            "examples": []
+        }
+    ],
+    "interview": {
+        "traps": [
+            "Do not put mutable equality-relevant fields into hash keys or assume with deep-clones nested state."
+        ],
+        "takeaway": "Prefer explicit immutable value models and test equality, hash consistency and copy behavior together.",
+        "questions": [
+            {
+                "id": "M4.L2.T2.IQ01",
+                "question": "Why can two records with identical array elements compare unequal?",
+                "answer": "The synthesized equality uses the array's default equality, which compares references rather than element sequences."
+            }
+        ],
+        "quiz": [
+            {
+                "id": "M4.L2.T2.Q01",
+                "question": "What does a synthesized record-class copy normally do?",
+                "options": [
+                    "Recursively clones every referenced object",
+                    "Copies instance fields shallowly",
+                    "Mutates the original object"
+                ],
+                "correctIndex": 1,
+                "rationale": "The default copy preserves reference-valued fields unless customized."
+            }
+        ]
+    }
+}
