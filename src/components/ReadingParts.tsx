@@ -22,6 +22,7 @@ import { dimensions, hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
 import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { moduleOf, nameOf } from "../core/engine";
 import type { AdvancedReference, Block, DisplayLevel, Example, TutorialDocument } from "../core/model";
+import { highlightCSharp } from "../core/syntaxHighlight";
 import { useAppSelector } from "../store";
 
 export function BookmarkHeading({
@@ -76,32 +77,19 @@ export function BookmarkHeading({
     );
 }
 
-const keywordPattern =
-    /("(?:\\.|[^"\\])*"|\/\/[^\n]*|\b(?:using|public|private|protected|static|sealed|readonly|struct|class|interface|void|int|long|decimal|string|bool|object|new|default|ref|out|in|return|if|else|throw|try|catch|override|where|get|set|true|false|null|var)\b)/g;
-
 function CodeText({ code, language }: { code: string; language: string }) {
     if (language !== "csharp") return <>{code}</>;
     return (
         <>
-            {code.split(keywordPattern).map((part, i) => (
-                <span
-                    key={i}
-                    style={{
-                        color: part.startsWith("//")
-                            ? "#008000"
-                            : part.startsWith('"')
-                              ? "#A31515"
-                              : i % 2 === 1
-                                ? "#0000FF"
-                                : undefined,
-                    }}
-                >
-                    {part}
+            {highlightCSharp(code).map((token, i) => (
+                <span key={i} className={`syntax-${token.kind}`}>
+                    {token.text}
                 </span>
             ))}
         </>
     );
 }
+
 export function CodePanel({ example }: { example: Example }) {
     const componentPath = useComponentPath("CodePanel");
     return (

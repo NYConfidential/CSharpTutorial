@@ -24,31 +24,53 @@ body {
     );
 }
 .code-panel {
-    background: #f6f7fa;
+    background: #f5f7fa;
     padding: 12px;
-    border: 1px solid #bfc5d2;
+    border: 1px solid #aeb9c8;
     border-radius: 7px;
     min-width: 0;
 }
 .code-panel pre {
-    background: white;
-    border: 1px solid #dbe0e7;
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #c8d0da;
     margin: 0;
-    padding: 12px;
+    padding: 14px;
     border-radius: 4px;
     overflow-x: auto;
     tab-size: 4;
+    white-space: pre;
 }
-.code-panel code,
+.code-panel pre code {
+    display: block;
+    color: #111111;
+    background: transparent;
+    font: 14px/1.65 "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    font-variant-ligatures: contextual;
+    letter-spacing: 0;
+}
+.code-panel code span {
+    background: transparent;
+    padding: 0;
+    border: 0;
+}
+.code-panel .syntax-keyword { color: #0039c7; }
+.code-panel .syntax-type,
+.code-panel .syntax-local { color: #007b82; }
+.code-panel .syntax-member { color: #9300a8; }
+.code-panel .syntax-method { color: #925000; }
+.code-panel .syntax-string,
+.code-panel .syntax-comment { color: #008000; }
+.code-panel .syntax-comment { font-style: italic; }
+.code-panel .syntax-number { color: #174d9b; }
+.code-panel .syntax-directive { color: #805000; }
+.code-panel .syntax-plain { color: #111111; }
 .diagram,
 .request-text {
-    font:
-        13px/1.65 Consolas,
-        "Cascadia Code",
-        monospace;
+    font: 13px/1.65 Consolas, "Cascadia Code", monospace;
 }
 .code-panel pre.output {
-    background: #f9fbfe;
+    background: #ffffff;
     white-space: pre-wrap;
 }
 .diagram {
@@ -95,7 +117,7 @@ body {
     .code-panel {
         padding: 8px;
     }
-    .code-panel code {
+    .code-panel pre code {
         font-size: 12px;
     }
 }
