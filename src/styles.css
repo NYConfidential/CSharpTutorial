@@ -71,8 +71,10 @@ body {
     white-space: pre-wrap;
 }
 .diagram {
-    max-width: 600px;
-    margin: 16px auto;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 16px 0;
     background: #f7fafc;
     border: 1px solid #dbe2ec;
     border-radius: 8px;
