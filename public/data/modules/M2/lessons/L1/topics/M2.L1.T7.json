@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "M2.L1.T7",
+  "version": 1,
+  "title": "Equality and identity",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, execution and technical review pending.",
+  "introduction": "Equality defines whether two values are considered equivalent under a contract. Identity identifies a particular object independently of its state.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M2.L1.T7.St1",
+      "parent": "M2.L1.T7",
+      "title": "Value equality",
+      "text": "Value equality compares state according to an equality contract rather than requiring identical object identity.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T7.St1.S1",
+      "parent": "M2.L1.T7.St1",
+      "title": "Mechanism and usage",
+      "text": "ValueType.Equals provides default value-type equality based on type and fields. Record structs and record classes synthesize equality members. IEquatable<T> provides a strongly typed equality contract for generic callers.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T7.St1.S2",
+      "parent": "M2.L1.T7.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Field-based equality is not necessarily deep graph equality: reference-valued fields participate according to their own equality semantics. Define equality and hashing explicitly when domain equivalence differs from field equality.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T7.St1.E01",
+      "parent": "M2.L1.T7.St1.S2",
+      "title": "Value equality with records",
+      "code": "using System;\nCoordinate coordinate = new(2, 3);\nCoordinate copy = new(2, 3);\nConsole.WriteLine(coordinate.Equals(copy)); // True\nConsole.WriteLine(coordinate == copy); // True\nreadonly record struct Coordinate(int X, int Y);",
+      "output": "True\nTrue",
+      "explanation": "The synthesized equality contract compares the record's components.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T7.St2",
+      "parent": "M2.L1.T7",
+      "title": "Reference equality",
+      "text": "Reference equality determines whether two references designate the same object, or are both null.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T7.St2.S1",
+      "parent": "M2.L1.T7.St2",
+      "title": "Mechanism and usage",
+      "text": "Object.ReferenceEquals performs identity comparison and cannot be overridden. Ordinary class assignment preserves the target object's identity; creating a new class instance generally creates distinct identity.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T7.St2.S2",
+      "parent": "M2.L1.T7.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Records and strings may compare equal by value despite distinct identity. Reference equality can be appropriate for graph traversal, identity maps and tracking aliases. Interning can make equal string references identical, but code must not rely on that for content comparison.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T7.St2.E01",
+      "parent": "M2.L1.T7.St2.S2",
+      "title": "Identity versus matching fields",
+      "code": "using System;\nBox box = new() { Value = 1 };\nBox alias = box;\nBox other = new() { Value = 1 };\nConsole.WriteLine(ReferenceEquals(box, alias)); // True\nConsole.WriteLine(ReferenceEquals(box, other)); // False\nclass Box { public int Value; }",
+      "output": "True\nFalse",
+      "explanation": "The two separately allocated instances are distinct despite equal field values.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T7.St3",
+      "parent": "M2.L1.T7",
+      "title": "Equals vs. ReferenceEquals",
+      "text": "Equals evaluates an equality contract; ReferenceEquals compares reference identity directly.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T7.St3.S1",
+      "parent": "M2.L1.T7.St3",
+      "title": "Mechanism and usage",
+      "text": "Object.Equals(a,b) handles nulls and delegates to virtual equality when appropriate. Calling the instance Equals method on a null receiver is invalid. ReferenceEquals takes object arguments, so passing value types can introduce boxing.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T7.St3.S2",
+      "parent": "M2.L1.T7.St3",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Two independently boxed copies of equal non-nullable values are distinct boxes. Nullable value types with no value box to null. Avoid ReferenceEquals for comparing ordinary value types.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T7.St3.E01",
+      "parent": "M2.L1.T7.St3.S2",
+      "title": "Boxed equality",
+      "code": "using System;\nobject first = 42;\nobject second = 42;\nConsole.WriteLine(first.Equals(second)); // True\nConsole.WriteLine(ReferenceEquals(first, second)); // False\nConsole.WriteLine(object.Equals(null, null)); // True",
+      "output": "True\nFalse\nTrue",
+      "explanation": "Both boxes hold equal Int32 values, but they have independent identity.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T7.St4",
+      "parent": "M2.L1.T7",
+      "title": "Equality operator behavior",
+      "text": "The == operator is resolved using compile-time operand types and applicable built-in or user-defined operators.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T7.St4.S1",
+      "parent": "M2.L1.T7.St4",
+      "title": "Mechanism and usage",
+      "text": "For ordinary class references without an applicable overload, == compares identity. String overloads == for content equality. Numeric types have built-in equality rules. Equals is a separate virtual or typed method contract.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T7.St4.S2",
+      "parent": "M2.L1.T7.St4",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Casting string operands to object changes operator selection to reference equality. User-defined operators should be consistent with Equals where sensible. Floating-point NaN illustrates that built-in operators and Equals can intentionally differ.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T7.St4.E01",
+      "parent": "M2.L1.T7.St4.S2",
+      "title": "Static type changes operator selection",
+      "code": "using System;\nstring first = new string('x', 3);\nstring second = new string('x', 3);\nobject a = first;\nobject b = second;\nConsole.WriteLine(first == second); // True\nConsole.WriteLine(a == b); // False\nConsole.WriteLine(a.Equals(b)); // True\nConsole.WriteLine(double.NaN == double.NaN); // False\nConsole.WriteLine(double.NaN.Equals(double.NaN)); // True",
+      "output": "True\nFalse\nTrue\nFalse\nTrue",
+      "explanation": "Operator resolution uses the declared operand types; virtual Equals dispatches to the runtime implementation.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M2.L1.T7.AR01",
+      "title": "Equality contracts in generic collections",
+      "overview": "Equality can be value-based or identity-based. Generic collections use equality comparers. IEquatable<T> can avoid boxing for suitable value types. Hashing must agree with equality. Mutable equality keys threaten collection invariants.",
+      "details": "EqualityComparer<T>.Default selects an appropriate implementation for T, including strongly typed equality when supported. Dictionary and HashSet rely on equal keys having equal hash codes; unequal keys may collide. A key whose equality-relevant fields change after insertion may no longer be found reliably. Prefer immutable key representations, and use explicit comparers when the same type needs multiple notions of equivalence.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Comparing string contents through object-typed ==",
+      "Using mutable equality keys in hash collections"
+    ],
+    "takeaway": "Choose an equality contract explicitly and keep hashing consistent with it.",
+    "questions": [
+      {
+        "id": "M2.L1.T7.IQ01",
+        "question": "Must every struct overload ==?",
+        "answer": "No. Ordinary structs do not automatically obtain an equality operator, though they inherit Equals."
+      },
+      {
+        "id": "M2.L1.T7.IQ02",
+        "question": "Can two objects have equal state but different identity?",
+        "answer": "Yes. Identity is independent of state."
+      },
+      {
+        "id": "M2.L1.T7.IQ03",
+        "question": "Why does ReferenceEquals on two separately boxed equal integers return false?",
+        "answer": "The method compares the identities of the boxes, not the contained integers."
+      },
+      {
+        "id": "M2.L1.T7.IQ04",
+        "question": "Does overriding Equals automatically change == for a class?",
+        "answer": "No. Define an applicable operator separately if the API requires value-based operator semantics."
+      }
+    ],
+    "quiz": []
+  }
+}

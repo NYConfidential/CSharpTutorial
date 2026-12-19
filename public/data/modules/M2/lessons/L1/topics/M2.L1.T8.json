@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "M2.L1.T8",
+  "version": 1,
+  "title": "Performance considerations",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, execution and technical review pending.",
+  "introduction": "Performance depends on allocation rate, representation size, copying, indirection, access locality and lifetime. Class versus struct is a semantic decision first and an optimization decision second.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M2.L1.T8.St1",
+      "parent": "M2.L1.T8",
+      "title": "Allocation overhead",
+      "text": "Managed allocation reserves object storage and initializes it, commonly through efficient allocation contexts on CoreCLR.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T8.St1.S1",
+      "parent": "M2.L1.T8.St1",
+      "title": "Mechanism and usage",
+      "text": "Small managed allocations are often inexpensive in isolation. The cumulative allocation rate influences GC frequency and retained memory. Embedded struct fields and struct arrays may avoid allocations for individual values.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T8.St1.S2",
+      "parent": "M2.L1.T8.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Boxing can reintroduce object allocations for value types. Allocation elimination by the JIT is implementation-dependent. Do not use heap avoidance as the sole reason to select structs.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T8.St1.E01",
+      "parent": "M2.L1.T8.St1.S2",
+      "title": "Generic storage versus boxing",
+      "code": "using System;\nint[] values = { 1, 2 };\nobject[] boxes = { 1, 2 };\nConsole.WriteLine(values[0]); // 1\nConsole.WriteLine(boxes[0].GetType() == typeof(int)); // True\nConsole.WriteLine(ReferenceEquals(boxes[0], boxes[1])); // False",
+      "output": "1\nTrue\nFalse",
+      "explanation": "The int array stores values inline; the object array stores references to boxed integers.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T8.St2",
+      "parent": "M2.L1.T8",
+      "title": "Copying overhead",
+      "text": "Copying overhead depends on the representation size and how frequently the copy occurs.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T8.St2.S1",
+      "parent": "M2.L1.T8.St2",
+      "title": "Mechanism and usage",
+      "text": "Ordinary class argument passing copies a reference; ordinary struct passing copies the value semantically. The JIT can optimize actual copying. Passing a large readonly struct by in or ref readonly may reduce copying.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T8.St2.S2",
+      "parent": "M2.L1.T8.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Byrefs introduce aliasing and indirection; readonly calls on mutable structs can cause defensive copies. Small values may be efficiently passed in registers. Measure before replacing by-value APIs with byrefs.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T8.St2.E01",
+      "parent": "M2.L1.T8.St2.S2",
+      "title": "Read a cohesive value through in",
+      "code": "using System;\nVector vector = new(1, 2, 3, 4);\nConsole.WriteLine(Sum(in vector)); // 10\nstatic long Sum(in Vector vector) => vector.A + vector.B + vector.C + vector.D;\nreadonly record struct Vector(long A, long B, long C, long D);",
+      "output": "10",
+      "explanation": "The readonly parameter permits reading the value without requiring a source-level by-value parameter.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T8.St3",
+      "parent": "M2.L1.T8",
+      "title": "Garbage collection impact",
+      "text": "GC impact depends on object allocation, survival, reachability and reference scanning, not simply on whether source code uses structs.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T8.St3.S1",
+      "parent": "M2.L1.T8.St3",
+      "title": "Mechanism and usage",
+      "text": "The generational collector exploits the observation that many allocated objects die young. Arrays of reference-free value types do not contain element references that need tracing. Structs containing references still contribute edges to the managed object graph.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T8.St3.S2",
+      "parent": "M2.L1.T8.St3",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Large embedded values can increase container size and copying cost. Pooling can reduce repeated allocation but may retain memory or references longer. Do not force garbage collection as a routine optimization.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T8.St3.E01",
+      "parent": "M2.L1.T8.St3.S2",
+      "title": "Clear a reference-valued element",
+      "code": "using System;\nobject?[] objects = { new object() };\nobjects[0] = null;\nConsole.WriteLine(objects[0] is null); // True",
+      "output": "True",
+      "explanation": "Removing an edge can make the former object eligible for collection if no other live references remain.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T8.St4",
+      "parent": "M2.L1.T8",
+      "title": "Choosing between class and struct",
+      "text": "Class and struct should be selected according to identity, mutation semantics, size and usage patterns.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T8.St4.S1",
+      "parent": "M2.L1.T8.St4",
+      "title": "Mechanism and usage",
+      "text": "Classes fit objects with shared identity, polymorphic inheritance or complex mutable lifecycle. Structs fit cohesive values, especially immutable values whose ordinary copies have meaningful semantics.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T8.St4.S2",
+      "parent": "M2.L1.T8.St4",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Avoid large mutable structs as a default. Consider default-value validity, boxing frequency, array density, interface usage and equality contracts. There is no universal size threshold that determines correctness or performance.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T8.St4.E01",
+      "parent": "M2.L1.T8.St4.S2",
+      "title": "Value object and entity",
+      "code": "using System;\nMoney money = new(100);\nMoney copy = money with { Cents = 150 };\nAccount account = new(100);\nAccount alias = account;\nalias.Cents = 150;\nConsole.WriteLine(money.Cents); // 100\nConsole.WriteLine(copy.Cents); // 150\nConsole.WriteLine(account.Cents); // 150\nreadonly record struct Money(int Cents);\nclass Account(int cents) { public int Cents { get; set; } = cents; }",
+      "output": "100\n150\n150",
+      "explanation": "Money is an independent value; Account has shared identity.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M2.L1.T8.AR01",
+      "title": "Measuring representation and allocation costs",
+      "overview": "Allocation volume differs from live memory. Struct arrays may improve locality. Large values may increase copy bandwidth. Boxing introduces object representations. Runtime optimizations depend on actual execution paths.",
+      "details": "Benchmark representative data sizes and access patterns in optimized builds using a suitable harness. Include warmup, separate allocation measurements from elapsed time, and avoid drawing conclusions from a single invocation. Inspect runtime allocation counters and GC events when diagnosing pressure. Compare the real alternatives, including their semantic differences: replacing a class with a struct can change behavior even when a microbenchmark reports an improvement.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Assuming all allocations are expensive",
+      "Choosing struct solely to avoid GC"
+    ],
+    "takeaway": "Preserve semantics and optimize using representative measurements.",
+    "questions": [
+      {
+        "id": "M2.L1.T8.IQ01",
+        "question": "Does using a value type guarantee that no managed allocation occurs?",
+        "answer": "No. Boxing, captured locals, arrays and containing objects can allocate."
+      },
+      {
+        "id": "M2.L1.T8.IQ02",
+        "question": "Is in always faster for a struct?",
+        "answer": "No. Size, calling convention, inlining, defensive copies and memory access patterns affect actual cost."
+      },
+      {
+        "id": "M2.L1.T8.IQ03",
+        "question": "Does assigning null immediately collect an object?",
+        "answer": "No. It removes one reference; collection timing and remaining reachability determine reclamation."
+      },
+      {
+        "id": "M2.L1.T8.IQ04",
+        "question": "When is a class a better choice even for a small type?",
+        "answer": "When identity, shared mutation, inheritance or lifecycle semantics are central to the contract."
+      }
+    ],
+    "quiz": []
+  }
+}

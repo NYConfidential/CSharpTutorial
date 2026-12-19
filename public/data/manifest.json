@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.3.9",
+  "contentVersion": "0.3.10",
   "documents": [
     {
       "id": "M1",
@@ -3214,6 +3214,387 @@
           "id": "M2.L1.T6.St5.E01",
           "parent": "M2.L1.T6.St5.S2",
           "title": "Defensive copy"
+        }
+      ]
+    },
+    {
+      "id": "M2.L1.T7",
+      "path": "modules/M2/lessons/L1/topics/M2.L1.T7.json",
+      "bookmarkIds": [
+        "M2.L1.T7.St1",
+        "M2.L1.T7.St1.S1",
+        "M2.L1.T7.St1.S2",
+        "M2.L1.T7.St1.E01",
+        "M2.L1.T7.St2",
+        "M2.L1.T7.St2.S1",
+        "M2.L1.T7.St2.S2",
+        "M2.L1.T7.St2.E01",
+        "M2.L1.T7.St3",
+        "M2.L1.T7.St3.S1",
+        "M2.L1.T7.St3.S2",
+        "M2.L1.T7.St3.E01",
+        "M2.L1.T7.St4",
+        "M2.L1.T7.St4.S1",
+        "M2.L1.T7.St4.S2",
+        "M2.L1.T7.St4.E01"
+      ],
+      "headings": [
+        {
+          "id": "M2.L1.T7.St1",
+          "parent": "M2.L1.T7",
+          "title": "Value equality",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T7.St1.S1",
+          "parent": "M2.L1.T7.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T7.St1.S2",
+          "parent": "M2.L1.T7.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T7.St2",
+          "parent": "M2.L1.T7",
+          "title": "Reference equality",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T7.St2.S1",
+          "parent": "M2.L1.T7.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T7.St2.S2",
+          "parent": "M2.L1.T7.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T7.St3",
+          "parent": "M2.L1.T7",
+          "title": "Equals vs. ReferenceEquals",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T7.St3.S1",
+          "parent": "M2.L1.T7.St3",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T7.St3.S2",
+          "parent": "M2.L1.T7.St3",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T7.St4",
+          "parent": "M2.L1.T7",
+          "title": "Equality operator behavior",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T7.St4.S1",
+          "parent": "M2.L1.T7.St4",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T7.St4.S2",
+          "parent": "M2.L1.T7.St4",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M2.L1.T7.St1.E01",
+          "parent": "M2.L1.T7.St1.S2",
+          "title": "Value equality with records"
+        },
+        {
+          "id": "M2.L1.T7.St2.E01",
+          "parent": "M2.L1.T7.St2.S2",
+          "title": "Identity versus matching fields"
+        },
+        {
+          "id": "M2.L1.T7.St3.E01",
+          "parent": "M2.L1.T7.St3.S2",
+          "title": "Boxed equality"
+        },
+        {
+          "id": "M2.L1.T7.St4.E01",
+          "parent": "M2.L1.T7.St4.S2",
+          "title": "Static type changes operator selection"
+        }
+      ]
+    },
+    {
+      "id": "M2.L1.T8",
+      "path": "modules/M2/lessons/L1/topics/M2.L1.T8.json",
+      "bookmarkIds": [
+        "M2.L1.T8.St1",
+        "M2.L1.T8.St1.S1",
+        "M2.L1.T8.St1.S2",
+        "M2.L1.T8.St1.E01",
+        "M2.L1.T8.St2",
+        "M2.L1.T8.St2.S1",
+        "M2.L1.T8.St2.S2",
+        "M2.L1.T8.St2.E01",
+        "M2.L1.T8.St3",
+        "M2.L1.T8.St3.S1",
+        "M2.L1.T8.St3.S2",
+        "M2.L1.T8.St3.E01",
+        "M2.L1.T8.St4",
+        "M2.L1.T8.St4.S1",
+        "M2.L1.T8.St4.S2",
+        "M2.L1.T8.St4.E01"
+      ],
+      "headings": [
+        {
+          "id": "M2.L1.T8.St1",
+          "parent": "M2.L1.T8",
+          "title": "Allocation overhead",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T8.St1.S1",
+          "parent": "M2.L1.T8.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T8.St1.S2",
+          "parent": "M2.L1.T8.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T8.St2",
+          "parent": "M2.L1.T8",
+          "title": "Copying overhead",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T8.St2.S1",
+          "parent": "M2.L1.T8.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T8.St2.S2",
+          "parent": "M2.L1.T8.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T8.St3",
+          "parent": "M2.L1.T8",
+          "title": "Garbage collection impact",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T8.St3.S1",
+          "parent": "M2.L1.T8.St3",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T8.St3.S2",
+          "parent": "M2.L1.T8.St3",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T8.St4",
+          "parent": "M2.L1.T8",
+          "title": "Choosing between class and struct",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T8.St4.S1",
+          "parent": "M2.L1.T8.St4",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T8.St4.S2",
+          "parent": "M2.L1.T8.St4",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M2.L1.T8.St1.E01",
+          "parent": "M2.L1.T8.St1.S2",
+          "title": "Generic storage versus boxing"
+        },
+        {
+          "id": "M2.L1.T8.St2.E01",
+          "parent": "M2.L1.T8.St2.S2",
+          "title": "Read a cohesive value through in"
+        },
+        {
+          "id": "M2.L1.T8.St3.E01",
+          "parent": "M2.L1.T8.St3.S2",
+          "title": "Clear a reference-valued element"
+        },
+        {
+          "id": "M2.L1.T8.St4.E01",
+          "parent": "M2.L1.T8.St4.S2",
+          "title": "Value object and entity"
+        }
+      ]
+    },
+    {
+      "id": "M2.L1.T9",
+      "path": "modules/M2/lessons/L1/topics/M2.L1.T9.json",
+      "bookmarkIds": [
+        "M2.L1.T9.St1",
+        "M2.L1.T9.St1.S1",
+        "M2.L1.T9.St1.S2",
+        "M2.L1.T9.St1.E01",
+        "M2.L1.T9.St2",
+        "M2.L1.T9.St2.S1",
+        "M2.L1.T9.St2.S2",
+        "M2.L1.T9.St2.E01",
+        "M2.L1.T9.St3",
+        "M2.L1.T9.St3.S1",
+        "M2.L1.T9.St3.S2",
+        "M2.L1.T9.St3.E01",
+        "M2.L1.T9.St4",
+        "M2.L1.T9.St4.S1",
+        "M2.L1.T9.St4.S2",
+        "M2.L1.T9.St4.E01",
+        "M2.L1.T9.St5",
+        "M2.L1.T9.St5.S1",
+        "M2.L1.T9.St5.S2",
+        "M2.L1.T9.St5.E01"
+      ],
+      "headings": [
+        {
+          "id": "M2.L1.T9.St1",
+          "parent": "M2.L1.T9",
+          "title": "Predict the output",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T9.St1.S1",
+          "parent": "M2.L1.T9.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T9.St1.S2",
+          "parent": "M2.L1.T9.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T9.St2",
+          "parent": "M2.L1.T9",
+          "title": "Stack vs. heap misconceptions",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T9.St2.S1",
+          "parent": "M2.L1.T9.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T9.St2.S2",
+          "parent": "M2.L1.T9.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T9.St3",
+          "parent": "M2.L1.T9",
+          "title": "Struct copying traps",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T9.St3.S1",
+          "parent": "M2.L1.T9.St3",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T9.St3.S2",
+          "parent": "M2.L1.T9.St3",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T9.St4",
+          "parent": "M2.L1.T9",
+          "title": "Reference mutation scenarios",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T9.St4.S1",
+          "parent": "M2.L1.T9.St4",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T9.St4.S2",
+          "parent": "M2.L1.T9.St4",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T9.St5",
+          "parent": "M2.L1.T9",
+          "title": "Senior-level interview questions",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T9.St5.S1",
+          "parent": "M2.L1.T9.St5",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T9.St5.S2",
+          "parent": "M2.L1.T9.St5",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M2.L1.T9.St1.E01",
+          "parent": "M2.L1.T9.St1.S2",
+          "title": "Predict mixed semantics"
+        },
+        {
+          "id": "M2.L1.T9.St2.E01",
+          "parent": "M2.L1.T9.St2.S2",
+          "title": "Captured value storage"
+        },
+        {
+          "id": "M2.L1.T9.St3.E01",
+          "parent": "M2.L1.T9.St3.S2",
+          "title": "Correct a collection update"
+        },
+        {
+          "id": "M2.L1.T9.St4.E01",
+          "parent": "M2.L1.T9.St4.S2",
+          "title": "Compare by-value and ref calls"
+        },
+        {
+          "id": "M2.L1.T9.St5.E01",
+          "parent": "M2.L1.T9.St5.S2",
+          "title": "A stable value key"
         }
       ]
     },

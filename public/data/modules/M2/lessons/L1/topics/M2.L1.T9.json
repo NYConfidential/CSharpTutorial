@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "id": "M2.L1.T9",
+  "version": 1,
+  "title": "Technical interview practice",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, execution and technical review pending.",
+  "introduction": "Senior interviews test whether the candidate can reason from declared types, storage locations, aliases, initialization and equality rather than repeat stack-versus-heap slogans.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St1",
+      "parent": "M2.L1.T9",
+      "title": "Predict the output",
+      "text": "Output prediction requires following each assignment and mutation in source order.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St1.S1",
+      "parent": "M2.L1.T9.St1",
+      "title": "Mechanism and usage",
+      "text": "Identify the declared type of each variable, decide what assignment copies, and track the state of every referenced object. Distinguish mutation from replacement and resolve calls using the appropriate receiver.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St1.S2",
+      "parent": "M2.L1.T9.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "A copied reference field in a struct is a common trap. Do not equate independent outer values with independent object graphs.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T9.St1.E01",
+      "parent": "M2.L1.T9.St1.S2",
+      "title": "Predict mixed semantics",
+      "code": "using System;\nState state = new() { Number = 1, Box = new Box { Value = 2 } };\nState copy = state;\ncopy.Number = 3;\ncopy.Box.Value = 4;\ncopy.Box = new Box { Value = 5 };\nConsole.WriteLine(state.Number); // 1\nConsole.WriteLine(state.Box.Value); // 4\nConsole.WriteLine(copy.Box.Value); // 5\nstruct State { public int Number; public Box Box; }\nclass Box { public int Value; }",
+      "output": "1\n4\n5",
+      "explanation": "Copying State duplicates its fields, mutation affects the shared Box, then replacement changes only the copy's Box field.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St2",
+      "parent": "M2.L1.T9",
+      "title": "Stack vs. heap misconceptions",
+      "text": "Stack versus heap questions should distinguish language guarantees from runtime placement.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St2.S1",
+      "parent": "M2.L1.T9.St2",
+      "title": "Mechanism and usage",
+      "text": "A field of a class can hold a value inline; a local reference can reside in a register. Closures can lift locals into heap-backed state. Boxing changes representation without changing the original variable's category.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St2.S2",
+      "parent": "M2.L1.T9.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "The JIT may optimize away storage or allocations. Do not claim an exact physical address or allocation count solely from source-level type declarations.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T9.St2.E01",
+      "parent": "M2.L1.T9.St2.S2",
+      "title": "Captured value storage",
+      "code": "using System;\nint number = 1;\nAction action = () => number++;\naction();\nConsole.WriteLine(number); // 2",
+      "output": "2",
+      "explanation": "The lambda captures a variable, not merely a snapshot of its original integer value.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St3",
+      "parent": "M2.L1.T9",
+      "title": "Struct copying traps",
+      "text": "Struct copying traps arise when an API returns a value instead of a writable reference to existing storage.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St3.S1",
+      "parent": "M2.L1.T9.St3",
+      "title": "Mechanism and usage",
+      "text": "Ordinary properties and List<T> indexers return values. To update a stored struct through such an API, retrieve the value, modify it and assign it back. Ref-returning APIs deliberately expose storage.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St3.S2",
+      "parent": "M2.L1.T9.St3",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Invoking a mutating method on a returned struct can mutate a temporary without updating the original collection. Direct assignment to a member of a nonvariable struct receiver may be rejected by the compiler.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T9.St3.E01",
+      "parent": "M2.L1.T9.St3.S2",
+      "title": "Correct a collection update",
+      "code": "using System;\nvar counters = new System.Collections.Generic.List<Counter> { new Counter() };\ncounters[0].Increment();\nConsole.WriteLine(counters[0].Value); // 0\nCounter counter = counters[0];\ncounter.Increment();\ncounters[0] = counter;\nConsole.WriteLine(counters[0].Value); // 1\nstruct Counter\n{\n    public int Value;\n    public void Increment() => Value++;\n}",
+      "output": "0\n1",
+      "explanation": "The first invocation mutates a temporary; explicit assignment back persists the second change.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St4",
+      "parent": "M2.L1.T9",
+      "title": "Reference mutation scenarios",
+      "text": "Reference mutation scenarios test whether the candidate can separate object mutation, caller variable replacement and alias retention.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St4.S1",
+      "parent": "M2.L1.T9.St4",
+      "title": "Mechanism and usage",
+      "text": "An ordinary reference parameter can mutate the referenced object but not replace the caller's variable. A ref parameter can change the caller's reference slot. Other aliases remain unchanged unless the referenced object itself changes.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St4.S2",
+      "parent": "M2.L1.T9.St4",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "An out parameter must assign its target before normal return. A ref parameter can expose a new aliasing relationship; concurrent access still requires synchronization.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T9.St4.E01",
+      "parent": "M2.L1.T9.St4.S2",
+      "title": "Compare by-value and ref calls",
+      "code": "using System;\nBox box = new() { Value = 1 };\nBox alias = box;\nChange(box);\nReplace(ref box);\nConsole.WriteLine(alias.Value); // 2\nConsole.WriteLine(box.Value); // 3\nstatic void Change(Box box)\n{\n    box.Value = 2;\n    box = new Box { Value = 9 };\n}\nstatic void Replace(ref Box box) => box = new Box { Value = 3 };\nclass Box { public int Value; }",
+      "output": "2\n3",
+      "explanation": "Change mutates the original object but its local replacement is lost; Replace updates caller storage.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St5",
+      "parent": "M2.L1.T9",
+      "title": "Senior-level interview questions",
+      "text": "Senior-level questions connect language semantics to API correctness, domain modeling and runtime performance.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St5.S1",
+      "parent": "M2.L1.T9.St5",
+      "title": "Mechanism and usage",
+      "text": "A strong answer explains the relevant contract, gives a counterexample to common misconceptions, identifies runtime-dependent aspects and proposes a safe design. Consider default struct values, readonly receivers, generic equality and boxing.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T9.St5.S2",
+      "parent": "M2.L1.T9.St5",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Avoid claims that a micro-optimization is universally beneficial. Discuss behavior under copying, dictionary hashing, concurrent mutation, and API evolution before recommending a representation.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T9.St5.E01",
+      "parent": "M2.L1.T9.St5.S2",
+      "title": "A stable value key",
+      "code": "using System;\nvar prices = new System.Collections.Generic.Dictionary<ProductId, int>();\nprices[new ProductId(42)] = 100;\nConsole.WriteLine(prices[new ProductId(42)]); // 100\nConsole.WriteLine(new ProductId(42).Equals(new ProductId(42))); // True\nreadonly record struct ProductId(int Value);",
+      "output": "100\nTrue",
+      "explanation": "The immutable record struct supplies consistent generated value equality and hashing.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M2.L1.T9.AR01",
+      "title": "Interview reasoning checklist",
+      "overview": "Start with declared types. Track values and aliases independently. Distinguish default initialization from constructor execution. Resolve equality and method calls according to their contracts. Separate language guarantees from runtime optimizations.",
+      "details": "For output questions, write a small state table showing each variable and the identity of objects it designates after every statement. For design questions, explain whether the domain requires value semantics or shared identity, then consider default validity, immutability and equality. For performance questions, distinguish allocation rate, retained memory, copying and locality. State which claims are guaranteed by C# and which require runtime diagnostics or measurement.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Answering with stack-versus-heap slogans",
+      "Assuming all struct updates affect original storage",
+      "Ignoring equality and default-state contracts"
+    ],
+    "takeaway": "Explain observable semantics first, then qualify implementation and performance claims.",
+    "questions": [
+      {
+        "id": "M2.L1.T9.IQ01",
+        "question": "Explain each output without using stack or heap terminology.",
+        "answer": "The copied integer is independent, the copied reference initially aliases the same Box, and replacing that reference affects only the copied struct."
+      },
+      {
+        "id": "M2.L1.T9.IQ02",
+        "question": "Can a captured int outlive the method that declares it?",
+        "answer": "Yes. The compiler can lift the captured variable into closure storage that remains reachable through a delegate."
+      },
+      {
+        "id": "M2.L1.T9.IQ03",
+        "question": "Why does List<T> behave differently from T[] for mutable struct element operations?",
+        "answer": "The ordinary list indexer returns a value; an array element is a variable representing element storage."
+      },
+      {
+        "id": "M2.L1.T9.IQ04",
+        "question": "Can a ref parameter change every alias to an object at once?",
+        "answer": "No. It aliases one storage location. Other reference variables still designate their previous objects."
+      },
+      {
+        "id": "M2.L1.T9.IQ05",
+        "question": "Design a high-throughput identifier type used as a dictionary key. What matters?",
+        "answer": "Use a stable equality contract, consistent hashing, appropriate value semantics, and a valid or detectable default value. Measure representation and allocation costs under representative usage."
+      }
+    ],
+    "quiz": []
+  }
+}
