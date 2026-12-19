@@ -86,15 +86,37 @@ function ReaderContent({
     const current = nodes.find((n) => n.id === unit)!;
     const children = nodes.filter((n) => n.parent === unit);
     const prompt = `Generate the tutorial reading unit ${unit} — ${current.title}. Read the entire authoritative master configuration first. Preserve all A037 policies and canonical IDs. Include the complete applicable topic (all canonical subtopics), stable headings, code examples, expected output, advanced references, interview questions and quiz. Return one JSON TutorialDocument matching the application schema at src/core/model.ts and src/core/schemas.ts; use schemaVersion 1, id ${unit}, version 1, exact title ${JSON.stringify(current.title)}, status draft, provenance, introduction, blocks, references and interview. No fabricated canonical titles.\nCanonical immediate children:\n${children.map((n) => `${n.id} — ${n.title}`).join("\n")}`;
+
     useEffect(() => {
         const frame = requestAnimationFrame(() => {
+            // Scroll to the top when opening a reading unit.
+            if (id === unit) {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "instant",
+                });
+                return;
+            }
+
+            // Scroll to a specific section or example.
             const target = document.getElementById(`node-${id}`);
-            if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
-            else window.scrollTo({ top: 0, behavior: "auto" });
+
+            if (target) {
+                target.scrollIntoView({
+                    behavior: "auto",
+                    block: "start",
+                });
+            } else {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "instant",
+                });
+            }
         });
 
         return () => cancelAnimationFrame(frame);
-    }, [id, doc]);
+    }, [id, unit, doc]);
+
     async function copyRequest() {
         try {
             await navigator.clipboard.writeText(prompt);
