@@ -1,4 +1,3 @@
-import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import {
     Alert,
     Box,
@@ -15,6 +14,7 @@ import { useLocation,useNavigate, useParams } from "react-router-dom";
 import { useCourse } from "../app/courseContext";
 import { Breadcrumbs, Navigation } from "../components/Navigation";
 import { BookmarkHeading, ReferenceCard, RenderBlock } from "../components/ReadingParts";
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { moduleOf,nameOf, owningUnit } from "../core/engine";
 import type { TutorialDocument } from "../core/model";
 import { QuizPanel } from "../features/QuizPanel";

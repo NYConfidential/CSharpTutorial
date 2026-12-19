@@ -1,8 +1,8 @@
-import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { Alert, AppBar, Box, Button, CircularProgress, Container, Stack, Toolbar, Typography } from "@mui/material";
 import { useCallback, useMemo } from "react";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { bookmarkTarget, currentBookmark, knownOrder, mergeIndexes, moduleOf } from "../core/engine";
 import type { CanonicalNode, DocumentIndex } from "../core/model";
 import { DataTransfer } from "../features/DataTransfer";

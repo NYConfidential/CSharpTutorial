@@ -1,4 +1,3 @@
-import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import {
     Alert,
     Box,
@@ -12,6 +11,7 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { scoreQuiz } from "../core/engine";
 import type { TutorialDocument } from "../core/model";
 import { actions, useAppDispatch } from "../store";

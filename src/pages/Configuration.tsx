@@ -1,4 +1,3 @@
-import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import {
     Accordion,
     AccordionDetails,
@@ -16,6 +15,7 @@ import {
     sectionNumbers,
     validateConfiguration,
 } from "../core/baseline/CSharp_Tutorial_Master";
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { useConfigurationQuery } from "../services/dataApi";
 export function ConfigurationPage() {
     const componentPath = useComponentPath("ConfigurationPage");

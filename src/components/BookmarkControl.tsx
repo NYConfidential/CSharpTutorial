@@ -1,7 +1,7 @@
-import { useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { Checkbox } from "@mui/material";
 
 import { hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
+import { useComponentPath } from "../core/diagnostics/ComponentPathContext";
 export function BookmarkControl({
     id,
     checked,

@@ -1,9 +1,9 @@
-import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { Box, Button, Paper, Stack, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
 import { useCourse } from "../app/courseContext";
 import { hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { adjacency, currentBookmark, moduleOf, nameOf } from "../core/engine";
 import type { DisplayLevel } from "../core/model";
 import { selectProgress, useAppSelector } from "../store";

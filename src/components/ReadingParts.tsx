@@ -1,4 +1,3 @@
-import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import {
     Box,
     Button,
@@ -20,6 +19,7 @@ import { type ReactNode,useState } from "react";
 
 import { useCourse } from "../app/courseContext";
 import { dimensions,hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { moduleOf, nameOf } from "../core/engine";
 import type {
     AdvancedReference,

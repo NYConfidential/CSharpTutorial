@@ -1,5 +1,5 @@
 // Component ancestry is explicitly scoped by application components.
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, type ReactNode, useContext } from "react";
 
 const ComponentPathContext = createContext("");
 

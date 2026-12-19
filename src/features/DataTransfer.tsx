@@ -1,4 +1,3 @@
-import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { Capacitor } from "@capacitor/core";
 import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
@@ -16,6 +15,7 @@ import {
 import { useRef, useState } from "react";
 
 import { useCourse } from "../app/courseContext";
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import type { Snapshot } from "../core/model";
 import { explanationSchema, parseSnapshot, parseTutorial } from "../core/schemas";
 import { actions, selectLearning, useAppDispatch, useAppSelector } from "../store";

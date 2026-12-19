@@ -1,4 +1,3 @@
-import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { Box, Button, Divider, Paper, Stack, Typography } from "@mui/material";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -7,6 +6,7 @@ import { useCourse } from "../app/courseContext";
 import { BookmarkControl } from "../components/BookmarkControl";
 import { Arrow } from "../components/Navigation";
 import { hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { currentBookmark, isWithin, nameOf } from "../core/engine";
 import type { DisplayLevel } from "../core/model";
 import { selectProgress, useAppSelector } from "../store";

@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+
 import { ComponentScope, useComponentPath } from "../src/core/diagnostics/ComponentPathContext";
 
 function Probe({ name }: { name: string }) {
@@ -22,5 +23,6 @@ test("component paths compose through nested providers without extra DOM wrapper
 
 test("standalone components have a root path", () => {
     render(<Probe name="BookmarkControl" />);
+
     expect(screen.getByTestId("BookmarkControl")).toHaveAttribute("data-component-path", "BookmarkControl");
 });

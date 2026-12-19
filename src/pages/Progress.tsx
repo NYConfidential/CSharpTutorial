@@ -1,10 +1,10 @@
-import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { Box, Button, Paper, Stack, Typography } from "@mui/material";
 import { AllCommunityModule, type ColDef,ModuleRegistry, themeQuartz } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import { useMemo } from "react";
 
 import { useCourse } from "../app/courseContext";
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { currentBookmark, isWithin } from "../core/engine";
 import type { QuizAttempt } from "../core/model";
 import { selectProgress, useAppSelector } from "../store";
