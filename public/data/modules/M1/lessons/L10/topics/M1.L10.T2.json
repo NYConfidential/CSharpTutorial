@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L10.T2",
+  "version": 1,
+  "title": "Trade-offs",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected examples not execution-tested.",
+  "introduction": "Compilation choices are workload and compatibility decisions rather than universal performance rankings.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L10.T2.St1",
+      "parent": "M1.L10.T2",
+      "title": "Startup and throughput",
+      "text": "Startup measures time before useful work; throughput measures useful work per unit time.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L10.T2.St1.S1",
+      "parent": "M1.L10.T2.St1",
+      "title": "Mechanism and usage",
+      "text": "JIT startup includes compilation and runtime initialization; optimized tiers may improve sustained execution. Native AOT removes runtime JIT overhead but does not eliminate initialization, I/O or allocation.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L10.T2.St1.S2",
+      "parent": "M1.L10.T2.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Benchmark separate fresh processes for startup, measure tail latency under representative concurrency, and compare identical configuration and deployment hardware.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L10.T2.St1.E01",
+      "parent": "M1.L10.T2.St1.S2",
+      "title": "Inspect stopwatch units",
+      "code": "using System;\nusing System.Diagnostics;\nConsole.WriteLine(Stopwatch.Frequency > 0); // True",
+      "output": "True",
+      "explanation": "Frequency reports timer ticks per second; elapsed ticks are not necessarily TimeSpan ticks.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L10.T2.St2",
+      "parent": "M1.L10.T2",
+      "title": "Dynamic code restrictions",
+      "text": "Dynamic code restrictions arise because an AOT executable cannot generate arbitrary new native method bodies at runtime.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L10.T2.St2.S1",
+      "parent": "M1.L10.T2.St2",
+      "title": "Mechanism and usage",
+      "text": "Reflection over preserved metadata remains possible. Source generators can replace runtime discovery and emit serialization or binding code during compilation.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L10.T2.St2.S2",
+      "parent": "M1.L10.T2.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "RuntimeFeature.IsDynamicCodeSupported indicates capability, not whether every reflection operation is safe. Trimming warnings must be addressed rather than suppressed indiscriminately.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L10.T2.St2.E01",
+      "parent": "M1.L10.T2.St2.S2",
+      "title": "Query runtime capability",
+      "code": "using System.Runtime.CompilerServices;\n// Inspect RuntimeFeature.IsDynamicCodeSupported at runtime.",
+      "output": "The capability depends on the runtime and deployment model.",
+      "explanation": "A conditional path should have a supported fallback; avoid asserting a universal Boolean value.",
+      "language": "text",
+      "isFragment": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L10.T2.AR01",
+      "title": "Benchmark and compatibility gates",
+      "overview": "AOT changes more than startup. Dependency reachability matters. Reflection may require annotations. Source generators can eliminate runtime discovery. Measurements should reflect the actual service workload.",
+      "details": "Use trim and AOT analyzers, inspect warnings from the entire dependency graph, and exercise representative application paths in the published artifact. A library that builds successfully in a JIT environment may fail in a trimmed deployment. Separate startup, steady-state throughput, memory and artifact size measurements; do not assume the same optimization benefits every workload.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Suppressing trimming warnings without analysis",
+      "Comparing cold JIT to warmed AOT"
+    ],
+    "takeaway": "Select a deployment mode using measured performance and compatibility evidence.",
+    "questions": [
+      {
+        "id": "M1.L10.T2.IQ01",
+        "question": "Why is a single elapsed-time measurement insufficient?",
+        "answer": "It confounds initialization, compilation, scheduling, caching and measurement noise."
+      },
+      {
+        "id": "M1.L10.T2.IQ02",
+        "question": "How can a serializer support Native AOT?",
+        "answer": "Use a source-generated metadata context and ensure every serialized type is covered."
+      }
+    ],
+    "quiz": []
+  }
+}

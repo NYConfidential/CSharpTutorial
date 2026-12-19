@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L11.T2",
+  "version": 1,
+  "title": "Deployment",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected examples not execution-tested.",
+  "introduction": "Deployment chooses whether the target environment or the application package provides runtime components.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L11.T2.St1",
+      "parent": "M1.L11.T2",
+      "title": "Framework-dependent",
+      "text": "A framework-dependent application uses a compatible shared framework installed on the destination system.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L11.T2.St1.S1",
+      "parent": "M1.L11.T2.St1",
+      "title": "Mechanism and usage",
+      "text": "Publishing produces assemblies, dependencies, configuration and usually a platform-specific apphost. A portable DLL can be launched through dotnet where a compatible runtime exists.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L11.T2.St1.S2",
+      "parent": "M1.L11.T2.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Framework servicing can update shared runtime components independently of the application. Runtime roll-forward policy constrains version selection; missing frameworks prevent startup.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L11.T2.St1.E01",
+      "parent": "M1.L11.T2.St1.S2",
+      "title": "Framework-dependent publish",
+      "code": "dotnet publish -c Release --self-contained false",
+      "output": "Produces framework-dependent deployment artifacts.",
+      "explanation": "The host still needs the appropriate .NET or ASP.NET Core shared framework.",
+      "language": "text",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L11.T2.St2",
+      "parent": "M1.L11.T2",
+      "title": "Self-contained",
+      "text": "A self-contained deployment includes the .NET runtime components required by the application.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L11.T2.St2.S1",
+      "parent": "M1.L11.T2.St2",
+      "title": "Mechanism and usage",
+      "text": "A RID identifies the deployment target. Publishing with --self-contained true selects runtime packs and includes applicable native dependencies.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L11.T2.St2.S2",
+      "parent": "M1.L11.T2.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "The artifact is larger and platform-specific. OS libraries may still be required. Security fixes to bundled runtime components require republishing; setting a RID alone does not imply self-contained deployment in modern SDKs.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L11.T2.St2.E01",
+      "parent": "M1.L11.T2.St2.S2",
+      "title": "Self-contained publish",
+      "code": "dotnet publish -c Release -r win-x64 --self-contained true",
+      "output": "Produces Windows x64 self-contained deployment artifacts.",
+      "explanation": "Run the executable on a compatible Windows target; the publisher owns runtime servicing.",
+      "language": "text",
+      "isFragment": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L11.T2.AR01",
+      "title": "Deployment and servicing ownership",
+      "overview": "Framework-dependent deployment shares runtime installations. Self-contained publishing bundles runtime components. Single-file packaging is orthogonal. Native AOT is a distinct compilation mode. Each has different operational implications.",
+      "details": "For enterprise fleet deployments, establish who installs shared frameworks and who applies runtime security updates. Containers may supply the shared framework through a runtime base image. Self-contained applications still need compatible operating system dependencies. Rebuild images or packages when runtime fixes become available and validate on the actual target architecture.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Assuming RID implies self-contained deployment",
+      "Assuming bundled runtime eliminates OS requirements"
+    ],
+    "takeaway": "Deployment mode establishes runtime dependency and patching responsibility.",
+    "questions": [
+      {
+        "id": "M1.L11.T2.IQ01",
+        "question": "Does framework-dependent mean no runtime dependencies?",
+        "answer": "No. It means the runtime is supplied by the target environment."
+      },
+      {
+        "id": "M1.L11.T2.IQ02",
+        "question": "Does self-contained mean single file?",
+        "answer": "No. Single-file packaging is a separate publish option."
+      }
+    ],
+    "quiz": []
+  }
+}

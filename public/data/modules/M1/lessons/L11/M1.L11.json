@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L11",
+  "version": 1,
+  "title": "SDK, runtime and CLI",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected examples not execution-tested.",
+  "introduction": "The .NET SDK supplies build tools, while the runtime supplies execution services. Deployment determines which runtime components must already be installed.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L11.S1",
+      "parent": "M1.L11",
+      "title": "Toolchain",
+      "text": "The dotnet host resolves SDK and runtime installations. SDK selection and runtime framework resolution are separate operations.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L11.S2",
+      "parent": "M1.L11",
+      "title": "Distribution",
+      "text": "Framework-dependent deployment relies on a compatible installed shared framework. Self-contained deployment bundles runtime components for a specific RID. Neither implies Native AOT.",
+      "level": "Section"
+    }
+  ],
+  "references": [],
+  "interview": {
+    "traps": [
+      "Confusing SDK version and target framework"
+    ],
+    "takeaway": "Pin build tooling deliberately and manage runtime servicing according to deployment model.",
+    "questions": [
+      {
+        "id": "M1.L11.IQ01",
+        "question": "Does installing a runtime install the compiler?",
+        "answer": "No. Install the SDK for compilation and CLI development commands."
+      },
+      {
+        "id": "M1.L11.IQ02",
+        "question": "Who patches a self-contained runtime?",
+        "answer": "The application publisher must rebuild and redeploy with updated runtime components."
+      }
+    ],
+    "quiz": []
+  }
+}

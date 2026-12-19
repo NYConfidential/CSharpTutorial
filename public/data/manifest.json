@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.3.5",
+  "contentVersion": "0.3.6",
   "documents": [
     {
       "id": "M1",
@@ -1637,6 +1637,308 @@
           "id": "M1.L9.T2.St2.E01",
           "parent": "M1.L9.T2.St2.S2",
           "title": "Assembly version metadata"
+        }
+      ]
+    },
+    {
+      "id": "M1.L10",
+      "path": "modules/M1/lessons/L10/M1.L10.json",
+      "bookmarkIds": [
+        "M1.L10.S1",
+        "M1.L10.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L10.S1",
+          "parent": "M1.L10",
+          "title": "Execution pipeline",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L10.S2",
+          "parent": "M1.L10",
+          "title": "Choosing a deployment model",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L10.T1",
+      "path": "modules/M1/lessons/L10/topics/M1.L10.T1.json",
+      "bookmarkIds": [
+        "M1.L10.T1.St1",
+        "M1.L10.T1.St1.S1",
+        "M1.L10.T1.St1.S2",
+        "M1.L10.T1.St1.E01",
+        "M1.L10.T1.St2",
+        "M1.L10.T1.St2.S1",
+        "M1.L10.T1.St2.S2",
+        "M1.L10.T1.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M1.L10.T1.St1",
+          "parent": "M1.L10.T1",
+          "title": "JIT compilation",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L10.T1.St1.S1",
+          "parent": "M1.L10.T1.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L10.T1.St1.S2",
+          "parent": "M1.L10.T1.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L10.T1.St2",
+          "parent": "M1.L10.T1",
+          "title": "Ahead-of-time compilation",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L10.T1.St2.S1",
+          "parent": "M1.L10.T1.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L10.T1.St2.S2",
+          "parent": "M1.L10.T1.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L10.T1.St1.E01",
+          "parent": "M1.L10.T1.St1.S2",
+          "title": "Observe tiering configuration"
+        },
+        {
+          "id": "M1.L10.T1.St2.E01",
+          "parent": "M1.L10.T1.St2.S2",
+          "title": "Publish a Linux executable"
+        }
+      ]
+    },
+    {
+      "id": "M1.L10.T2",
+      "path": "modules/M1/lessons/L10/topics/M1.L10.T2.json",
+      "bookmarkIds": [
+        "M1.L10.T2.St1",
+        "M1.L10.T2.St1.S1",
+        "M1.L10.T2.St1.S2",
+        "M1.L10.T2.St1.E01",
+        "M1.L10.T2.St2",
+        "M1.L10.T2.St2.S1",
+        "M1.L10.T2.St2.S2",
+        "M1.L10.T2.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M1.L10.T2.St1",
+          "parent": "M1.L10.T2",
+          "title": "Startup and throughput",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L10.T2.St1.S1",
+          "parent": "M1.L10.T2.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L10.T2.St1.S2",
+          "parent": "M1.L10.T2.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L10.T2.St2",
+          "parent": "M1.L10.T2",
+          "title": "Dynamic code restrictions",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L10.T2.St2.S1",
+          "parent": "M1.L10.T2.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L10.T2.St2.S2",
+          "parent": "M1.L10.T2.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L10.T2.St1.E01",
+          "parent": "M1.L10.T2.St1.S2",
+          "title": "Inspect stopwatch units"
+        },
+        {
+          "id": "M1.L10.T2.St2.E01",
+          "parent": "M1.L10.T2.St2.S2",
+          "title": "Query runtime capability"
+        }
+      ]
+    },
+    {
+      "id": "M1.L11",
+      "path": "modules/M1/lessons/L11/M1.L11.json",
+      "bookmarkIds": [
+        "M1.L11.S1",
+        "M1.L11.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L11.S1",
+          "parent": "M1.L11",
+          "title": "Toolchain",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L11.S2",
+          "parent": "M1.L11",
+          "title": "Distribution",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L11.T1",
+      "path": "modules/M1/lessons/L11/topics/M1.L11.T1.json",
+      "bookmarkIds": [
+        "M1.L11.T1.St1",
+        "M1.L11.T1.St1.S1",
+        "M1.L11.T1.St1.S2",
+        "M1.L11.T1.St1.E01",
+        "M1.L11.T1.St2",
+        "M1.L11.T1.St2.S1",
+        "M1.L11.T1.St2.S2",
+        "M1.L11.T1.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M1.L11.T1.St1",
+          "parent": "M1.L11.T1",
+          "title": "SDK vs. runtime",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L11.T1.St1.S1",
+          "parent": "M1.L11.T1.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L11.T1.St1.S2",
+          "parent": "M1.L11.T1.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L11.T1.St2",
+          "parent": "M1.L11.T1",
+          "title": "CLI commands",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L11.T1.St2.S1",
+          "parent": "M1.L11.T1.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L11.T1.St2.S2",
+          "parent": "M1.L11.T1.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L11.T1.St1.E01",
+          "parent": "M1.L11.T1.St1.S2",
+          "title": "List installed toolchains"
+        },
+        {
+          "id": "M1.L11.T1.St2.E01",
+          "parent": "M1.L11.T1.St2.S2",
+          "title": "Explicit build stages"
+        }
+      ]
+    },
+    {
+      "id": "M1.L11.T2",
+      "path": "modules/M1/lessons/L11/topics/M1.L11.T2.json",
+      "bookmarkIds": [
+        "M1.L11.T2.St1",
+        "M1.L11.T2.St1.S1",
+        "M1.L11.T2.St1.S2",
+        "M1.L11.T2.St1.E01",
+        "M1.L11.T2.St2",
+        "M1.L11.T2.St2.S1",
+        "M1.L11.T2.St2.S2",
+        "M1.L11.T2.St2.E01"
+      ],
+      "headings": [
+        {
+          "id": "M1.L11.T2.St1",
+          "parent": "M1.L11.T2",
+          "title": "Framework-dependent",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L11.T2.St1.S1",
+          "parent": "M1.L11.T2.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L11.T2.St1.S2",
+          "parent": "M1.L11.T2.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L11.T2.St2",
+          "parent": "M1.L11.T2",
+          "title": "Self-contained",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L11.T2.St2.S1",
+          "parent": "M1.L11.T2.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L11.T2.St2.S2",
+          "parent": "M1.L11.T2.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L11.T2.St1.E01",
+          "parent": "M1.L11.T2.St1.S2",
+          "title": "Framework-dependent publish"
+        },
+        {
+          "id": "M1.L11.T2.St2.E01",
+          "parent": "M1.L11.T2.St2.S2",
+          "title": "Self-contained publish"
         }
       ]
     },

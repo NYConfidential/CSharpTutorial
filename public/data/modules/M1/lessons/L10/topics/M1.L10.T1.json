@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L10.T1",
+  "version": 1,
+  "title": "Compilation",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected examples not execution-tested.",
+  "introduction": "Compilation transforms source into executable instructions, with different opportunities for optimization at build and runtime.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L10.T1.St1",
+      "parent": "M1.L10.T1",
+      "title": "JIT compilation",
+      "text": "JIT compilation translates managed method bodies into machine instructions during execution.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L10.T1.St1.S1",
+      "parent": "M1.L10.T1.St1",
+      "title": "Mechanism and usage",
+      "text": "CoreCLR can initially generate inexpensive Tier 0 code and later replace frequently executed methods with optimized Tier 1 code. Dynamic PGO can collect execution profiles and inform optimizations.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L10.T1.St1.S2",
+      "parent": "M1.L10.T1.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "First invocation can incur compilation overhead. Generic instantiations may share native code or require specialization; inlining and tiering mean that source-level calls do not necessarily correspond to separate native stack frames.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L10.T1.St1.E01",
+      "parent": "M1.L10.T1.St1.S2",
+      "title": "Observe tiering configuration",
+      "code": "DOTNET_TieredCompilation=0 dotnet MyApp.dll",
+      "output": "Runs with tiered compilation disabled, assuming a compatible runtime and existing application.",
+      "explanation": "This POSIX shell command isolates one configuration dimension; it does not disable the JIT itself.",
+      "language": "text",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L10.T1.St2",
+      "parent": "M1.L10.T1",
+      "title": "Ahead-of-time compilation",
+      "text": "Ahead-of-time compilation produces native code before application execution.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L10.T1.St2.S1",
+      "parent": "M1.L10.T1.St2",
+      "title": "Mechanism and usage",
+      "text": "Native AOT analyzes reachable methods and metadata at publish time, compiles native instructions and links a runtime appropriate to the target platform.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L10.T1.St2.S2",
+      "parent": "M1.L10.T1.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Dynamic assembly loading and runtime code generation are restricted. Reflection metadata must be preserved when required. Native dependencies and platform toolchains must be available at publish time.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L10.T1.St2.E01",
+      "parent": "M1.L10.T1.St2.S2",
+      "title": "Publish a Linux executable",
+      "code": "dotnet publish -c Release -r linux-x64 -p:PublishAot=true",
+      "output": "Produces a target-specific native executable if prerequisites and compatibility checks succeed.",
+      "explanation": "The output location depends on the project target framework and publish properties.",
+      "language": "text",
+      "isFragment": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L10.T1.AR01",
+      "title": "Tiered compilation and precompiled code",
+      "overview": "The CLR can mix native code sources. ReadyToRun improves startup by precompiling eligible methods. Tiered compilation may replace existing native implementations. Dynamic PGO uses observed behavior. Native AOT has a different deployment and compatibility model.",
+      "details": "Measure cold and warm behavior separately. ReadyToRun increases assembly size and may not cover every method or generic instantiation. For service workloads, compare throughput only after representative warmup. For short-lived processes, include process startup and initialization. Use runtime diagnostics to establish which compilation behavior is actually occurring rather than inferring it from the publish command.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Treating all precompiled code as Native AOT"
+    ],
+    "takeaway": "Distinguish source compilation, JIT, ReadyToRun and Native AOT.",
+    "questions": [
+      {
+        "id": "M1.L10.T1.IQ01",
+        "question": "Is every method JIT-compiled at process startup?",
+        "answer": "No. Compilation is commonly lazy; precompiled methods and inlining further complicate the model."
+      },
+      {
+        "id": "M1.L10.T1.IQ02",
+        "question": "Is ReadyToRun equivalent to Native AOT?",
+        "answer": "No. ReadyToRun retains managed assemblies and can fall back to JIT compilation. Native AOT does not include a general-purpose runtime JIT."
+      }
+    ],
+    "quiz": []
+  }
+}

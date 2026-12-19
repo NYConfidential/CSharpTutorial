@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L11.T1",
+  "version": 1,
+  "title": "Toolchain",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected examples not execution-tested.",
+  "introduction": "The CLI provides consistent entry points to the SDK, MSBuild, NuGet and the runtime host.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L11.T1.St1",
+      "parent": "M1.L11.T1",
+      "title": "SDK vs. runtime",
+      "text": "The SDK contains compilers, reference packs, build tools and supporting components. Runtime installations provide the components required to run compatible applications.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L11.T1.St1.S1",
+      "parent": "M1.L11.T1.St1",
+      "title": "Mechanism and usage",
+      "text": "global.json controls SDK selection; project TargetFramework determines the compile-time API surface. A runtimeconfig.json describes runtime framework requirements.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L11.T1.St1.S2",
+      "parent": "M1.L11.T1.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "An installed SDK does not guarantee every target reference pack or workload is available. SDK roll-forward and runtime roll-forward have different settings.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L11.T1.St1.E01",
+      "parent": "M1.L11.T1.St1.S2",
+      "title": "List installed toolchains",
+      "code": "dotnet --list-sdks\ndotnet --list-runtimes",
+      "output": "Lists installed SDK and runtime versions and locations.",
+      "explanation": "Use dotnet --info for host architecture and additional environment information.",
+      "language": "text",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L11.T1.St2",
+      "parent": "M1.L11.T1",
+      "title": "CLI commands",
+      "text": "CLI commands invoke distinct stages of the application lifecycle.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L11.T1.St2.S1",
+      "parent": "M1.L11.T1.St2",
+      "title": "Mechanism and usage",
+      "text": "dotnet restore resolves dependencies; build compiles; test invokes the test infrastructure; publish prepares deployment artifacts; run builds and launches a project unless instructed otherwise.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L11.T1.St2.S2",
+      "parent": "M1.L11.T1.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Commands can perform implicit restore or build. In CI, explicit restore followed by build --no-restore makes stages clearer. A successful build is not proof that publish or runtime behavior succeeds.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L11.T1.St2.E01",
+      "parent": "M1.L11.T1.St2.S2",
+      "title": "Explicit build stages",
+      "code": "dotnet restore\ndotnet build -c Release --no-restore",
+      "output": "Restores dependencies and compiles the project in Release configuration.",
+      "explanation": "Assumes the working directory contains a suitable project or solution.",
+      "language": "text",
+      "isFragment": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L11.T1.AR01",
+      "title": "SDK reproducibility",
+      "overview": "The host locates installed SDKs. global.json can pin a version and roll-forward policy. MSBuild evaluates project properties and imports. NuGet resolves dependencies separately. Runtime framework resolution happens when launching an application.",
+      "details": "Check dotnet --info and dotnet --version from the actual build directory because global.json discovery walks ancestor directories. Pin SDK versions in CI and document supported roll-forward policies. Avoid relying on the newest globally installed SDK when reproducing a build failure. A target framework is not an SDK version selector.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Assuming dotnet run is equivalent to publish"
+    ],
+    "takeaway": "Keep SDK selection, dependency resolution, compilation and execution conceptually distinct.",
+    "questions": [
+      {
+        "id": "M1.L11.T1.IQ01",
+        "question": "Can a .NET 10 SDK target older frameworks?",
+        "answer": "Yes, when the target reference packs and tooling are supported and available."
+      },
+      {
+        "id": "M1.L11.T1.IQ02",
+        "question": "What does --no-restore guarantee?",
+        "answer": "It skips the implicit restore; existing compatible assets are required."
+      }
+    ],
+    "quiz": []
+  }
+}
