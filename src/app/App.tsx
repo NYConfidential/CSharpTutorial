@@ -1,50 +1,26 @@
+import { Alert, AppBar, Box, Button, CircularProgress, Container, Stack, Toolbar, Typography } from "@mui/material";
 import { useCallback, useMemo } from "react";
-import {
-    Alert,
-    AppBar,
-    Box,
-    Button,
-    CircularProgress,
-    Container,
-    Stack,
-    Toolbar,
-    Typography,
-} from "@mui/material";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
-import { useCurriculumQuery, useManifestQuery } from "../services/dataApi";
-import {
-    actions,
-    selectDocuments,
-    selectPersistence,
-    selectProgress,
-    useAppDispatch,
-    useAppSelector,
-} from "../store";
-import { CourseContext } from "./courseContext";
-import {
-    bookmarkTarget,
-    currentBookmark,
-    knownOrder,
-    mergeIndexes,
-    moduleOf,
-} from "../core/engine";
-import { ReaderPage } from "../pages/Reader";
+
+import { bookmarkTarget, currentBookmark, knownOrder, mergeIndexes, moduleOf } from "../core/engine";
+import type { CanonicalNode, DocumentIndex } from "../core/model";
+import { DataTransfer } from "../features/DataTransfer";
+import { ConfigurationPage } from "../pages/Configuration";
 import { ContentsPage } from "../pages/Contents";
 import { ProgressPage } from "../pages/Progress";
-import { ConfigurationPage } from "../pages/Configuration";
-import { DataTransfer } from "../features/DataTransfer";
-import type { CanonicalNode, DocumentIndex } from "../core/model";
+import { ReaderPage } from "../pages/Reader";
+import { useCurriculumQuery, useManifestQuery } from "../services/dataApi";
+import { actions, selectDocuments, selectPersistence, selectProgress, useAppDispatch, useAppSelector } from "../store";
+import { CourseContext } from "./courseContext";
 const noNodes: CanonicalNode[] = [];
 const noDocuments: DocumentIndex[] = [];
 
 export function App({ retrySave }: { retrySave: () => void }) {
     const nav = useNavigate();
     const dispatch = useAppDispatch();
-    const {
-        data: curriculum,
-        isError: curriculumError,
-        refetch: retryCurriculum,
-    } = useCurriculumQuery();
+
+    const { data: curriculum, isError: curriculumError, refetch: retryCurriculum } = useCurriculumQuery();
+
     const { data: manifest, isError: manifestError, refetch: retryManifest } = useManifestQuery();
     const localDocs = useAppSelector(selectDocuments);
     const progress = useAppSelector(selectProgress);
@@ -52,6 +28,7 @@ export function App({ retrySave }: { retrySave: () => void }) {
     const nodes = curriculum?.nodes ?? noNodes;
     const bundled = manifest?.documents ?? noDocuments;
     const indexes = useMemo(() => mergeIndexes(bundled, localDocs), [bundled, localDocs]);
+
     const mark = useCallback(
         (id: string, checked: boolean) => {
             if (!checked) {
@@ -62,8 +39,10 @@ export function App({ retrySave }: { retrySave: () => void }) {
             const order = knownOrder(nodes, indexes, moduleOf(target));
             if (order.includes(target)) dispatch(actions.select({ id: target, order }));
         },
+
         [dispatch, nodes, indexes],
     );
+
     const navigateTo = useCallback(
         (id: string, select = true) => {
             if (select) mark(id, true);
@@ -73,6 +52,7 @@ export function App({ retrySave }: { retrySave: () => void }) {
         },
         [mark, nav, nodes, dispatch],
     );
+
     const context = useMemo(
         () => ({
             nodes,
@@ -85,12 +65,12 @@ export function App({ retrySave }: { retrySave: () => void }) {
         }),
         [nodes, indexes, bundled, manifest?.contentVersion, mark, navigateTo, retrySave],
     );
+
     if (curriculumError || manifestError)
         return (
             <Container sx={{ py: 4 }}>
                 <Alert severity="error">
-                    Canonical curriculum or manifest failed to load or validate. Check the bundled
-                    JSON files.
+                    Canonical curriculum or manifest failed to load or validate. Check the bundled JSON files.
                 </Alert>
                 <Button
                     onClick={() => {
@@ -121,10 +101,7 @@ export function App({ retrySave }: { retrySave: () => void }) {
                         C# Tutorial
                     </Button>
                     <Box sx={{ flex: 1 }} />
-                    <Button
-                        color="inherit"
-                        onClick={() => nav(`/contents/${progress.activeModule}`)}
-                    >
+                    <Button color="inherit" onClick={() => nav(`/contents/${progress.activeModule}`)}>
                         Contents
                     </Button>
                     <Button color="inherit" onClick={() => nav("/progress")}>
@@ -141,11 +118,7 @@ export function App({ retrySave }: { retrySave: () => void }) {
                     {(persistence.status === "error" || persistence.status === "disabled") && (
                         <Alert
                             severity="error"
-                            action={
-                                persistence.status === "error" ? (
-                                    <Button onClick={retrySave}>Retry save</Button>
-                                ) : undefined
-                            }
+                            action={persistence.status === "error" ? <Button onClick={retrySave}>Retry save</Button> : undefined}
                         >
                             {persistence.message}
                         </Alert>
@@ -161,22 +134,14 @@ export function App({ retrySave }: { retrySave: () => void }) {
                         <Typography variant="caption" color="text.secondary">
                             Local-first · Content {manifest.contentVersion} · A037 baseline
                         </Typography>
-                        <Typography
-                            variant="caption"
-                            color={persistence.status === "error" ? "error.main" : "text.secondary"}
-                        >
+                        <Typography variant="caption" color={persistence.status === "error" ? "error.main" : "text.secondary"}>
                             {persistence.message || "Local persistence ready"}
                         </Typography>
                     </Box>
                     <Routes>
                         <Route
                             path="/"
-                            element={
-                                <Navigate
-                                    replace
-                                    to={`/read/${encodeURIComponent(currentBookmark(progress))}`}
-                                />
-                            }
+                            element={<Navigate replace to={`/read/${encodeURIComponent(currentBookmark(progress))}`} />}
                         />
                         <Route path="/read/:id" element={<ReaderPage />} />
                         <Route path="/contents/:module?" element={<ContentsPage />} />

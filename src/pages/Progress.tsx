@@ -1,11 +1,12 @@
-import { useMemo } from "react";
 import { Box, Button, Paper, Stack, Typography } from "@mui/material";
+import { AllCommunityModule, type ColDef,ModuleRegistry, themeQuartz } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
-import { AllCommunityModule, ModuleRegistry, themeQuartz, type ColDef } from "ag-grid-community";
+import { useMemo } from "react";
+
 import { useCourse } from "../app/courseContext";
-import { selectProgress, useAppSelector } from "../store";
 import { currentBookmark, isWithin } from "../core/engine";
 import type { QuizAttempt } from "../core/model";
+import { selectProgress, useAppSelector } from "../store";
 ModuleRegistry.registerModules([AllCommunityModule]);
 interface ProgressRow {
     module: string;
@@ -18,6 +19,7 @@ interface ProgressRow {
 export function ProgressPage() {
     const { nodes, indexes, navigateTo } = useCourse();
     const progress = useAppSelector(selectProgress);
+
     const rows = useMemo(
         () =>
             nodes
@@ -36,6 +38,7 @@ export function ProgressPage() {
                 }),
         [nodes, indexes, progress.histories],
     );
+
     const columns = useMemo<ColDef<ProgressRow>[]>(
         () => [
             { field: "module", headerName: "ID", width: 90 },
@@ -47,6 +50,7 @@ export function ProgressPage() {
         ],
         [],
     );
+
     const quizColumns = useMemo<ColDef<QuizAttempt>[]>(
         () => [
             { field: "unitId", headerName: "Unit", flex: 1, minWidth: 135 },
@@ -57,6 +61,7 @@ export function ProgressPage() {
         ],
         [],
     );
+
     return (
         <Stack gap={2}>
             <Paper variant="outlined" sx={{ p: 2 }}>

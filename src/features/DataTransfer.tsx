@@ -1,4 +1,3 @@
-import { useRef, useState } from "react";
 import { Capacitor } from "@capacitor/core";
 import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
@@ -13,10 +12,12 @@ import {
     Stack,
     Typography,
 } from "@mui/material";
-import { actions, selectLearning, useAppDispatch, useAppSelector } from "../store";
-import { explanationSchema, parseSnapshot, parseTutorial } from "../core/schemas";
-import type { Snapshot } from "../core/model";
+import { useRef, useState } from "react";
+
 import { useCourse } from "../app/courseContext";
+import type { Snapshot } from "../core/model";
+import { explanationSchema, parseSnapshot, parseTutorial } from "../core/schemas";
+import { actions, selectLearning, useAppDispatch, useAppSelector } from "../store";
 
 async function downloadJson(name: string, value: unknown) {
     if (Capacitor.isNativePlatform()) {
@@ -26,6 +27,7 @@ async function downloadJson(name: string, value: unknown) {
             encoding: Encoding.UTF8,
             data: JSON.stringify(value, null, 4) + "\n",
         });
+
         await Share.share({
             title: "C# Tutorial backup",
             files: [file.uri],
@@ -51,11 +53,13 @@ export function DataTransfer() {
     const [open, setOpen] = useState(false);
     const [notice, setNotice] = useState("");
     const [error, setError] = useState("");
+
     const [pending, setPending] = useState<
         | { type: "backup"; value: Snapshot }
         | { type: "document"; value: ReturnType<typeof parseTutorial> }
         | null
     >(null);
+
     async function importFile(file: File) {
         setError("");
         setNotice("");
@@ -82,6 +86,7 @@ export function DataTransfer() {
             setError(e instanceof Error ? e.message : String(e));
         }
     }
+
     async function exportBackup() {
         setError("");
         setNotice("");
@@ -95,6 +100,7 @@ export function DataTransfer() {
             setError(`Backup export failed: ${String(e)}`);
         }
     }
+
     function confirm() {
         if (!pending) return;
         if (pending.type === "backup") {

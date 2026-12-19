@@ -25,19 +25,24 @@ try {
         { stdio: "inherit" },
     );
     const e = require(path.join(dir, "engine.js"));
+
     const nodes = JSON.parse(
         fs.readFileSync(path.join(root, "public/data/curriculum.json"), "utf8"),
     ).nodes;
+
     const manifest = JSON.parse(
         fs.readFileSync(path.join(root, "public/data/manifest.json"), "utf8"),
     );
+
     const doc = JSON.parse(
         fs.readFileSync(path.join(root, "public/data/topics/M4.L1.T1.json"), "utf8"),
     );
+
     const index = e.indexDocument(doc, "topics/M4.L1.T1.json");
     const initial = e.initialSnapshot();
     const checkpoint = "M4.L1.T1.St1.E05.B";
     const order = e.knownOrder(nodes, manifest.documents, "M4");
+
     const checks = [
         [
             "C01 exact checkpoint and 14 selections",
@@ -150,6 +155,7 @@ try {
                     ...doc,
                     blocks: doc.blocks.filter((b) => b.kind !== "example" || b.id !== checkpoint),
                 };
+
                 assert.ok(
                     !e
                         .mergeIndexes(manifest.documents, { [doc.id]: changed })[0]
@@ -166,6 +172,7 @@ try {
                 ),
         ],
     ];
+
     for (const [name, fn] of checks) {
         fn();
         console.log("PASS " + name);

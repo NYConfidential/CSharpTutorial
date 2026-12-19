@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
     Alert,
     Box,
@@ -10,8 +9,10 @@ import {
     Stack,
     Typography,
 } from "@mui/material";
-import type { TutorialDocument } from "../core/model";
+import { useState } from "react";
+
 import { scoreQuiz } from "../core/engine";
+import type { TutorialDocument } from "../core/model";
 import { actions, useAppDispatch } from "../store";
 export function QuizPanel({
     doc,
@@ -26,10 +27,12 @@ export function QuizPanel({
     const [revealed, setRevealed] = useState<string[]>([]);
     const [started, setStarted] = useState(false);
     const [answers, setAnswers] = useState<Record<string, number>>({});
+
     const [result, setResult] = useState<{
         correct: number;
         total: number;
     } | null>(null);
+
     const [error, setError] = useState("");
     function submit() {
         try {
@@ -77,10 +80,12 @@ export function QuizPanel({
                     <Typography variant="h6">Technical Interview Questions</Typography>
                     {doc.interview.questions.map((q) => {
                         const open = revealed.includes(q.id);
+
                         const toggle = () =>
                             setRevealed((prev) =>
                                 open ? prev.filter((id) => id !== q.id) : [...prev, q.id],
                             );
+
                         return (
                             <Paper key={q.id} variant="outlined" sx={{ p: 2, my: 1 }}>
                                 <Stack direction="row" gap={1} alignItems="start">

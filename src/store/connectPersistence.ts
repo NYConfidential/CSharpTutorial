@@ -20,6 +20,7 @@ export function connectPersistence(store: AppStore, repository: SnapshotReposito
     let pending: Promise<void> = Promise.resolve();
     // Monotonically increasing identifier for the latest requested write.
     let generation = 0;
+
     /**
      * Queues a snapshot write and publishes status for the latest request only.
      * @param snapshot - Learning state captured when the save was requested.
@@ -57,6 +58,7 @@ export function connectPersistence(store: AppStore, repository: SnapshotReposito
             });
         return pending;
     };
+
     // Redux invokes this listener after dispatch, including persistence status actions.
     const unsubscribe = store.subscribe(() => {
         const next = store.getState().learning;
@@ -65,6 +67,7 @@ export function connectPersistence(store: AppStore, repository: SnapshotReposito
         previous = next;
         void persist(next);
     });
+
     // Unsubscribe stops future notifications; flush awaits the current queue tail;
     // retry explicitly queues the latest learning snapshot again.
     return { unsubscribe, flush: () => pending, retry: () => persist(store.getState().learning) };

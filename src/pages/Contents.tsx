@@ -1,13 +1,14 @@
-import { useState } from "react";
 import { Box, Button, Divider, Paper, Stack, Typography } from "@mui/material";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+
 import { useCourse } from "../app/courseContext";
-import { selectProgress, useAppSelector } from "../store";
+import { BookmarkControl } from "../components/BookmarkControl";
+import { Arrow } from "../components/Navigation";
+import { hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
 import { currentBookmark, isWithin, nameOf } from "../core/engine";
 import type { DisplayLevel } from "../core/model";
-import { hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
-import { Arrow } from "../components/Navigation";
-import { BookmarkControl } from "../components/BookmarkControl";
+import { selectProgress, useAppSelector } from "../store";
 interface TreeEntry {
     id: string;
     title: string;
@@ -21,9 +22,9 @@ export function ContentsPage() {
     const progress = useAppSelector(selectProgress);
     const modules = nodes.filter((n) => n.kind === "Module");
     const current = modules.find((m) => m.id === module) ?? modules[0];
-    const entries: TreeEntry[] = nodes
-        .filter((n) => isWithin(n.id, current.id))
-        .map((n) => ({ ...n, level: n.kind }));
+
+    const entries: TreeEntry[] = nodes.filter((n) => isWithin(n.id, current.id)).map((n) => ({ ...n, level: n.kind }));
+
     for (const h of indexes.flatMap((d) => d.headings))
         if (isWithin(h.id, current.id) && !entries.some((e) => e.id === h.id)) entries.push(h);
     return (
@@ -56,8 +57,7 @@ export function ContentsPage() {
             </Paper>
             <ContentsTree key={current.id} root={current.id} entries={entries} />
             <Box sx={{ gridColumn: "1 / -1", color: "#16803C" }}>
-                Reading bookmark: {currentBookmark(progress)} —{" "}
-                {nameOf(currentBookmark(progress), nodes, indexes)}
+                Reading bookmark: {currentBookmark(progress)} — {nameOf(currentBookmark(progress), nodes, indexes)}
             </Box>
         </Box>
     );
@@ -67,11 +67,13 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
     const { navigateTo, indexes, nodes } = useCourse();
     const progress = useAppSelector(selectProgress);
     const selected = progress.histories[root] ?? [];
-    const toggle = (id: string) =>
-        setCollapsed((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+
+    const toggle = (id: string) => setCollapsed((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+
     function render(entry: TreeEntry, depth: number) {
         const children = entries.filter((n) => n.parent === entry.id);
         const expanded = !collapsed.includes(entry.id);
+
         const desc =
             entry.level === "Topic"
                 ? children
@@ -83,6 +85,7 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
                   : entry.level === "Lesson"
                     ? `${children.length} topics`
                     : "";
+
         return (
             <Box key={entry.id}>
                 <Stack
@@ -112,12 +115,7 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
                         <Box sx={{ minWidth: 0 }}>
                             <Typography
                                 sx={{
-                                    fontWeight:
-                                        entry.level === "Module"
-                                            ? 800
-                                            : entry.level === "Lesson"
-                                              ? 700
-                                              : 600,
+                                    fontWeight: entry.level === "Module" ? 800 : entry.level === "Lesson" ? 700 : 600,
                                     fontSize: 16,
                                 }}
                             >
@@ -128,11 +126,7 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
                                 {entry.id}
                             </Typography>
                             {desc && (
-                                <Typography
-                                    variant="caption"
-                                    color="text.secondary"
-                                    display="block"
-                                >
+                                <Typography variant="caption" color="text.secondary" display="block">
                                     {desc}
                                 </Typography>
                             )}
@@ -150,11 +144,7 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
                         {entry.level}
                     </Typography>
                     {hierarchy[entry.level].bookmarkable ? (
-                        <BookmarkControl
-                            id={entry.id}
-                            checked={selected.includes(entry.id)}
-                            readOnly
-                        />
+                        <BookmarkControl id={entry.id} checked={selected.includes(entry.id)} readOnly />
                     ) : (
                         <Box width={26} />
                     )}
@@ -167,9 +157,9 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
     }
     const rootEntry = entries.find((n) => n.id === root)!;
     const total = nodes.filter((n) => isWithin(n.id, root) && n.kind === "Subtopic").length;
-    const reached = nodes.filter(
-        (n) => isWithin(n.id, root) && n.kind === "Subtopic" && selected.includes(n.id),
-    ).length;
+
+    const reached = nodes.filter((n) => isWithin(n.id, root) && n.kind === "Subtopic" && selected.includes(n.id)).length;
+
     return (
         <Paper variant="outlined" sx={{ p: { xs: 1.5, sm: 2 } }}>
             <Stack direction="row" alignItems="center" flexWrap="wrap" gap={1}>
@@ -180,27 +170,19 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
                 <Button
                     onClick={() =>
                         setCollapsed(
-                            entries
-                                .filter(
-                                    (e) => e.id !== root && entries.some((c) => c.parent === e.id),
-                                )
-                                .map((e) => e.id),
+                            entries.filter((e) => e.id !== root && entries.some((c) => c.parent === e.id)).map((e) => e.id),
                         )
                     }
                 >
                     Collapse all
                 </Button>
-                <Button
-                    variant="outlined"
-                    onClick={() => navigateTo(currentBookmark(progress), false)}
-                >
+                <Button variant="outlined" onClick={() => navigateTo(currentBookmark(progress), false)}>
                     Back to lesson
                 </Button>
             </Stack>
             <Typography variant="body2" color="text.secondary">
                 {reached} of {total} canonical subtopics reached (not mastery).{" "}
-                {indexes.filter((x) => isWithin(x.id, root)).length} available document(s). Examples
-                are excluded from this index.
+                {indexes.filter((x) => isWithin(x.id, root)).length} available document(s). Examples are excluded from this index.
             </Typography>
             <Divider sx={{ my: 1 }} />
             {render(rootEntry, 0)}

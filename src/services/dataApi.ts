@@ -1,12 +1,13 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import type { z } from "zod";
+
+import type { CanonicalNode,Manifest, TutorialDocument } from "../core/model";
 import {
     configurationSchema,
     curriculumSchema,
     manifestSchema,
     parseTutorial,
 } from "../core/schemas";
-import type { Manifest, TutorialDocument, CanonicalNode } from "../core/model";
-import type { z } from "zod";
 export const dataApi = createApi({
     reducerPath: "dataApi",
     baseQuery: fetchBaseQuery({ baseUrl: `${import.meta.env.BASE_URL}data/` }),

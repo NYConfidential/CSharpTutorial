@@ -1,5 +1,8 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+
+import { curriculum } from "../src/core/baseline/CSharp_NET_Course";
+import { validateConfiguration } from "../src/core/baseline/CSharp_Tutorial_Master";
 import {
     adjacency,
     currentBookmark,
@@ -10,16 +13,16 @@ import {
     scoreQuiz,
     selectThrough,
 } from "../src/core/engine";
-import { curriculum } from "../src/core/baseline/CSharp_NET_Course";
-import { validateConfiguration } from "../src/core/baseline/CSharp_Tutorial_Master";
 import {
     curriculumSchema,
     manifestSchema,
     parseSnapshot,
     parseTutorial,
 } from "../src/core/schemas";
+
 const json = (file: string): unknown =>
     JSON.parse(readFileSync(resolve(process.cwd(), "public/data", file), "utf8"));
+
 const seed = () => parseTutorial(json("topics/M4.L1.T1.json"));
 test("preserves the original baseline model checks", () => {
     expect(validateConfiguration().every((r) => r.passed)).toBe(true);

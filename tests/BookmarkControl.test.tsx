@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+
 import { BookmarkControl } from "../src/components/BookmarkControl";
 test("a bookmark is a controlled checkbox", () => {
     const onChange = jest.fn();

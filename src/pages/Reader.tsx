@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import {
     Alert,
     Box,
@@ -9,15 +8,17 @@ import {
     Stack,
     Typography,
 } from "@mui/material";
-import { useParams, useNavigate, useLocation } from "react-router-dom";
-import { useAppSelector } from "../store";
+import { useEffect, useState } from "react";
+import { useLocation,useNavigate, useParams } from "react-router-dom";
+
 import { useCourse } from "../app/courseContext";
-import { nameOf, owningUnit, moduleOf } from "../core/engine";
-import type { TutorialDocument } from "../core/model";
-import { useDocumentQuery } from "../services/dataApi";
 import { Breadcrumbs, Navigation } from "../components/Navigation";
 import { BookmarkHeading, ReferenceCard, RenderBlock } from "../components/ReadingParts";
+import { moduleOf,nameOf, owningUnit } from "../core/engine";
+import type { TutorialDocument } from "../core/model";
 import { QuizPanel } from "../features/QuizPanel";
+import { useDocumentQuery } from "../services/dataApi";
+import { useAppSelector } from "../store";
 
 export function ReaderPage() {
     const { id = "M4" } = useParams();
@@ -29,11 +30,13 @@ export function ReaderPage() {
     const entry = bundled.find((d) => d.id === unit);
     const query = useDocumentQuery(entry?.path ?? "", { skip: !entry || Boolean(imported) });
     const doc = imported ?? query.currentData;
+
     const valid =
         nodes.some((n) => n.id === id) ||
         indexes.some(
             (d) => d.headings.some((h) => h.id === id) || d.examples.some((e) => e.id === id),
         );
+
     if (!unit || !valid)
         return (
             <Alert severity="warning">
@@ -82,6 +85,7 @@ function ReaderContent({
             if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
             else window.scrollTo({ top: 0, behavior: "auto" });
         });
+
         return () => cancelAnimationFrame(frame);
     }, [id, doc]);
     async function copyRequest() {

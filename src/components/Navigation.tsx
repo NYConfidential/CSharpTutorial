@@ -1,10 +1,11 @@
 import { Box, Button, Paper, Stack, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+
 import { useCourse } from "../app/courseContext";
-import { selectProgress, useAppSelector } from "../store";
-import { adjacency, currentBookmark, moduleOf, nameOf } from "../core/engine";
 import { hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
+import { adjacency, currentBookmark, moduleOf, nameOf } from "../core/engine";
 import type { DisplayLevel } from "../core/model";
+import { selectProgress, useAppSelector } from "../store";
 import { BookmarkControl } from "./BookmarkControl";
 export function Arrow({
     direction = "right",
@@ -56,6 +57,7 @@ export function Arrow({
 export function Breadcrumbs({ displayed }: { displayed: string }) {
     const { nodes, indexes, mark, navigateTo } = useCourse();
     const history = useAppSelector((s) => s.learning.progress.histories[moduleOf(displayed)] ?? []);
+
     const crumbs: {
         id: string;
         title: string;
@@ -63,9 +65,11 @@ export function Breadcrumbs({ displayed }: { displayed: string }) {
     }[] = nodes
         .filter((n) => displayed === n.id || displayed.startsWith(n.id + "."))
         .map((n) => ({ id: n.id, title: n.title, level: n.kind }));
+
     const local = indexes.flatMap((d) => d.headings);
     const examples = indexes.flatMap((d) => d.examples);
     const target = examples.find((e) => e.id === displayed);
+
     const extra = local.filter(
         (h) =>
             h.id === displayed ||
@@ -73,6 +77,7 @@ export function Breadcrumbs({ displayed }: { displayed: string }) {
             h.id === target?.parent ||
             target?.parent.startsWith(h.id + "."),
     );
+
     for (const h of extra)
         if (!crumbs.some((c) => c.id === h.id))
             crumbs.push({ id: h.id, title: h.title, level: h.level });
@@ -145,6 +150,7 @@ export function Navigation({
     const bookmark = currentBookmark(progress);
     const adjacent = adjacency(nodes, displayed);
     const cardTitle = (id: string) => nameOf(id, nodes, indexes);
+
     const panel = (items: string[], previous: boolean) => (
         <Box sx={{ minWidth: 0 }}>
             <Typography fontWeight={700}>
@@ -204,6 +210,7 @@ export function Navigation({
             )}
         </Box>
     );
+
     return (
         <Box sx={{ mt: 3 }}>
             <Box

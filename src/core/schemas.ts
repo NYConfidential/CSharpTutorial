@@ -1,20 +1,25 @@
 import { z } from "zod";
+
 import { curriculum as originalCurriculum } from "./baseline/CSharp_NET_Course";
 import { isWithin, moduleOf } from "./engine";
 import type { Snapshot, TutorialDocument } from "./model";
+
 const id = z
     .string()
     .min(1)
     .max(160)
     .regex(/^M[1-9]\d*(?:\.[A-Za-z0-9]+)*$/);
+
 const text = z.string();
 const title = z.string().min(1);
+
 const node = z.object({
     kind: z.enum(["Module", "Lesson", "Topic", "Subtopic"]),
     id,
     parent: id.nullable(),
     title,
 });
+
 export const curriculumSchema = z
     .object({ schemaVersion: z.literal(1), nodes: z.array(node) })
     .superRefine((value, ctx) => {
@@ -48,6 +53,7 @@ export const curriculumSchema = z
             });
     });
 const headingLevel = z.enum(["Subtopic", "Section", "Subsection"]);
+
 const heading = z.object({
     kind: z.literal("heading"),
     id,
@@ -56,6 +62,7 @@ const heading = z.object({
     level: headingLevel,
     text,
 });
+
 const example = z.object({
     kind: z.literal("example"),
     id,
@@ -67,6 +74,7 @@ const example = z.object({
     explanation: text,
     isFragment: z.boolean(),
 });
+
 const block = z.discriminatedUnion("kind", [
     heading,
     example,
@@ -78,6 +86,7 @@ const block = z.discriminatedUnion("kind", [
         rows: z.array(z.array(text)),
     }),
 ]);
+
 const reference = z.object({
     id,
     title,
@@ -85,7 +94,9 @@ const reference = z.object({
     details: text,
     examples: z.array(example),
 });
+
 const question = z.object({ id, question: title, answer: text });
+
 const quiz = z.object({
     id,
     question: title,
@@ -93,6 +104,7 @@ const quiz = z.object({
     correctIndex: z.number().int().nonnegative(),
     rationale: text,
 });
+
 const documentSchema = z.object({
     schemaVersion: z.literal(1),
     id,
@@ -110,18 +122,21 @@ const documentSchema = z.object({
         quiz: z.array(quiz),
     }),
 });
+
 export const tutorialSchema = documentSchema.superRefine((doc, ctx) => {
     const canonical = originalCurriculum.find((n) => n.id === doc.id);
     const issue = (message: string) => ctx.addIssue({ code: "custom", message });
     if (!canonical || canonical.kind === "Subtopic" || canonical.title !== doc.title)
         issue("Document ID and title must identify an existing Module, Lesson or Topic.");
     const seen = new Set([doc.id]);
+
     const add = (value: string, parent?: string) => {
         if (!isWithin(value, doc.id) || seen.has(value))
             issue(`Duplicate or out-of-document ID: ${value}`);
         if (parent && !seen.has(parent)) issue(`Unknown preceding parent ${parent} for ${value}`);
         seen.add(value);
     };
+
     for (const b of doc.blocks) {
         if (b.kind === "heading" || b.kind === "example") {
             add(b.id, b.parent);
@@ -190,6 +205,7 @@ export const explanationSchema = z.object({
     body: title,
     provenance: title,
 });
+
 const attempt = z
     .object({
         id: title,
@@ -201,6 +217,7 @@ const attempt = z
         total: z.number().int().positive(),
     })
     .refine((a) => a.correct <= a.total, "Invalid score");
+
 export const snapshotSchema = z
     .object({
         schemaVersion: z.literal(1),
@@ -214,9 +231,11 @@ export const snapshotSchema = z
     })
     .superRefine((s, ctx) => {
         const issue = (message: string) => ctx.addIssue({ code: "custom", message });
+
         const modules = new Set(
             originalCurriculum.filter((n) => n.kind === "Module").map((n) => String(n.id)),
         );
+
         if (!modules.has(s.progress.activeModule)) issue("Unknown active module");
         for (const [key, history] of Object.entries(s.progress.histories))
             if (

@@ -1,4 +1,3 @@
-import { useState, type ReactNode } from "react";
 import {
     Box,
     Button,
@@ -8,15 +7,19 @@ import {
     DialogTitle,
     Paper,
     Stack,
-    Typography,
     Table,
     TableBody,
     TableCell,
     TableContainer,
     TableHead,
     TableRow,
+    Typography,
 } from "@mui/material";
-import { hierarchy, dimensions } from "../core/baseline/CSharp_Tutorial_Master";
+import { type ReactNode,useState } from "react";
+
+import { useCourse } from "../app/courseContext";
+import { dimensions,hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
+import { moduleOf, nameOf } from "../core/engine";
 import type {
     AdvancedReference,
     Block,
@@ -24,9 +27,7 @@ import type {
     Example,
     TutorialDocument,
 } from "../core/model";
-import { moduleOf, nameOf } from "../core/engine";
 import { useAppSelector } from "../store";
-import { useCourse } from "../app/courseContext";
 import { BookmarkControl } from "./BookmarkControl";
 
 export function BookmarkHeading({
@@ -43,9 +44,11 @@ export function BookmarkHeading({
     extra?: ReactNode;
 }) {
     const { mark } = useCourse();
+
     const checked = useAppSelector(
         (s) => s.learning.progress.histories[moduleOf(id)]?.includes(id) ?? false,
     );
+
     return (
         <Stack
             direction="row"
@@ -81,8 +84,10 @@ export function BookmarkHeading({
         </Stack>
     );
 }
+
 const keywordPattern =
     /("(?:\\.|[^"\\])*"|\/\/[^\n]*|\b(?:using|public|private|protected|static|sealed|readonly|struct|class|interface|void|int|long|decimal|string|bool|object|new|default|ref|out|in|return|if|else|throw|try|catch|override|where|get|set|true|false|null|var)\b)/g;
+
 function CodeText({ code, language }: { code: string; language: string }) {
     if (language !== "csharp") return <>{code}</>;
     return (
@@ -135,15 +140,19 @@ export function ExampleCard({ example, doc }: { example: Example; doc: TutorialD
     const [notice, setNotice] = useState("");
     const { mark, nodes, indexes } = useCourse();
     const cached = useAppSelector((s) => s.learning.explanations[example.id]);
+
     const history = useAppSelector(
         (s) => s.learning.progress.histories[moduleOf(example.id)] ?? [],
     );
+
     const baseId = example.id.replace(/\.[A-Z0-9]+$/, (suffix) =>
         /^[.][A-Z]/.test(suffix) && !/^\.E/.test(suffix) ? "" : suffix,
     );
+
     const base = doc.blocks.find(
         (b): b is Example => b.kind === "example" && b.id === baseId && b.id !== example.id,
     );
+
     const supporting = base ? `\n\nSupporting example ${base.id}:\n${base.code}` : "";
     const prompt = `Explain ${example.id} — ${example.title} in maximum technical detail. Read the entire authoritative master configuration first; follow A037. Reproduce the original code, supporting definitions, line-by-line execution, compiler and runtime behavior, memory implications, alternatives and edge cases. Return a JSON explanation document with schemaVersion: 1, kind: "explanation", exampleId: "${example.id}", body: string, provenance: string. Preserve the current bookmark.\n\nContext: ${doc.id} — ${nameOf(doc.id, nodes, indexes)}\n\n${example.code}${supporting}\n\nRegistered selection history: [${history.join(", ")}].`;
     async function copyPrompt() {

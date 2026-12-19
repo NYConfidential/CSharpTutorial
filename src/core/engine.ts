@@ -1,3 +1,4 @@
+import { checkpoint, navigation } from "./baseline/CSharp_Tutorial_Master";
 import type {
     CanonicalNode,
     DocumentIndex,
@@ -6,7 +7,6 @@ import type {
     Snapshot,
     TutorialDocument,
 } from "./model";
-import { checkpoint, navigation } from "./baseline/CSharp_Tutorial_Master";
 export function moduleOf(id: string): string {
     return id.split(".")[0];
 }
@@ -30,6 +30,7 @@ export function indexDocument(doc: TutorialDocument, path = ""): DocumentIndex {
             ? [{ id: b.id, title: b.title, parent: b.parent, level: b.level }]
             : [],
     );
+
     const mainExamples = doc.blocks.flatMap((b) => (b.kind === "example" ? [b] : []));
     const extraExamples = doc.references.flatMap((r) => r.examples);
     return {

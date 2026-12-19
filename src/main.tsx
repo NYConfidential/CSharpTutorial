@@ -1,15 +1,17 @@
+import "./styles.css";
+
+import { Capacitor } from "@capacitor/core";
+import { createTheme, CssBaseline, ThemeProvider } from "@mui/material";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { HashRouter } from "react-router-dom";
-import { createTheme, CssBaseline, ThemeProvider } from "@mui/material";
-import { Capacitor } from "@capacitor/core";
 import { registerSW } from "virtual:pwa-register";
+
 import { App } from "./app/App";
-import { connectPersistence, makeStore, persistenceActions } from "./store";
-import { createRepository } from "./persistence/repository";
 import { initialSnapshot } from "./core/engine";
-import "./styles.css";
+import { createRepository } from "./persistence/repository";
+import { connectPersistence, makeStore, persistenceActions } from "./store";
 
 const theme = createTheme({
     palette: {
@@ -26,6 +28,7 @@ const theme = createTheme({
     shape: { borderRadius: 8 },
     components: { MuiButton: { defaultProps: { disableElevation: true } } },
 });
+
 async function bootstrap() {
     const repository = createRepository();
     let snapshot = initialSnapshot();

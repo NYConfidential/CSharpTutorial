@@ -5,22 +5,21 @@ export { useAppDispatch, useAppSelector, useAppStore } from "./hooks";
 export { rootReducer } from "./rootReducer";
 // Learning selectors.
 export {
-    selectLearning,
-    selectProgress,
     selectActiveModule,
-    selectHistories,
     selectDocuments,
     selectExplanations,
+    selectHistories,
+    selectLearning,
+    selectProgress,
     selectQuizAttempts,
 } from "./selectors/learningSelectors";
 
 // Persistence selectors.
 export {
     selectPersistence,
-    selectPersistenceStatus,
     selectPersistenceMessage,
+    selectPersistenceStatus,
 } from "./selectors/persistenceSelectors";
-
 export { actions } from "./slices/learningSlice";
 export { persistenceActions } from "./slices/persistenceSlice";
 export { makeStore } from "./store";

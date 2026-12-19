@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+
 import type { CanonicalNode, DocumentIndex } from "../core/model";
 export interface CourseContextValue {
     nodes: CanonicalNode[];

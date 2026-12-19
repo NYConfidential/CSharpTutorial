@@ -9,10 +9,11 @@ import {
     Stack,
     Typography,
 } from "@mui/material";
+
 import {
-    validateConfiguration,
     migration,
     sectionNumbers,
+    validateConfiguration,
 } from "../core/baseline/CSharp_Tutorial_Master";
 import { useConfigurationQuery } from "../services/dataApi";
 export function ConfigurationPage() {

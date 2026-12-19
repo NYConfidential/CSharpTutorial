@@ -30,10 +30,13 @@ try {
     const course = require(path.join(dir, "CSharp_NET_Course.js"));
     assert.equal(hash(master.originalMaster()), master.sourceSha256);
     assert.equal(hash(course.originalCurriculum()), course.sourceSha256);
+
     const curriculum = JSON.parse(
         fs.readFileSync(path.join(root, "public/data/curriculum.json"), "utf8"),
     );
+
     assert.deepEqual(curriculum.nodes, course.curriculum);
+
     const config = {
         schemaVersion: 1,
         revision: "A037",
@@ -45,6 +48,7 @@ try {
         policies: master.policies,
         requirementMap: master.requirementMap.map(({ source, target }) => ({ source, target })),
     };
+
     if (process.argv.includes("--generate"))
         fs.writeFileSync(
             path.join(root, "public/data/configuration.json"),
