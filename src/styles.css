@@ -1,0 +1,118 @@
+:root {
+    color-scheme: light;
+    --course-green: #16803c;
+}
+body {
+    margin: 0;
+}
+.scroll-target {
+    scroll-margin-top: 108px;
+}
+.triple-separator {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+.triple-separator div {
+    height: 3px;
+    background: repeating-linear-gradient(
+        90deg,
+        #17365d 0,
+        #17365d 10px,
+        transparent 10px,
+        transparent 15px
+    );
+}
+.bookmark-circle {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    border: 1.8px solid currentColor;
+    border-radius: 50%;
+}
+.bookmark-circle.checked {
+    background: currentColor;
+    position: relative;
+    font-size: 0;
+}
+.bookmark-circle.checked::after {
+    content: "✓";
+    color: white;
+    font: 700 14px/1 sans-serif;
+}
+.code-panel {
+    background: #f6f7fa;
+    padding: 12px;
+    border: 1px solid #bfc5d2;
+    border-radius: 7px;
+    min-width: 0;
+}
+.code-panel pre {
+    background: white;
+    border: 1px solid #dbe0e7;
+    margin: 0;
+    padding: 12px;
+    border-radius: 4px;
+    overflow-x: auto;
+    tab-size: 4;
+}
+.code-panel code,
+.diagram,
+.request-text {
+    font:
+        13px/1.65 Consolas,
+        "Cascadia Code",
+        monospace;
+}
+.code-panel pre.output {
+    background: #f9fbfe;
+    white-space: pre-wrap;
+}
+.diagram {
+    max-width: 600px;
+    margin: 16px auto;
+    background: #f7fafc;
+    border: 1px solid #dbe2ec;
+    border-radius: 8px;
+    padding: 14px;
+    overflow-x: auto;
+}
+.request-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #f7fafc;
+    padding: 12px;
+    border: 1px solid #dbe2ec;
+    border-radius: 8px;
+}
+.current-reading {
+    border: 1px solid var(--course-green);
+    border-radius: 6px;
+    padding: 8px;
+    color: var(--course-green);
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+.nav-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+}
+.nav-grid .current-reading {
+    text-align: center;
+    margin: 0;
+}
+@media (max-width: 600px) {
+    .scroll-target {
+        scroll-margin-top: 152px;
+    }
+    .code-panel {
+        padding: 8px;
+    }
+    .code-panel code {
+        font-size: 12px;
+    }
+}

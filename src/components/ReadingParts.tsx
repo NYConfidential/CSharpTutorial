@@ -1,0 +1,317 @@
+import { useState, type ReactNode } from "react";
+import {
+    Box,
+    Button,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogTitle,
+    Paper,
+    Stack,
+    Typography,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+} from "@mui/material";
+import { hierarchy, dimensions } from "../core/baseline/CSharp_Tutorial_Master";
+import type {
+    AdvancedReference,
+    Block,
+    DisplayLevel,
+    Example,
+    TutorialDocument,
+} from "../core/model";
+import { moduleOf, nameOf } from "../core/engine";
+import { useAppSelector } from "../app/store";
+import { useCourse } from "../app/courseContext";
+import { BookmarkControl } from "./BookmarkControl";
+
+export function BookmarkHeading({
+    id,
+    title,
+    level,
+    compact = false,
+    extra,
+}: {
+    id: string;
+    title: string;
+    level: DisplayLevel;
+    compact?: boolean;
+    extra?: ReactNode;
+}) {
+    const { mark } = useCourse();
+    const checked = useAppSelector(
+        (s) => s.learning.progress.histories[moduleOf(id)]?.includes(id) ?? false,
+    );
+    return (
+        <Stack
+            direction="row"
+            alignItems="center"
+            gap={1}
+            flexWrap="wrap"
+            id={`node-${id}`}
+            className="scroll-target"
+            sx={{ my: compact ? 0 : 1.5, minHeight: 30 }}
+        >
+            <Box sx={{ flex: 1, minWidth: 160 }}>
+                <Typography
+                    component={compact ? "span" : "h3"}
+                    sx={{
+                        fontSize: compact ? 14 : 18,
+                        fontWeight: 700,
+                        color: hierarchy[level].color,
+                    }}
+                >
+                    {title}
+                </Typography>
+                <Typography variant="caption" display="block" color="text.secondary">
+                    {id}
+                </Typography>
+            </Box>
+            {extra}
+            <Typography variant="caption" sx={{ color: hierarchy[level].color }}>
+                {level}
+            </Typography>
+            {hierarchy[level].bookmarkable ? (
+                <BookmarkControl id={id} checked={checked} onChange={(v) => mark(id, v)} />
+            ) : null}
+        </Stack>
+    );
+}
+const keywordPattern =
+    /("(?:\\.|[^"\\])*"|\/\/[^\n]*|\b(?:using|public|private|protected|static|sealed|readonly|struct|class|interface|void|int|long|decimal|string|bool|object|new|default|ref|out|in|return|if|else|throw|try|catch|override|where|get|set|true|false|null|var)\b)/g;
+function CodeText({ code, language }: { code: string; language: string }) {
+    if (language !== "csharp") return <>{code}</>;
+    return (
+        <>
+            {code.split(keywordPattern).map((part, i) => (
+                <span
+                    key={i}
+                    style={{
+                        color: part.startsWith("//")
+                            ? "#008000"
+                            : part.startsWith('"')
+                              ? "#A31515"
+                              : i % 2 === 1
+                                ? "#0000FF"
+                                : undefined,
+                    }}
+                >
+                    {part}
+                </span>
+            ))}
+        </>
+    );
+}
+export function CodePanel({ example }: { example: Example }) {
+    return (
+        <Box className="code-panel">
+            <Typography
+                variant="caption"
+                sx={{ display: "block", color: "text.secondary", mb: 0.6 }}
+            >
+                {example.language.toUpperCase()} ·{" "}
+                {example.isFragment ? "Contextual fragment" : "Standalone example"}
+            </Typography>
+            <pre>
+                <code>
+                    <CodeText code={example.code} language={example.language} />
+                </code>
+            </pre>
+            <Typography variant="caption" sx={{ mt: 1, display: "block", fontWeight: 600 }}>
+                Expected output / result (not execution-tested)
+            </Typography>
+            <pre className="output">
+                <code>{example.output}</code>
+            </pre>
+        </Box>
+    );
+}
+export function ExampleCard({ example, doc }: { example: Example; doc: TutorialDocument }) {
+    const [open, setOpen] = useState(false);
+    const [notice, setNotice] = useState("");
+    const { mark, nodes, indexes } = useCourse();
+    const cached = useAppSelector((s) => s.learning.explanations[example.id]);
+    const history = useAppSelector(
+        (s) => s.learning.progress.histories[moduleOf(example.id)] ?? [],
+    );
+    const baseId = example.id.replace(/\.[A-Z0-9]+$/, (suffix) =>
+        /^[.][A-Z]/.test(suffix) && !/^\.E/.test(suffix) ? "" : suffix,
+    );
+    const base = doc.blocks.find(
+        (b): b is Example => b.kind === "example" && b.id === baseId && b.id !== example.id,
+    );
+    const supporting = base ? `\n\nSupporting example ${base.id}:\n${base.code}` : "";
+    const prompt = `Explain ${example.id} — ${example.title} in maximum technical detail. Read the entire authoritative master configuration first; follow A037. Reproduce the original code, supporting definitions, line-by-line execution, compiler and runtime behavior, memory implications, alternatives and edge cases. Return a JSON explanation document with schemaVersion: 1, kind: "explanation", exampleId: "${example.id}", body: string, provenance: string. Preserve the current bookmark.\n\nContext: ${doc.id} — ${nameOf(doc.id, nodes, indexes)}\n\n${example.code}${supporting}\n\nRegistered selection history: [${history.join(", ")}].`;
+    async function copyPrompt() {
+        try {
+            await navigator.clipboard.writeText(prompt);
+            setNotice("Request copied. Paste it into the tutorial chat.");
+        } catch {
+            setNotice("Clipboard not available. Select and copy the request below.");
+        }
+    }
+    return (
+        <Box sx={{ mb: 2.5 }}>
+            <BookmarkHeading
+                id={example.id}
+                title={`${example.id.split(".E").at(-1)?.replace(/^/, "E")} — ${example.title}`}
+                level="Example"
+                extra={
+                    <Button
+                        size="small"
+                        variant="outlined"
+                        onClick={() => {
+                            mark(example.id, true);
+                            setOpen(true);
+                        }}
+                    >
+                        Explain
+                    </Button>
+                }
+            />
+            <CodePanel example={example} />
+            <Dialog
+                open={open}
+                onClose={() => setOpen(false)}
+                maxWidth="md"
+                fullWidth
+                scroll="paper"
+            >
+                <DialogTitle>
+                    {example.title}
+                    <Typography variant="caption" display="block">
+                        {example.id}
+                    </Typography>
+                </DialogTitle>
+                <DialogContent dividers>
+                    <CodePanel example={example} />
+                    <Typography variant="h6" sx={{ mt: 2 }}>
+                        {cached ? "Imported explanation" : "Stored explanation (starter)"}
+                    </Typography>
+                    <Typography sx={{ whiteSpace: "pre-wrap" }}>
+                        {cached?.body ?? example.explanation ?? "No detailed explanation saved."}
+                    </Typography>
+                    {cached && <Typography variant="caption">{cached.provenance}</Typography>}
+                    <Typography sx={{ mt: 2 }} color="text.secondary">
+                        AI generation is not connected. For a deeper explanation, copy this request
+                        into ChatGPT and import the returned JSON document.
+                    </Typography>
+                    <pre className="request-text">{prompt}</pre>
+                    {notice && (
+                        <Typography role="status" color="primary">
+                            {notice}
+                        </Typography>
+                    )}
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={copyPrompt}>Copy AI request</Button>
+                    <Button onClick={() => setOpen(false)} variant="contained">
+                        Resume tutorial
+                    </Button>
+                </DialogActions>
+            </Dialog>
+        </Box>
+    );
+}
+export function RenderBlock({ block, doc }: { block: Block; doc: TutorialDocument }) {
+    switch (block.kind) {
+        case "heading":
+            return (
+                <Box>
+                    <BookmarkHeading id={block.id} title={block.title} level={block.level} />
+                    <Typography sx={{ whiteSpace: "pre-wrap", mb: 1 }}>{block.text}</Typography>
+                </Box>
+            );
+        case "example":
+            return <ExampleCard example={block} doc={doc} />;
+        case "text":
+            return <Typography sx={{ whiteSpace: "pre-wrap", my: 1 }}>{block.text}</Typography>;
+        case "diagram":
+            return (
+                <Box component="pre" className="diagram">
+                    {block.text}
+                </Box>
+            );
+        case "table":
+            return (
+                <TableContainer component={Paper} variant="outlined" sx={{ my: 2 }}>
+                    <Table size="small">
+                        <TableHead>
+                            <TableRow>
+                                {block.columns.map((c, i) => (
+                                    <TableCell key={i}>{c}</TableCell>
+                                ))}
+                            </TableRow>
+                        </TableHead>
+                        <TableBody>
+                            {block.rows.map((row, i) => (
+                                <TableRow key={i}>
+                                    {row.map((c, j) => (
+                                        <TableCell key={j}>{c}</TableCell>
+                                    ))}
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </TableContainer>
+            );
+    }
+}
+export function ReferenceCard({
+    reference,
+    doc,
+    requestedId,
+}: {
+    reference: AdvancedReference;
+    doc: TutorialDocument;
+    requestedId: string;
+}) {
+    const targeted = reference.examples.some((e) => e.id === requestedId);
+    const [expanded, setExpanded] = useState(targeted);
+    return (
+        <Paper
+            variant="outlined"
+            sx={{
+                border: `${dimensions.referenceBorder}px solid #005FB8`,
+                borderRadius: 2,
+                p: 2,
+                my: 2,
+            }}
+            id={`node-${reference.id}`}
+        >
+            <Stack direction="row" gap={1} alignItems="start">
+                <Typography
+                    sx={{ flex: 1, color: "#005FB8", fontWeight: 700, textDecoration: "underline" }}
+                >
+                    {reference.id.split(".").at(-1)} — {reference.title}
+                </Typography>
+                <Button
+                    size="small"
+                    variant="outlined"
+                    onClick={() => setExpanded((v) => !v)}
+                    aria-expanded={expanded}
+                >
+                    {expanded ? "Collapse" : "Expand"}
+                </Button>
+            </Stack>
+            <Typography sx={{ whiteSpace: "pre-wrap", mt: 1 }}>{reference.overview}</Typography>
+            {expanded && (
+                <Box sx={{ mt: 2 }}>
+                    <Typography sx={{ whiteSpace: "pre-wrap", mb: 2 }}>
+                        {reference.details}
+                    </Typography>
+                    {reference.examples.map((e) => (
+                        <ExampleCard key={e.id} example={e} doc={doc} />
+                    ))}
+                    <Button fullWidth variant="outlined" onClick={() => setExpanded(false)}>
+                        Collapse reference
+                    </Button>
+                </Box>
+            )}
+        </Paper>
+    );
+}

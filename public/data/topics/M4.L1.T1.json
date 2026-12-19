@@ -1,0 +1,530 @@
+{
+    "schemaVersion": 1,
+    "id": "M4.L1.T1",
+    "version": 1,
+    "title": "Semantics",
+    "status": "draft",
+    "provenance": "Reconstructed starter topic from the established M4 reading headings, code-example labels and bookmark. Not a verbatim transcript or a validated complete tutorial. C# outputs are expected, not execution-tested.",
+    "introduction": "Struct copying and readonly members are related through the distinction between values, storage locations and managed aliases. This starter demonstrates the core semantics and traps.",
+    "blocks": [
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St1",
+            "title": "Struct copying",
+            "parent": "M4.L1.T1",
+            "level": "Subtopic",
+            "text": "A struct is a value type. An assignment normally copies its value, not a reference to its storage. A value can reside in a local, register, heap object field, array element, boxed object or other storage location. A value type is not synonymous with stack allocation."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St1.S1",
+            "title": "Value-copy semantics",
+            "parent": "M4.L1.T1.St1",
+            "level": "Section",
+            "text": "Assignment initializes the destination with the current value. After the assignment the two storage locations are independent. The compiler and JIT can optimize the physical copy without changing observable value semantics."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St1.E01",
+            "title": "Assignment and independent mutation",
+            "parent": "M4.L1.T1.St1.S1",
+            "code": "using System;\npublic struct Coordinate { public int X; public int Y; }\npublic static class Program\n{\n    public static void Main()\n    {\n        Coordinate original = new Coordinate { X = 10, Y = 20 };\n        Coordinate copy = original;\n        copy.X = 100;\n        Console.WriteLine(original.X);\n        Console.WriteLine(copy.X);\n    }\n}",
+            "language": "csharp",
+            "output": "10\n100",
+            "explanation": "Each Coordinate has separate storage after assignment. Mutating the X field of copy does not mutate original. The JIT may hold scalar fields in registers or eliminate a redundant copy.",
+            "isFragment": false
+        },
+        {
+            "kind": "diagram",
+            "text": "original: [X: 10 | Y: 20]  ── value copy ──▶  copy: [X: 10 | Y: 20]\n                                                       X ← 100\noriginal: [X: 10 | Y: 20]                       copy: [X: 100 | Y: 20]"
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St1.S2",
+            "title": "Shallow copying and reference fields",
+            "parent": "M4.L1.T1.St1",
+            "level": "Section",
+            "text": "Copying a struct copies the values of its fields. A reference field is itself a value containing an object reference. Both copies may therefore refer to the same mutable object; independent struct storage does not imply independent object graphs."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St1.E02",
+            "title": "Struct containing a reference type",
+            "parent": "M4.L1.T1.St1.S2",
+            "code": "using System;\npublic sealed class Metadata { public string Title = \"Original\"; }\npublic struct Document { public int Version; public Metadata Metadata; }\npublic static class Program\n{\n    public static void Main()\n    {\n        Document original = new Document { Version = 1, Metadata = new Metadata() };\n        Document copy = original;\n        copy.Version = 2;\n        copy.Metadata.Title = \"Updated\";\n        Console.WriteLine(original.Version);\n        Console.WriteLine(copy.Version);\n        Console.WriteLine(original.Metadata.Title);\n        Console.WriteLine(copy.Metadata.Title);\n        Console.WriteLine(ReferenceEquals(original.Metadata, copy.Metadata));\n        copy.Metadata = new Metadata { Title = \"New\" };\n        Console.WriteLine(original.Metadata.Title);\n    }\n}",
+            "language": "csharp",
+            "output": "1\n2\nUpdated\nUpdated\nTrue\nUpdated",
+            "explanation": "Version is copied independently. Metadata initially points to the same object. Reassigning the reference field in copy changes only that field. A deep copy must explicitly copy mutable referenced objects.",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St1.S3",
+            "title": "Parameter passing and return semantics",
+            "parent": "M4.L1.T1.St1",
+            "level": "Section",
+            "text": "Ordinary value parameters are initialized from the argument value. ref aliases a writable variable, out aliases a variable with definite-assignment rules, and in provides a readonly reference. Returning by value produces a value; returning by reference exposes an eligible storage location and requires ref-safety analysis."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St1.E03",
+            "title": "By-value versus by-reference parameters",
+            "parent": "M4.L1.T1.St1.S3",
+            "code": "using System;\npublic struct Counter { public int Value; }\npublic static class Program\n{\n    private static void ByValue(Counter value) { value.Value++; }\n    private static void ByRef(ref Counter value) { value.Value++; }\n    private static Counter Incremented(Counter value) { value.Value++; return value; }\n    private static void Set(out Counter value) { value = new Counter { Value = 50 }; }\n    public static void Main()\n    {\n        Counter counter = new Counter { Value = 10 };\n        ByValue(counter); Console.WriteLine(counter.Value);\n        ByRef(ref counter); Console.WriteLine(counter.Value);\n        Counter result = Incremented(counter); Console.WriteLine(result.Value);\n        Console.WriteLine(counter.Value);\n        Set(out counter); Console.WriteLine(counter.Value);\n    }\n}",
+            "language": "csharp",
+            "output": "10\n11\n12\n11\n50",
+            "explanation": "ByValue changes its own parameter. ByRef writes the caller variable. Incremented returns a new value and does not replace the caller variable. Set must definitely assign the out parameter before returning normally.",
+            "isFragment": false
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St1.E04",
+            "title": "Ref local and ref return",
+            "parent": "M4.L1.T1.St1.S3",
+            "code": "using System;\npublic struct Counter { public int Value; }\npublic static class Program\n{\n    private static ref Counter GetCounter(Counter[] counters)\n    {\n        return ref counters[0];\n    }\n    public static void Main()\n    {\n        Counter[] counters = new Counter[1];\n        Counter copy = GetCounter(counters);\n        copy.Value = 100;\n        Console.WriteLine(counters[0].Value);\n        ref Counter alias = ref GetCounter(counters);\n        alias.Value = 200;\n        Console.WriteLine(counters[0].Value);\n    }\n}",
+            "language": "csharp",
+            "output": "0\n200",
+            "explanation": "The ref return declaration and return ref establish a managed reference to an array element. The ordinary assignment reads that location by value. ref Counter alias = ref ... instead preserves the alias, so a write updates the array. The GC tracks managed interior references; an ordinary managed byref does not require pinning.",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St1.S4",
+            "title": "Storage locations and temporary values",
+            "parent": "M4.L1.T1.St1",
+            "level": "Section",
+            "text": "A field on a writable variable identifies storage. An ordinary property getter returns a value, not its backing variable; a ref-returning property can expose actual storage. C# distinguishes a variable from a value expression, which affects assignment and mutable struct receiver semantics."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St1.E05",
+            "title": "Mutation of fields versus properties",
+            "parent": "M4.L1.T1.St1.S4",
+            "code": "using System;\npublic struct Counter\n{\n    public int Value;\n    public void Increment() { Value++; }\n}\npublic sealed class Container\n{\n    public Counter Field;\n    public Counter Property { get; set; }\n    private Counter _counter;\n    public ref Counter RefProperty\n    {\n        get { return ref _counter; }\n    }\n}\npublic static class Program\n{\n    public static void Main()\n    {\n        Container container = new Container();\n        container.Field.Increment();\n        Console.WriteLine(container.Field.Value); // 1\n        container.Property.Increment();\n        Console.WriteLine(container.Property.Value); // 0\n        Counter counter = container.Property;\n        counter.Increment();\n        container.Property = counter;\n        Console.WriteLine(container.Property.Value); // 1\n        container.RefProperty.Increment();\n        Console.WriteLine(container.RefProperty.Value); // 1\n    }\n}",
+            "language": "csharp",
+            "output": "1\n0\n1\n1",
+            "explanation": "The three members refer to different storage locations. Field.Increment uses the address of Field. Property.Increment mutates a temporary copy. The explicit local and setter implement read-modify-write. RefProperty returns a writable managed reference to _counter. Neither ordinary value copying nor ref returns inherently allocate.",
+            "isFragment": false
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St1.E05.B",
+            "title": "Invalid property field assignment",
+            "parent": "M4.L1.T1.St1.S4",
+            "code": "container.Property.Value = 100;",
+            "language": "csharp",
+            "output": "Compiler error CS1612 (not executable).",
+            "explanation": "This fragment belongs inside Main from E05. Property returns Counter by value. Its result is not a writable variable, so assigning Value is rejected. Compare container.Field.Value = 100; and container.RefProperty.Value = 100;, which target writable storage. To update Property, read it into a local, change that local, and explicitly invoke the setter. The compiler cannot assume that an arbitrary getter and setter correspond to one field or that write-back is desirable. Read-modify-write is not atomic. The analogous mutation through a class-valued property can work because the returned object reference identifies a shared object. The distinction is semantic, not a claim that temporary values necessarily allocate on the heap.",
+            "isFragment": true
+        },
+        {
+            "kind": "diagram",
+            "text": "Container instance\n  Field:                       [Counter.Value]\n  <Property>k__BackingField:   [Counter.Value] ── getter returns value ──▶ temporary\n  _counter:                    [Counter.Value] ◀── ref getter returns managed byref"
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St1.S5",
+            "title": "Runtime copying and boxing",
+            "parent": "M4.L1.T1.St1",
+            "level": "Section",
+            "text": "CIL (Common Intermediate Language) may represent copying with load/store instructions, ldobj, stobj or cpobj. JIT (Just-in-Time) compilation can eliminate copies when observable behavior is preserved. Boxing a non-null ordinary value type produces an object containing a copy, and unboxing to a value ordinarily produces another value copy. Boxing nullable value types has special null/underlying-value behavior."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St1.E06",
+            "title": "Boxing and independent state",
+            "parent": "M4.L1.T1.St1.S5",
+            "code": "using System;\npublic struct Counter { public int Value; }\npublic static class Program\n{\n    public static void Main()\n    {\n        Counter counter = new Counter { Value = 10 };\n        object boxed = counter;\n        counter.Value = 20;\n        Console.WriteLine(counter.Value);\n        Console.WriteLine(((Counter)boxed).Value);\n        Counter unboxed = (Counter)boxed;\n        unboxed.Value = 30;\n        Console.WriteLine(unboxed.Value);\n        Console.WriteLine(((Counter)boxed).Value);\n    }\n}",
+            "language": "csharp",
+            "output": "20\n10\n30\n10",
+            "explanation": "The box contains the original value, independent of counter and the later unboxed copy. unbox.any typically obtains a value; the unbox instruction can produce an interior managed reference. Do not infer the exact optimized machine code from conceptual CIL.",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St1.S6",
+            "title": "Construction and default initialization",
+            "parent": "M4.L1.T1.St1",
+            "level": "Section",
+            "text": "An explicit parameterless struct constructor is supported in modern C#. new S() can call it; default(S) and zero-initialized array elements do not. A struct must be designed to tolerate its default value or detect invalid defaults."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St1.E07",
+            "title": "Constructor versus default value",
+            "parent": "M4.L1.T1.St1.S6",
+            "code": "using System;\npublic struct Configuration\n{\n    public int Timeout;\n    public Configuration() { Timeout = 30; }\n}\npublic static class Program\n{\n    public static void Main()\n    {\n        Configuration configured = new Configuration();\n        Configuration empty = default;\n        Configuration[] array = new Configuration[1];\n        Configuration copy = configured;\n        Console.WriteLine(configured.Timeout);\n        Console.WriteLine(empty.Timeout);\n        Console.WriteLine(array[0].Timeout);\n        Console.WriteLine(copy.Timeout);\n    }\n}",
+            "language": "csharp",
+            "output": "30\n0\n0\n30",
+            "explanation": "The explicit constructor initializes Timeout only when invoked. default and a new array use zero initialization. Assignment does not rerun constructors.",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St2",
+            "title": "Readonly members",
+            "parent": "M4.L1.T1",
+            "level": "Subtopic",
+            "text": "Readonly constraints apply to storage, receivers or fields, depending on the declaration. They do not by themselves guarantee deep immutability or thread safety."
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St2.S1",
+            "title": "Readonly fields",
+            "parent": "M4.L1.T1.St2",
+            "level": "Section",
+            "text": "A readonly instance field can be assigned in its declaring type constructor or field initializer, subject to language rules. It cannot subsequently be assigned directly. Other fields of the struct may remain mutable; replacing a writable variable containing the whole struct remains legal."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St2.E08",
+            "title": "Combining readonly and mutable fields",
+            "parent": "M4.L1.T1.St2.S1",
+            "code": "using System;\npublic struct AccountBalance\n{\n    public readonly int AccountId;\n    public decimal Balance;\n    public AccountBalance(int accountId, decimal balance) { AccountId = accountId; Balance = balance; }\n}\npublic static class Program\n{\n    public static void Main()\n    {\n        AccountBalance account = new AccountBalance(101, 100m);\n        account.Balance += 50m;\n        Console.WriteLine(account.AccountId);\n        Console.WriteLine(account.Balance);\n    }\n}",
+            "language": "csharp",
+            "output": "101\n150",
+            "explanation": "Readonly protects AccountId from direct reassignment outside allowed contexts. Balance can still mutate.",
+            "isFragment": false
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St2.E08.B",
+            "title": "Invalid readonly field assignment",
+            "parent": "M4.L1.T1.St2.S1",
+            "code": "account.AccountId = 200;",
+            "language": "csharp",
+            "output": "Compiler error CS0191.",
+            "explanation": "This fragment belongs inside Main from E08. The readonly field is not assignable here.",
+            "isFragment": true
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St2.E08.C",
+            "title": "Replacing the whole struct",
+            "parent": "M4.L1.T1.St2.S1",
+            "code": "account = new AccountBalance(200, 500m);\nConsole.WriteLine(account.AccountId);",
+            "language": "csharp",
+            "output": "200",
+            "explanation": "This fragment belongs inside Main from E08. Assignment replaces the entire value in the writable variable; it does not directly assign an existing readonly field.",
+            "isFragment": true
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St2.S2",
+            "title": "Readonly instance members",
+            "parent": "M4.L1.T1.St2",
+            "level": "Section",
+            "text": "A readonly struct instance member promises not to modify the receiver storage through this. A mutable struct can mix readonly methods and getters with mutable operations. Calling a non-readonly member on a readonly receiver may require a defensive copy. Auto-implemented getters have compiler-specific readonly treatment defined by the language."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St2.E09",
+            "title": "Readonly methods and property accessors",
+            "parent": "M4.L1.T1.St2.S2",
+            "code": "using System;\npublic struct Counter\n{\n    private int _value;\n    public int Value { readonly get => _value; set => _value = value; }\n    public readonly int GetValue() => _value;\n    public void Increment() { _value++; }\n    public override readonly string ToString() => $\"Counter: {_value}\";\n}\npublic static class Program\n{\n    public static void Main()\n    {\n        Counter counter = new Counter { Value = 10 };\n        Console.WriteLine(counter.GetValue());\n        counter.Increment(); Console.WriteLine(counter.Value);\n        counter.Value = 20; Console.WriteLine(counter);\n    }\n}",
+            "language": "csharp",
+            "output": "10\n11\nCounter: 20",
+            "explanation": "The readonly getter and methods do not modify the receiver. The setter and Increment are mutable members. A readonly method calling a non-readonly member can introduce a defensive copy.",
+            "isFragment": false
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St2.E09.B",
+            "title": "Invalid readonly member",
+            "parent": "M4.L1.T1.St2.S2",
+            "code": "public readonly void Reset() { _value = 0; }",
+            "language": "csharp",
+            "output": "Compiler error: readonly receiver cannot be modified.",
+            "explanation": "Add this fragment to Counter in E09. The assignment attempts to change a field of a readonly this receiver.",
+            "isFragment": true
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St2.S3",
+            "title": "Readonly structs",
+            "parent": "M4.L1.T1.St2",
+            "level": "Section",
+            "text": "A readonly struct declares its instance state readonly. It can expose value-oriented operations that return new values. A readonly struct may still contain references to mutable objects."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St2.E10",
+            "title": "Immutable value-oriented operations",
+            "parent": "M4.L1.T1.St2.S3",
+            "code": "using System;\npublic readonly struct Coordinate\n{\n    public int X { get; }\n    public int Y { get; }\n    public Coordinate(int x, int y) { X = x; Y = y; }\n    public Coordinate Translate(int dx, int dy) => new Coordinate(X + dx, Y + dy);\n    public override string ToString() => $\"({X},{Y})\";\n}\npublic static class Program\n{\n    public static void Main()\n    {\n        Coordinate original = new Coordinate(10, 20);\n        Coordinate result = original.Translate(5, 10);\n        Console.WriteLine(original);\n        Console.WriteLine(result);\n        original = result;\n        Console.WriteLine(original);\n    }\n}",
+            "language": "csharp",
+            "output": "(10,20)\n(15,30)\n(15,30)",
+            "explanation": "Translate creates a new value. Readonly does not prevent replacing the original local variable with another value.",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St2.S4",
+            "title": "Shallow and deep immutability",
+            "parent": "M4.L1.T1.St2",
+            "level": "Section",
+            "text": "Readonly constrains changes to the struct fields, not arbitrary objects reachable through those fields. A readonly array reference does not make the array elements readonly. Immutable collections or defensive copying may be necessary."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St2.E11",
+            "title": "Readonly struct containing mutable data",
+            "parent": "M4.L1.T1.St2.S4",
+            "code": "using System;\npublic readonly struct Buffer\n{\n    private readonly int[] _data;\n    public Buffer(int[] data) { _data = data; }\n    public void SetValue(int value) { _data[0] = value; }\n    public int GetValue() => _data[0];\n}\npublic static class Program\n{\n    public static void Main()\n    {\n        int[] data = new int[1];\n        Buffer original = new Buffer(data);\n        Buffer copy = original;\n        copy.SetValue(100);\n        Console.WriteLine(original.GetValue());\n        Console.WriteLine(copy.GetValue());\n        Console.WriteLine(data[0]);\n    }\n}",
+            "language": "csharp",
+            "output": "100\n100\n100",
+            "explanation": "SetValue mutates the shared array, not the readonly reference field. A default Buffer would have a null array, another invariant to consider.",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St2.S5",
+            "title": "Readonly references and defensive copies",
+            "parent": "M4.L1.T1.St2",
+            "level": "Section",
+            "text": "A readonly alias restricts writes through that alias, not other aliases. A defensive copy protects readonly receiver storage when a mutable instance member needs a writable receiver. The performance topic examines compiler lowering and JIT optimization in detail."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St2.E12",
+            "title": "Readonly alias is not an immutable snapshot",
+            "parent": "M4.L1.T1.St2.S5",
+            "code": "using System;\npublic struct Counter { public int Value; }\npublic static class Program\n{\n    public static void Main()\n    {\n        Counter counter = new Counter { Value = 10 };\n        ref readonly Counter view = ref counter;\n        Console.WriteLine(view.Value);\n        counter.Value = 20;\n        Console.WriteLine(view.Value);\n    }\n}",
+            "language": "csharp",
+            "output": "10\n20",
+            "explanation": "The readonly reference observes the same variable, so a permitted mutation through another alias is visible. Readonly is not a synchronization primitive.",
+            "isFragment": false
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St2.E13",
+            "title": "Calling a mutable member through an in parameter",
+            "parent": "M4.L1.T1.St2.S5",
+            "code": "using System;\npublic struct Counter { public int Value; public void Increment() { Value++; } }\npublic static class Program\n{\n    private static void Observe(in Counter counter)\n    {\n        counter.Increment();\n        Console.WriteLine(counter.Value);\n    }\n    public static void Main()\n    {\n        Counter counter = new Counter { Value = 10 };\n        Observe(in counter);\n        Console.WriteLine(counter.Value);\n    }\n}",
+            "language": "csharp",
+            "output": "10\n10",
+            "explanation": "Increment requires a mutable receiver. The compiler supplies a copy when necessary. The write affects the temporary, not the readonly parameter storage. The JIT may remove unobservable work.",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L1.T1.St2.S6",
+            "title": "Enterprise design considerations",
+            "parent": "M4.L1.T1.St2",
+            "level": "Section",
+            "text": "Use value types for small cohesive values, especially when value semantics and immutability match the domain. Avoid assuming structs are always faster; measure copying, boxing, layout and allocation patterns. Model invalid defaults explicitly. Do not expose ref-returning APIs without considering validation, lifetime and concurrency."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L1.T1.St2.E14",
+            "title": "Validated domain value",
+            "parent": "M4.L1.T1.St2.S6",
+            "code": "using System;\npublic readonly struct CustomerId\n{\n    private readonly int _value;\n    public bool IsValid => _value > 0;\n    public int Value => IsValid ? _value : throw new InvalidOperationException(\"Invalid customer ID\");\n    public CustomerId(int value)\n    {\n        if (value <= 0) throw new ArgumentOutOfRangeException(nameof(value));\n        _value = value;\n    }\n}\npublic static class Program\n{\n    public static void Main()\n    {\n        CustomerId id = new CustomerId(101);\n        Console.WriteLine(id.IsValid);\n        Console.WriteLine(id.Value);\n        CustomerId empty = default;\n        Console.WriteLine(empty.IsValid);\n        try { Console.WriteLine(empty.Value); }\n        catch (InvalidOperationException e) { Console.WriteLine(e.Message); }\n    }\n}",
+            "language": "csharp",
+            "output": "True\n101\nFalse\nInvalid customer ID",
+            "explanation": "Even with constructor validation, default(CustomerId) can exist. An explicit validity contract prevents accidental reliance on the constructor always running. A production domain value may also implement equality, formatting and serialization contracts.",
+            "isFragment": false
+        }
+    ],
+    "references": [
+        {
+            "id": "M4.L1.T1.AR01",
+            "title": "Implicit this and managed references",
+            "overview": "Mutable value-type instance members receive access to receiver storage. Calls on variables differ from calls on temporary values. A managed reference can alias an interior field. The GC tracks relevant interior references. The exact optimized machine instructions are runtime-dependent.",
+            "details": "Conceptually a mutating instance method uses a receiver akin to ref Counter. Representative CIL uses address-loading instructions such as ldloca or ldflda for writable storage; an ordinary by-value property may be stored into a temporary before taking its address. A ref-returning getter returns Counter&. CIL is illustrative rather than disassembled from a compiled build.",
+            "examples": [
+                {
+                    "kind": "example",
+                    "id": "M4.L1.T1.St1.E17.A",
+                    "title": "Mutable instance receiver",
+                    "parent": "M4.L1.T1.AR01",
+                    "code": "public struct Counter { public int Value; public void Increment() { Value++; } }",
+                    "language": "csharp",
+                    "output": "Declaration only.",
+                    "explanation": "Increment writes the receiver field.",
+                    "isFragment": true
+                },
+                {
+                    "kind": "example",
+                    "id": "M4.L1.T1.St1.E17.B",
+                    "title": "Conceptual receiver lowering",
+                    "parent": "M4.L1.T1.AR01",
+                    "code": "public static void Increment(ref Counter receiver) { receiver.Value++; }",
+                    "language": "csharp",
+                    "output": "Conceptual equivalent; not actual compiler-generated C#.",
+                    "explanation": "The reference models access to receiver storage.",
+                    "isFragment": true
+                },
+                {
+                    "kind": "example",
+                    "id": "M4.L1.T1.St1.E17.C",
+                    "title": "Representative CIL receiver invocation",
+                    "parent": "M4.L1.T1.AR01",
+                    "code": "ldloca.s counter\ncall instance void Counter::Increment()",
+                    "language": "cil",
+                    "output": "Illustrative CIL.",
+                    "explanation": "ldloca loads the address of a local, not its copied value.",
+                    "isFragment": true
+                }
+            ]
+        },
+        {
+            "id": "M4.L1.T1.AR02",
+            "title": "Interface dispatch, boxing and constrained generics",
+            "overview": "Interface dispatch on a value type may require boxing. Generic constrained dispatch can often avoid boxing. The distinction affects both performance and mutation semantics. Runtime implementation and method overrides matter. Always measure actual allocation behavior.",
+            "details": "constrained. provides the runtime with the generic receiver type and can allow dispatch directly on value-type storage. A value type assigned to an interface variable normally boxes; mutation through that interface changes the box rather than the original struct. Generic methods passed by value still copy their argument even when avoiding boxing.",
+            "examples": [
+                {
+                    "kind": "example",
+                    "id": "M4.L1.T1.St1.E15",
+                    "title": "Interface dispatch versus generic dispatch",
+                    "parent": "M4.L1.T1.AR02",
+                    "code": "using System;\npublic interface ICounter { int Value { get; } void Increment(); }\npublic struct Counter : ICounter\n{\n    public int Value { get; private set; }\n    public void Increment() { Value++; }\n}\npublic static class Program\n{\n    private static void IncrementGeneric<T>(ref T value) where T : struct, ICounter => value.Increment();\n    public static void Main()\n    {\n        Counter counter = new Counter();\n        ICounter boxed = counter;\n        boxed.Increment(); Console.WriteLine(boxed.Value);\n        Console.WriteLine(counter.Value);\n        IncrementGeneric(ref counter); Console.WriteLine(counter.Value);\n    }\n}",
+                    "language": "csharp",
+                    "output": "1\n0\n1",
+                    "explanation": "The interface assignment boxes, whereas the ref constrained generic preserves original storage.",
+                    "isFragment": false
+                },
+                {
+                    "kind": "example",
+                    "id": "M4.L1.T1.St1.E15.B",
+                    "title": "Constrained generic CIL",
+                    "parent": "M4.L1.T1.AR02",
+                    "code": "ldarg.0\nconstrained. !!T\ncallvirt instance void ICounter::Increment()\nret",
+                    "language": "cil",
+                    "output": "Representative CIL.",
+                    "explanation": "The constrained prefix enables appropriate dispatch depending on T.",
+                    "isFragment": true
+                }
+            ]
+        },
+        {
+            "id": "M4.L1.T1.AR03",
+            "title": "Readonly metadata",
+            "overview": "Readonly field metadata differs from readonly receiver annotations. CIL has an initonly field flag. Compiler-produced readonly declarations may use IsReadOnlyAttribute. Readonly metadata is not a guarantee of deep immutability. Inspect the relevant compiler output rather than assuming all encodings coincide.",
+            "details": "The CLI field flag initonly is distinct from language-level constraints on instance members. Modern C# uses metadata attributes and signatures for readonly value-type features. Tooling and version details may differ; the examples are conceptual.",
+            "examples": [
+                {
+                    "kind": "example",
+                    "id": "M4.L1.T1.St2.E18",
+                    "title": "Readonly field metadata",
+                    "parent": "M4.L1.T1.AR03",
+                    "code": ".field public initonly int32 AccountId",
+                    "language": "cil",
+                    "output": "Illustrative CIL.",
+                    "explanation": "initonly expresses field assignment restrictions, not object-graph immutability.",
+                    "isFragment": true
+                }
+            ]
+        },
+        {
+            "id": "M4.L1.T1.AR04",
+            "title": "Closures and async state",
+            "overview": "Captured locals can be lifted into generated storage. Capturing a struct variable differs from capturing a copy. Async state machines may preserve values across suspension. Ref safety restricts managed aliases across unsafe lifetimes. A closure may allocate depending on compiler and JIT behavior.",
+            "details": "A lambda that accesses a captured variable normally shares that variable across invocations. The compiler can lift it to a display-class field. A later assignment to a different local obtains a separate value. Managed references and ref-like values have special lifetime and suspension restrictions.",
+            "examples": [
+                {
+                    "kind": "example",
+                    "id": "M4.L1.T1.St1.E16",
+                    "title": "Capturing a struct variable",
+                    "parent": "M4.L1.T1.AR04",
+                    "code": "using System;\npublic struct Counter { public int Value; public void Increment() { Value++; } }\npublic static class Program\n{\n    public static void Main()\n    {\n        Counter counter = new Counter();\n        Action increment = () => counter.Increment();\n        increment(); increment();\n        Counter copy = counter;\n        copy.Increment();\n        Console.WriteLine(counter.Value);\n        Console.WriteLine(copy.Value);\n        Console.WriteLine(counter.Value);\n    }\n}",
+                    "language": "csharp",
+                    "output": "2\n3\n2",
+                    "explanation": "The lambda accesses the captured variable. The later ordinary local is a copy.",
+                    "isFragment": false
+                }
+            ]
+        },
+        {
+            "id": "M4.L1.T1.AR05",
+            "title": "Concurrency and composite values",
+            "overview": "Readonly does not imply atomic publication. A struct can have multiple machine-word fields. Unsynchronized concurrent accesses can observe inconsistent composite values. Atomicity depends on representation and supported synchronization primitives. Publish values with an appropriate lock or immutable reference strategy.",
+            "details": "Even a readonly struct can be replaced as a whole. A concurrent read of an ordinary variable storing a multi-field struct is not guaranteed to see a consistent old or new composite value. Use synchronization appropriate to the domain; do not assume an arbitrary struct can use Volatile or Interlocked overloads.",
+            "examples": [
+                {
+                    "kind": "example",
+                    "id": "M4.L1.T1.St2.E19",
+                    "title": "Composite readonly value",
+                    "parent": "M4.L1.T1.AR05",
+                    "code": "public readonly struct Range\n{\n    public long Start { get; }\n    public long End { get; }\n    public Range(long start, long end) { Start = start; End = end; }\n}",
+                    "language": "csharp",
+                    "output": "Declaration only.",
+                    "explanation": "Readonly fields constrain mutation within a value; they do not guarantee atomic assignment of Range.",
+                    "isFragment": true
+                }
+            ]
+        }
+    ],
+    "interview": {
+        "traps": [
+            "Value types do not necessarily live on the stack.",
+            "A property getter does not automatically write back mutable struct changes.",
+            "Readonly is not deep immutability or atomicity.",
+            "Avoid boxing claims without considering dispatch and parameter passing."
+        ],
+        "takeaway": "Explain the difference between a value, its storage, and a reference to storage. Then discuss aliasing, readonly receivers, defensive copies, boxing, default values and domain invariants.",
+        "questions": [
+            {
+                "id": "M4.L1.T1.Q01",
+                "question": "Why can container.Property.Increment() compile while container.Property.Value = 100 fails?",
+                "answer": "The call can use a temporary receiver. A field assignment requires a writable variable; the by-value property result is not one. Neither operation writes back automatically."
+            },
+            {
+                "id": "M4.L1.T1.Q02",
+                "question": "Does readonly struct guarantee deep immutability?",
+                "answer": "No. Reference fields can still point to mutable objects. Readonly constrains receiver and field mutation, not the entire reachable object graph."
+            },
+            {
+                "id": "M4.L1.T1.Q03",
+                "question": "How do generic constraints help avoid boxing?",
+                "answer": "A constrained interface call can dispatch on value-type storage without boxing when the implementation permits. Parameter passing still determines whether the caller’s original storage is mutated."
+            },
+            {
+                "id": "M4.L1.T1.Q04",
+                "question": "Can default(T) bypass a parameterless struct constructor?",
+                "answer": "Yes. default and zero-initialized array elements do not invoke the explicit parameterless struct constructor."
+            },
+            {
+                "id": "M4.L1.T1.Q05",
+                "question": "Does ref readonly create an immutable snapshot?",
+                "answer": "No. It is a restricted alias; another writable alias may change the observed storage."
+            }
+        ],
+        "quiz": [
+            {
+                "id": "M4.L1.T1.F01",
+                "question": "Which expression accesses writable Counter storage?",
+                "options": [
+                    "An ordinary property returning Counter",
+                    "A ref-returning property returning ref Counter",
+                    "A temporary value returned by value"
+                ],
+                "correctIndex": 1,
+                "rationale": "A writable ref return identifies a variable. An ordinary getter returns a value."
+            },
+            {
+                "id": "M4.L1.T1.F02",
+                "question": "What does default(Configuration) do when Configuration has an explicit parameterless constructor setting Timeout = 30?",
+                "options": [
+                    "Calls the constructor",
+                    "Produces zero-initialized fields",
+                    "Throws an exception"
+                ],
+                "correctIndex": 1,
+                "rationale": "Default initialization does not invoke the explicit parameterless constructor."
+            },
+            {
+                "id": "M4.L1.T1.F03",
+                "question": "A copied struct contains a reference to a mutable array. What happens when the copy updates an array element?",
+                "options": [
+                    "The original necessarily has a separate array",
+                    "The array cannot be modified",
+                    "Both structs may observe the mutation"
+                ],
+                "correctIndex": 2,
+                "rationale": "The struct assignment copies the reference value, not the array itself."
+            }
+        ]
+    }
+}

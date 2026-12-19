@@ -1,0 +1,6119 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "kind": "Module",
+      "id": "M1",
+      "parent": null,
+      "title": ".NET Fundamentals"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L1",
+      "parent": "M1",
+      "title": "The .NET ecosystem"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L1.T1",
+      "parent": "M1.L1",
+      "title": "Platform fundamentals"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L1.T1.St1",
+      "parent": "M1.L1.T1",
+      "title": "What is .NET?"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L1.T1.St2",
+      "parent": "M1.L1.T1",
+      "title": ".NET platform components"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L1.T1.St3",
+      "parent": "M1.L1.T1",
+      "title": "Supported programming languages"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L1.T2",
+      "parent": "M1.L1",
+      "title": "Application ecosystem"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L1.T2.St1",
+      "parent": "M1.L1.T2",
+      "title": "Application frameworks"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L1.T2.St2",
+      "parent": "M1.L1.T2",
+      "title": "Cross-platform architecture"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L1.T2.St3",
+      "parent": "M1.L1.T2",
+      "title": ".NET implementations"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L2",
+      "parent": "M1",
+      "title": ".NET Framework vs. .NET Core vs. modern .NET"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L2.T1",
+      "parent": "M1.L2",
+      "title": "Platform evolution"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L2.T1.St1",
+      "parent": "M1.L2.T1",
+      "title": ".NET Framework"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L2.T1.St2",
+      "parent": "M1.L2.T1",
+      "title": ".NET Core"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L2.T1.St3",
+      "parent": "M1.L2.T1",
+      "title": "Modern .NET"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L2.T2",
+      "parent": "M1.L2",
+      "title": "Compatibility and support"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L2.T2.St1",
+      "parent": "M1.L2.T2",
+      "title": "Platform compatibility"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L2.T2.St2",
+      "parent": "M1.L2.T2",
+      "title": "LTS vs. STS"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L3",
+      "parent": "M1",
+      "title": "Common Language Runtime (CLR)"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L3.T1",
+      "parent": "M1.L3",
+      "title": "Runtime fundamentals"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L3.T1.St1",
+      "parent": "M1.L3.T1",
+      "title": "What is CLR?"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L3.T1.St2",
+      "parent": "M1.L3.T1",
+      "title": "CLR responsibilities"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L3.T1.St3",
+      "parent": "M1.L3.T1",
+      "title": "CoreCLR vs. Mono"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L3.T2",
+      "parent": "M1.L3",
+      "title": "Execution pipeline"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L3.T2.St1",
+      "parent": "M1.L3.T2",
+      "title": "Assembly loading"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L3.T2.St2",
+      "parent": "M1.L3.T2",
+      "title": "Type loading"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L3.T2.St3",
+      "parent": "M1.L3.T2",
+      "title": "JIT compilation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L3.T3",
+      "parent": "M1.L3",
+      "title": "Runtime services"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L3.T3.St1",
+      "parent": "M1.L3.T3",
+      "title": "Garbage collection"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L3.T3.St2",
+      "parent": "M1.L3.T3",
+      "title": "Exception management"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L3.T3.St3",
+      "parent": "M1.L3.T3",
+      "title": "Thread management"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L4",
+      "parent": "M1",
+      "title": "Common Type System (CTS)"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L4.T1",
+      "parent": "M1.L4",
+      "title": "Type fundamentals"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L4.T1.St1",
+      "parent": "M1.L4.T1",
+      "title": "What is CTS?"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L4.T1.St2",
+      "parent": "M1.L4.T1",
+      "title": "Value and reference types"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L4.T2",
+      "parent": "M1.L4",
+      "title": "Runtime semantics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L4.T2.St1",
+      "parent": "M1.L4.T2",
+      "title": "Type identity"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L4.T2.St2",
+      "parent": "M1.L4.T2",
+      "title": "Type compatibility"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L5",
+      "parent": "M1",
+      "title": "Common Language Specification (CLS)"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L5.T1",
+      "parent": "M1.L5",
+      "title": "Interoperability"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L5.T1.St1",
+      "parent": "M1.L5.T1",
+      "title": "CLS rules"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L5.T1.St2",
+      "parent": "M1.L5.T1",
+      "title": "Public API compliance"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L5.T2",
+      "parent": "M1.L5",
+      "title": "Design"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L5.T2.St1",
+      "parent": "M1.L5.T2",
+      "title": "Non-CLS types"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L5.T2.St2",
+      "parent": "M1.L5.T2",
+      "title": "Compliance attributes"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L6",
+      "parent": "M1",
+      "title": "Base Class Library (BCL)"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L6.T1",
+      "parent": "M1.L6",
+      "title": "Library architecture"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L6.T1.St1",
+      "parent": "M1.L6.T1",
+      "title": "Core APIs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L6.T1.St2",
+      "parent": "M1.L6.T1",
+      "title": "Collections and I/O"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L6.T2",
+      "parent": "M1.L6",
+      "title": "Compatibility"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L6.T2.St1",
+      "parent": "M1.L6.T2",
+      "title": "Platform APIs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L6.T2.St2",
+      "parent": "M1.L6.T2",
+      "title": "Library contracts"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L7",
+      "parent": "M1",
+      "title": "Compilation and execution pipeline"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L7.T1",
+      "parent": "M1.L7",
+      "title": "Compilation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L7.T1.St1",
+      "parent": "M1.L7.T1",
+      "title": "Source to IL"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L7.T1.St2",
+      "parent": "M1.L7.T1",
+      "title": "Metadata and assemblies"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L7.T2",
+      "parent": "M1.L7",
+      "title": "Execution"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L7.T2.St1",
+      "parent": "M1.L7.T2",
+      "title": "Loading and verification"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L7.T2.St2",
+      "parent": "M1.L7.T2",
+      "title": "Native code generation"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L8",
+      "parent": "M1",
+      "title": "Managed vs. unmanaged code"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L8.T1",
+      "parent": "M1.L8",
+      "title": "Execution"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L8.T1.St1",
+      "parent": "M1.L8.T1",
+      "title": "Managed services"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L8.T1.St2",
+      "parent": "M1.L8.T1",
+      "title": "Native code"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L8.T2",
+      "parent": "M1.L8",
+      "title": "Interop"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L8.T2.St1",
+      "parent": "M1.L8.T2",
+      "title": "P/Invoke"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L8.T2.St2",
+      "parent": "M1.L8.T2",
+      "title": "Marshalling and ownership"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L9",
+      "parent": "M1",
+      "title": "Assemblies and metadata"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L9.T1",
+      "parent": "M1.L9",
+      "title": "Structure"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L9.T1.St1",
+      "parent": "M1.L9.T1",
+      "title": "Manifest"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L9.T1.St2",
+      "parent": "M1.L9.T1",
+      "title": "Metadata tables"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L9.T2",
+      "parent": "M1.L9",
+      "title": "Identity"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L9.T2.St1",
+      "parent": "M1.L9.T2",
+      "title": "Assembly references"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L9.T2.St2",
+      "parent": "M1.L9.T2",
+      "title": "Versioning"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L10",
+      "parent": "M1",
+      "title": "JIT vs. AOT"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L10.T1",
+      "parent": "M1.L10",
+      "title": "Compilation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L10.T1.St1",
+      "parent": "M1.L10.T1",
+      "title": "JIT compilation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L10.T1.St2",
+      "parent": "M1.L10.T1",
+      "title": "Ahead-of-time compilation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L10.T2",
+      "parent": "M1.L10",
+      "title": "Trade-offs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L10.T2.St1",
+      "parent": "M1.L10.T2",
+      "title": "Startup and throughput"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L10.T2.St2",
+      "parent": "M1.L10.T2",
+      "title": "Dynamic code restrictions"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L11",
+      "parent": "M1",
+      "title": "SDK, runtime and CLI"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L11.T1",
+      "parent": "M1.L11",
+      "title": "Toolchain"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L11.T1.St1",
+      "parent": "M1.L11.T1",
+      "title": "SDK vs. runtime"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L11.T1.St2",
+      "parent": "M1.L11.T1",
+      "title": "CLI commands"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L11.T2",
+      "parent": "M1.L11",
+      "title": "Deployment"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L11.T2.St1",
+      "parent": "M1.L11.T2",
+      "title": "Framework-dependent"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L11.T2.St2",
+      "parent": "M1.L11.T2",
+      "title": "Self-contained"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L12",
+      "parent": "M1",
+      "title": "Project structure and dependencies"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L12.T1",
+      "parent": "M1.L12",
+      "title": "Projects"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L12.T1.St1",
+      "parent": "M1.L12.T1",
+      "title": "SDK-style project files"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L12.T1.St2",
+      "parent": "M1.L12.T1",
+      "title": "Build properties"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L12.T2",
+      "parent": "M1.L12",
+      "title": "Dependencies"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L12.T2.St1",
+      "parent": "M1.L12.T2",
+      "title": "Project references"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L12.T2.St2",
+      "parent": "M1.L12.T2",
+      "title": "Package references"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L13",
+      "parent": "M1",
+      "title": "NuGet and package management"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L13.T1",
+      "parent": "M1.L13",
+      "title": "Packages"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L13.T1.St1",
+      "parent": "M1.L13.T1",
+      "title": "Restore and resolution"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L13.T1.St2",
+      "parent": "M1.L13.T1",
+      "title": "Transitive dependencies"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L13.T2",
+      "parent": "M1.L13",
+      "title": "Reliability"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L13.T2.St1",
+      "parent": "M1.L13.T2",
+      "title": "Lock files"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L13.T2.St2",
+      "parent": "M1.L13.T2",
+      "title": "Package security"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M1.L14",
+      "parent": "M1",
+      "title": "Target frameworks and compatibility"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L14.T1",
+      "parent": "M1.L14",
+      "title": "Targets"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L14.T1.St1",
+      "parent": "M1.L14.T1",
+      "title": "Target framework monikers"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L14.T1.St2",
+      "parent": "M1.L14.T1",
+      "title": "Runtime identifiers"
+    },
+    {
+      "kind": "Topic",
+      "id": "M1.L14.T2",
+      "parent": "M1.L14",
+      "title": "Compatibility"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L14.T2.St1",
+      "parent": "M1.L14.T2",
+      "title": "Multi-targeting"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M1.L14.T2.St2",
+      "parent": "M1.L14.T2",
+      "title": ".NET Standard"
+    },
+    {
+      "kind": "Module",
+      "id": "M2",
+      "parent": null,
+      "title": "C# Language Fundamentals"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M2.L1",
+      "parent": "M2",
+      "title": "Value vs. reference types"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L1.T1",
+      "parent": "M2.L1",
+      "title": "Fundamental differences"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T1.St1",
+      "parent": "M2.L1.T1",
+      "title": "Value type vs. reference type semantics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T1.St2",
+      "parent": "M2.L1.T1",
+      "title": "System.ValueType and System.Object"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T1.St3",
+      "parent": "M2.L1.T1",
+      "title": "Built-in and custom types"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T1.St4",
+      "parent": "M2.L1.T1",
+      "title": "Type classification"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L1.T2",
+      "parent": "M2.L1",
+      "title": "Memory allocation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T2.St1",
+      "parent": "M2.L1.T2",
+      "title": "Stack and heap"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T2.St2",
+      "parent": "M2.L1.T2",
+      "title": "Value types stored on the heap"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T2.St3",
+      "parent": "M2.L1.T2",
+      "title": "References stored on the stack"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T2.St4",
+      "parent": "M2.L1.T2",
+      "title": "Object memory layout"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T2.St5",
+      "parent": "M2.L1.T2",
+      "title": "Runtime allocation optimizations"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L1.T3",
+      "parent": "M2.L1",
+      "title": "Assignment and copying"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T3.St1",
+      "parent": "M2.L1.T3",
+      "title": "Value copying"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T3.St2",
+      "parent": "M2.L1.T3",
+      "title": "Reference copying"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T3.St3",
+      "parent": "M2.L1.T3",
+      "title": "Shallow vs. deep copying"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T3.St4",
+      "parent": "M2.L1.T3",
+      "title": "Structs containing reference types"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L1.T4",
+      "parent": "M2.L1",
+      "title": "Parameter passing"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T4.St1",
+      "parent": "M2.L1.T4",
+      "title": "Passing value types by value"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T4.St2",
+      "parent": "M2.L1.T4",
+      "title": "Passing reference types by value"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T4.St3",
+      "parent": "M2.L1.T4",
+      "title": "Passing parameters by reference"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T4.St4",
+      "parent": "M2.L1.T4",
+      "title": "Mutation vs. reassignment"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L1.T5",
+      "parent": "M2.L1",
+      "title": "Default values and initialization"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T5.St1",
+      "parent": "M2.L1.T5",
+      "title": "Default values"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T5.St2",
+      "parent": "M2.L1.T5",
+      "title": "Zero initialization"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T5.St3",
+      "parent": "M2.L1.T5",
+      "title": "Struct constructors"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T5.St4",
+      "parent": "M2.L1.T5",
+      "title": "Null references"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L1.T6",
+      "parent": "M2.L1",
+      "title": "Mutability and immutability"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T6.St1",
+      "parent": "M2.L1.T6",
+      "title": "Mutable value types"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T6.St2",
+      "parent": "M2.L1.T6",
+      "title": "Mutable reference types"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T6.St3",
+      "parent": "M2.L1.T6",
+      "title": "String immutability"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T6.St4",
+      "parent": "M2.L1.T6",
+      "title": "Readonly structs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T6.St5",
+      "parent": "M2.L1.T6",
+      "title": "Defensive copies"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L1.T7",
+      "parent": "M2.L1",
+      "title": "Equality and identity"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T7.St1",
+      "parent": "M2.L1.T7",
+      "title": "Value equality"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T7.St2",
+      "parent": "M2.L1.T7",
+      "title": "Reference equality"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T7.St3",
+      "parent": "M2.L1.T7",
+      "title": "Equals vs. ReferenceEquals"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T7.St4",
+      "parent": "M2.L1.T7",
+      "title": "Equality operator behavior"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L1.T8",
+      "parent": "M2.L1",
+      "title": "Performance considerations"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T8.St1",
+      "parent": "M2.L1.T8",
+      "title": "Allocation overhead"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T8.St2",
+      "parent": "M2.L1.T8",
+      "title": "Copying overhead"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T8.St3",
+      "parent": "M2.L1.T8",
+      "title": "Garbage collection impact"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T8.St4",
+      "parent": "M2.L1.T8",
+      "title": "Choosing between class and struct"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L1.T9",
+      "parent": "M2.L1",
+      "title": "Technical interview practice"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T9.St1",
+      "parent": "M2.L1.T9",
+      "title": "Predict the output"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T9.St2",
+      "parent": "M2.L1.T9",
+      "title": "Stack vs. heap misconceptions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T9.St3",
+      "parent": "M2.L1.T9",
+      "title": "Struct copying traps"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T9.St4",
+      "parent": "M2.L1.T9",
+      "title": "Reference mutation scenarios"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L1.T9.St5",
+      "parent": "M2.L1.T9",
+      "title": "Senior-level interview questions"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M2.L2",
+      "parent": "M2",
+      "title": "Type system and conversions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L2.T1",
+      "parent": "M2.L2",
+      "title": "Common Type System (CTS)"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T1.St1",
+      "parent": "M2.L2.T1",
+      "title": "CTS and CLR type representation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T1.St2",
+      "parent": "M2.L2.T1",
+      "title": "Common Language Specification (CLS)"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T1.St3",
+      "parent": "M2.L2.T1",
+      "title": "C# aliases vs. .NET types"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L2.T2",
+      "parent": "M2.L2",
+      "title": "Implicit conversions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T2.St1",
+      "parent": "M2.L2.T2",
+      "title": "Numeric widening conversions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T2.St2",
+      "parent": "M2.L2.T2",
+      "title": "Implicit reference conversions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T2.St3",
+      "parent": "M2.L2.T2",
+      "title": "Precision loss in implicit conversions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L2.T3",
+      "parent": "M2.L2",
+      "title": "Explicit conversions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T3.St1",
+      "parent": "M2.L2.T3",
+      "title": "Numeric narrowing conversions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T3.St2",
+      "parent": "M2.L2.T3",
+      "title": "Reference casting"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T3.St3",
+      "parent": "M2.L2.T3",
+      "title": "InvalidCastException"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T3.St4",
+      "parent": "M2.L2.T3",
+      "title": "Checked and unchecked contexts"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L2.T4",
+      "parent": "M2.L2",
+      "title": "Type checking and safe casting"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T4.St1",
+      "parent": "M2.L2.T4",
+      "title": "is operator"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T4.St2",
+      "parent": "M2.L2.T4",
+      "title": "as operator"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T4.St3",
+      "parent": "M2.L2.T4",
+      "title": "Pattern matching"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T4.St4",
+      "parent": "M2.L2.T4",
+      "title": "Runtime vs. compile-time types"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L2.T5",
+      "parent": "M2.L2",
+      "title": "Type conversion APIs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T5.St1",
+      "parent": "M2.L2.T5",
+      "title": "Convert class"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T5.St2",
+      "parent": "M2.L2.T5",
+      "title": "Parse and TryParse"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T5.St3",
+      "parent": "M2.L2.T5",
+      "title": "IConvertible interface"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T5.St4",
+      "parent": "M2.L2.T5",
+      "title": "Culture-sensitive conversions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L2.T6",
+      "parent": "M2.L2",
+      "title": "User-defined conversions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T6.St1",
+      "parent": "M2.L2.T6",
+      "title": "Implicit conversion operators"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T6.St2",
+      "parent": "M2.L2.T6",
+      "title": "Explicit conversion operators"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T6.St3",
+      "parent": "M2.L2.T6",
+      "title": "Conversion restrictions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T6.St4",
+      "parent": "M2.L2.T6",
+      "title": "Design considerations"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L2.T7",
+      "parent": "M2.L2",
+      "title": "Type inference and dynamic typing"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T7.St1",
+      "parent": "M2.L2.T7",
+      "title": "var vs. explicit types"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T7.St2",
+      "parent": "M2.L2.T7",
+      "title": "object vs. dynamic"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T7.St3",
+      "parent": "M2.L2.T7",
+      "title": "Compile-time vs. runtime binding"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T7.St4",
+      "parent": "M2.L2.T7",
+      "title": "Overload resolution"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L2.T8",
+      "parent": "M2.L2",
+      "title": "Nullable type conversions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T8.St1",
+      "parent": "M2.L2.T8",
+      "title": "Nullable value types"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T8.St2",
+      "parent": "M2.L2.T8",
+      "title": "Lifted conversions and operators"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T8.St3",
+      "parent": "M2.L2.T8",
+      "title": "Nullable reference types"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T8.St4",
+      "parent": "M2.L2.T8",
+      "title": "Null-forgiving operator"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L2.T9",
+      "parent": "M2.L2",
+      "title": "Technical interview practice"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T9.St1",
+      "parent": "M2.L2.T9",
+      "title": "Predict the output"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T9.St2",
+      "parent": "M2.L2.T9",
+      "title": "Numeric overflow scenarios"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T9.St3",
+      "parent": "M2.L2.T9",
+      "title": "Casting and inheritance traps"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T9.St4",
+      "parent": "M2.L2.T9",
+      "title": "Conversion performance"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L2.T9.St5",
+      "parent": "M2.L2.T9",
+      "title": "Senior-level interview questions"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M2.L3",
+      "parent": "M2",
+      "title": "Boxing and unboxing"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L3.T1",
+      "parent": "M2.L3",
+      "title": "Mechanics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L3.T1.St1",
+      "parent": "M2.L3.T1",
+      "title": "Boxing allocation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L3.T1.St2",
+      "parent": "M2.L3.T1",
+      "title": "Unboxing and type checks"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L3.T2",
+      "parent": "M2.L3",
+      "title": "Performance"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L3.T2.St1",
+      "parent": "M2.L3.T2",
+      "title": "Interface calls"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L3.T2.St2",
+      "parent": "M2.L3.T2",
+      "title": "Generic alternatives"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M2.L4",
+      "parent": "M2",
+      "title": "Equality and identity"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L4.T1",
+      "parent": "M2.L4",
+      "title": "Semantics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L4.T1.St1",
+      "parent": "M2.L4.T1",
+      "title": "Equals and operators"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L4.T1.St2",
+      "parent": "M2.L4.T1",
+      "title": "Reference identity"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L4.T2",
+      "parent": "M2.L4",
+      "title": "Contracts"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L4.T2.St1",
+      "parent": "M2.L4.T2",
+      "title": "Hash codes"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L4.T2.St2",
+      "parent": "M2.L4.T2",
+      "title": "IEquatable and custom equality"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M2.L5",
+      "parent": "M2",
+      "title": "Parameter passing semantics"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L5.T1",
+      "parent": "M2.L5",
+      "title": "Passing arguments"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L5.T1.St1",
+      "parent": "M2.L5.T1",
+      "title": "By value"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L5.T1.St2",
+      "parent": "M2.L5.T1",
+      "title": "ref and out"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L5.T1.St3",
+      "parent": "M2.L5.T1",
+      "title": "in and ref readonly"
+    },
+    {
+      "kind": "Topic",
+      "id": "M2.L5.T2",
+      "parent": "M2.L5",
+      "title": "Lifetime"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L5.T2.St1",
+      "parent": "M2.L5.T2",
+      "title": "Ref returns"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M2.L5.T2.St2",
+      "parent": "M2.L5.T2",
+      "title": "Escape analysis"
+    },
+    {
+      "kind": "Module",
+      "id": "M3",
+      "parent": null,
+      "title": "Object-Oriented Programming (OOP)"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M3.L1",
+      "parent": "M3",
+      "title": "Encapsulation and abstraction"
+    },
+    {
+      "kind": "Topic",
+      "id": "M3.L1.T1",
+      "parent": "M3.L1",
+      "title": "Boundaries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L1.T1.St1",
+      "parent": "M3.L1.T1",
+      "title": "Access modifiers"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L1.T1.St2",
+      "parent": "M3.L1.T1",
+      "title": "Properties and invariants"
+    },
+    {
+      "kind": "Topic",
+      "id": "M3.L1.T2",
+      "parent": "M3.L1",
+      "title": "Design"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L1.T2.St1",
+      "parent": "M3.L1.T2",
+      "title": "Information hiding"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L1.T2.St2",
+      "parent": "M3.L1.T2",
+      "title": "Public contracts"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M3.L2",
+      "parent": "M3",
+      "title": "Inheritance and polymorphism"
+    },
+    {
+      "kind": "Topic",
+      "id": "M3.L2.T1",
+      "parent": "M3.L2",
+      "title": "Inheritance"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L2.T1.St1",
+      "parent": "M3.L2.T1",
+      "title": "Base and derived classes"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L2.T1.St2",
+      "parent": "M3.L2.T1",
+      "title": "Override vs. hiding"
+    },
+    {
+      "kind": "Topic",
+      "id": "M3.L2.T2",
+      "parent": "M3.L2",
+      "title": "Polymorphism"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L2.T2.St1",
+      "parent": "M3.L2.T2",
+      "title": "Runtime dispatch"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L2.T2.St2",
+      "parent": "M3.L2.T2",
+      "title": "Substitutability"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M3.L3",
+      "parent": "M3",
+      "title": "Interfaces vs. abstract classes"
+    },
+    {
+      "kind": "Topic",
+      "id": "M3.L3.T1",
+      "parent": "M3.L3",
+      "title": "Contracts"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L3.T1.St1",
+      "parent": "M3.L3.T1",
+      "title": "Interface members"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L3.T1.St2",
+      "parent": "M3.L3.T1",
+      "title": "Abstract members"
+    },
+    {
+      "kind": "Topic",
+      "id": "M3.L3.T2",
+      "parent": "M3.L3",
+      "title": "Trade-offs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L3.T2.St1",
+      "parent": "M3.L3.T2",
+      "title": "Default interface methods"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L3.T2.St2",
+      "parent": "M3.L3.T2",
+      "title": "Composition and evolution"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M3.L4",
+      "parent": "M3",
+      "title": "Virtual method dispatch"
+    },
+    {
+      "kind": "Topic",
+      "id": "M3.L4.T1",
+      "parent": "M3.L4",
+      "title": "Mechanics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L4.T1.St1",
+      "parent": "M3.L4.T1",
+      "title": "Virtual slots"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L4.T1.St2",
+      "parent": "M3.L4.T1",
+      "title": "Interface dispatch"
+    },
+    {
+      "kind": "Topic",
+      "id": "M3.L4.T2",
+      "parent": "M3.L4",
+      "title": "Optimization"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L4.T2.St1",
+      "parent": "M3.L4.T2",
+      "title": "Devirtualization"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L4.T2.St2",
+      "parent": "M3.L4.T2",
+      "title": "Sealed overrides"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M3.L5",
+      "parent": "M3",
+      "title": "Composition vs. inheritance"
+    },
+    {
+      "kind": "Topic",
+      "id": "M3.L5.T1",
+      "parent": "M3.L5",
+      "title": "Design"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L5.T1.St1",
+      "parent": "M3.L5.T1",
+      "title": "Delegation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L5.T1.St2",
+      "parent": "M3.L5.T1",
+      "title": "Composition"
+    },
+    {
+      "kind": "Topic",
+      "id": "M3.L5.T2",
+      "parent": "M3.L5",
+      "title": "Trade-offs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L5.T2.St1",
+      "parent": "M3.L5.T2",
+      "title": "Coupling"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M3.L5.T2.St2",
+      "parent": "M3.L5.T2",
+      "title": "Testability"
+    },
+    {
+      "kind": "Module",
+      "id": "M4",
+      "parent": null,
+      "title": "Advanced Type System"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M4.L1",
+      "parent": "M4",
+      "title": "Structs and readonly structs"
+    },
+    {
+      "kind": "Topic",
+      "id": "M4.L1.T1",
+      "parent": "M4.L1",
+      "title": "Semantics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L1.T1.St1",
+      "parent": "M4.L1.T1",
+      "title": "Struct copying"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L1.T1.St2",
+      "parent": "M4.L1.T1",
+      "title": "Readonly members"
+    },
+    {
+      "kind": "Topic",
+      "id": "M4.L1.T2",
+      "parent": "M4.L1",
+      "title": "Performance"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L1.T2.St1",
+      "parent": "M4.L1.T2",
+      "title": "Defensive copies"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L1.T2.St2",
+      "parent": "M4.L1.T2",
+      "title": "Layout"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M4.L2",
+      "parent": "M4",
+      "title": "Records and immutability"
+    },
+    {
+      "kind": "Topic",
+      "id": "M4.L2.T1",
+      "parent": "M4.L2",
+      "title": "Records"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L2.T1.St1",
+      "parent": "M4.L2.T1",
+      "title": "Record classes"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L2.T1.St2",
+      "parent": "M4.L2.T1",
+      "title": "Record structs"
+    },
+    {
+      "kind": "Topic",
+      "id": "M4.L2.T2",
+      "parent": "M4.L2",
+      "title": "Semantics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L2.T2.St1",
+      "parent": "M4.L2.T2",
+      "title": "Value equality"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L2.T2.St2",
+      "parent": "M4.L2.T2",
+      "title": "With expressions and shallow copies"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M4.L3",
+      "parent": "M4",
+      "title": "Tuples and deconstruction"
+    },
+    {
+      "kind": "Topic",
+      "id": "M4.L3.T1",
+      "parent": "M4.L3",
+      "title": "Tuples"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L3.T1.St1",
+      "parent": "M4.L3.T1",
+      "title": "ValueTuple"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L3.T1.St2",
+      "parent": "M4.L3.T1",
+      "title": "Tuple names"
+    },
+    {
+      "kind": "Topic",
+      "id": "M4.L3.T2",
+      "parent": "M4.L3",
+      "title": "Deconstruction"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L3.T2.St1",
+      "parent": "M4.L3.T2",
+      "title": "Patterns"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L3.T2.St2",
+      "parent": "M4.L3.T2",
+      "title": "Custom deconstruct methods"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M4.L4",
+      "parent": "M4",
+      "title": "Nullable reference types"
+    },
+    {
+      "kind": "Topic",
+      "id": "M4.L4.T1",
+      "parent": "M4.L4",
+      "title": "Analysis"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L4.T1.St1",
+      "parent": "M4.L4.T1",
+      "title": "Nullable annotations"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L4.T1.St2",
+      "parent": "M4.L4.T1",
+      "title": "Flow analysis"
+    },
+    {
+      "kind": "Topic",
+      "id": "M4.L4.T2",
+      "parent": "M4.L4",
+      "title": "Contracts"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L4.T2.St1",
+      "parent": "M4.L4.T2",
+      "title": "Nullability attributes"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L4.T2.St2",
+      "parent": "M4.L4.T2",
+      "title": "Suppression"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M4.L5",
+      "parent": "M4",
+      "title": "Ref structs"
+    },
+    {
+      "kind": "Topic",
+      "id": "M4.L5.T1",
+      "parent": "M4.L5",
+      "title": "Lifetime"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L5.T1.St1",
+      "parent": "M4.L5.T1",
+      "title": "Stack-only restrictions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L5.T1.St2",
+      "parent": "M4.L5.T1",
+      "title": "Ref safety"
+    },
+    {
+      "kind": "Topic",
+      "id": "M4.L5.T2",
+      "parent": "M4.L5",
+      "title": "Applications"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L5.T2.St1",
+      "parent": "M4.L5.T2",
+      "title": "Span"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M4.L5.T2.St2",
+      "parent": "M4.L5.T2",
+      "title": "Async and iterator restrictions"
+    },
+    {
+      "kind": "Module",
+      "id": "M5",
+      "parent": null,
+      "title": "Generics"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M5.L1",
+      "parent": "M5",
+      "title": "Generic constraints"
+    },
+    {
+      "kind": "Topic",
+      "id": "M5.L1.T1",
+      "parent": "M5.L1",
+      "title": "Constraints"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L1.T1.St1",
+      "parent": "M5.L1.T1",
+      "title": "Type and interface constraints"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L1.T1.St2",
+      "parent": "M5.L1.T1",
+      "title": "Constructor constraints"
+    },
+    {
+      "kind": "Topic",
+      "id": "M5.L1.T2",
+      "parent": "M5.L1",
+      "title": "Advanced"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L1.T2.St1",
+      "parent": "M5.L1.T2",
+      "title": "Unmanaged and notnull"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L1.T2.St2",
+      "parent": "M5.L1.T2",
+      "title": "Allows ref struct"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M5.L2",
+      "parent": "M5",
+      "title": "Covariance and contravariance"
+    },
+    {
+      "kind": "Topic",
+      "id": "M5.L2.T1",
+      "parent": "M5.L2",
+      "title": "Variance"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L2.T1.St1",
+      "parent": "M5.L2.T1",
+      "title": "Covariant interfaces"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L2.T1.St2",
+      "parent": "M5.L2.T1",
+      "title": "Contravariant delegates"
+    },
+    {
+      "kind": "Topic",
+      "id": "M5.L2.T2",
+      "parent": "M5.L2",
+      "title": "Restrictions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L2.T2.St1",
+      "parent": "M5.L2.T2",
+      "title": "Reference conversions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L2.T2.St2",
+      "parent": "M5.L2.T2",
+      "title": "Invariant generic types"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M5.L3",
+      "parent": "M5",
+      "title": "Generic runtime implementation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M5.L3.T1",
+      "parent": "M5.L3",
+      "title": "Representation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L3.T1.St1",
+      "parent": "M5.L3.T1",
+      "title": "Reified generic types"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L3.T1.St2",
+      "parent": "M5.L3.T1",
+      "title": "Generic metadata"
+    },
+    {
+      "kind": "Topic",
+      "id": "M5.L3.T2",
+      "parent": "M5.L3",
+      "title": "Code generation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L3.T2.St1",
+      "parent": "M5.L3.T2",
+      "title": "Reference-type code sharing"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L3.T2.St2",
+      "parent": "M5.L3.T2",
+      "title": "Value-type specialization"
+    },
+    {
+      "kind": "Topic",
+      "id": "M5.L3.T3",
+      "parent": "M5.L3",
+      "title": "Runtime services"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L3.T3.St1",
+      "parent": "M5.L3.T3",
+      "title": "Generic dictionaries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L3.T3.St2",
+      "parent": "M5.L3.T3",
+      "title": "Constrained calls"
+    },
+    {
+      "kind": "Topic",
+      "id": "M5.L3.T4",
+      "parent": "M5.L3",
+      "title": "Trade-offs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L3.T4.St1",
+      "parent": "M5.L3.T4",
+      "title": "Code size"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L3.T4.St2",
+      "parent": "M5.L3.T4",
+      "title": "JIT and AOT implications"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M5.L4",
+      "parent": "M5",
+      "title": "Generic performance"
+    },
+    {
+      "kind": "Topic",
+      "id": "M5.L4.T1",
+      "parent": "M5.L4",
+      "title": "Costs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L4.T1.St1",
+      "parent": "M5.L4.T1",
+      "title": "Boxing avoidance"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L4.T1.St2",
+      "parent": "M5.L4.T1",
+      "title": "Specialization"
+    },
+    {
+      "kind": "Topic",
+      "id": "M5.L4.T2",
+      "parent": "M5.L4",
+      "title": "Optimization"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L4.T2.St1",
+      "parent": "M5.L4.T2",
+      "title": "Generic algorithms"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M5.L4.T2.St2",
+      "parent": "M5.L4.T2",
+      "title": "Benchmarking"
+    },
+    {
+      "kind": "Module",
+      "id": "M6",
+      "parent": null,
+      "title": "Collections and Data Structures"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M6.L1",
+      "parent": "M6",
+      "title": "Collection internals"
+    },
+    {
+      "kind": "Topic",
+      "id": "M6.L1.T1",
+      "parent": "M6.L1",
+      "title": "Storage"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L1.T1.St1",
+      "parent": "M6.L1.T1",
+      "title": "Arrays and List"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L1.T1.St2",
+      "parent": "M6.L1.T1",
+      "title": "LinkedList"
+    },
+    {
+      "kind": "Topic",
+      "id": "M6.L1.T2",
+      "parent": "M6.L1",
+      "title": "Behavior"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L1.T2.St1",
+      "parent": "M6.L1.T2",
+      "title": "Capacity growth"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L1.T2.St2",
+      "parent": "M6.L1.T2",
+      "title": "Enumeration invalidation"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M6.L2",
+      "parent": "M6",
+      "title": "Dictionary and hashing"
+    },
+    {
+      "kind": "Topic",
+      "id": "M6.L2.T1",
+      "parent": "M6.L2",
+      "title": "Hash tables"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L2.T1.St1",
+      "parent": "M6.L2.T1",
+      "title": "Buckets and entries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L2.T1.St2",
+      "parent": "M6.L2.T1",
+      "title": "Collisions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M6.L2.T2",
+      "parent": "M6.L2",
+      "title": "Contracts"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L2.T2.St1",
+      "parent": "M6.L2.T2",
+      "title": "Hash codes"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L2.T2.St2",
+      "parent": "M6.L2.T2",
+      "title": "Custom comparers"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M6.L3",
+      "parent": "M6",
+      "title": "Complexity analysis"
+    },
+    {
+      "kind": "Topic",
+      "id": "M6.L3.T1",
+      "parent": "M6.L3",
+      "title": "Analysis"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L3.T1.St1",
+      "parent": "M6.L3.T1",
+      "title": "Time complexity"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L3.T1.St2",
+      "parent": "M6.L3.T1",
+      "title": "Space complexity"
+    },
+    {
+      "kind": "Topic",
+      "id": "M6.L3.T2",
+      "parent": "M6.L3",
+      "title": "Practice"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L3.T2.St1",
+      "parent": "M6.L3.T2",
+      "title": "Amortized costs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L3.T2.St2",
+      "parent": "M6.L3.T2",
+      "title": "Collection selection"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M6.L4",
+      "parent": "M6",
+      "title": "Immutable collections"
+    },
+    {
+      "kind": "Topic",
+      "id": "M6.L4.T1",
+      "parent": "M6.L4",
+      "title": "Structure"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L4.T1.St1",
+      "parent": "M6.L4.T1",
+      "title": "Persistent data structures"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L4.T1.St2",
+      "parent": "M6.L4.T1",
+      "title": "Structural sharing"
+    },
+    {
+      "kind": "Topic",
+      "id": "M6.L4.T2",
+      "parent": "M6.L4",
+      "title": "Trade-offs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L4.T2.St1",
+      "parent": "M6.L4.T2",
+      "title": "Builders"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L4.T2.St2",
+      "parent": "M6.L4.T2",
+      "title": "Allocation costs"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M6.L5",
+      "parent": "M6",
+      "title": "Concurrent collections"
+    },
+    {
+      "kind": "Topic",
+      "id": "M6.L5.T1",
+      "parent": "M6.L5",
+      "title": "Collections"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L5.T1.St1",
+      "parent": "M6.L5.T1",
+      "title": "ConcurrentDictionary"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L5.T1.St2",
+      "parent": "M6.L5.T1",
+      "title": "ConcurrentQueue"
+    },
+    {
+      "kind": "Topic",
+      "id": "M6.L5.T2",
+      "parent": "M6.L5",
+      "title": "Semantics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L5.T2.St1",
+      "parent": "M6.L5.T2",
+      "title": "Atomic operations"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M6.L5.T2.St2",
+      "parent": "M6.L5.T2",
+      "title": "Enumeration and contention"
+    },
+    {
+      "kind": "Module",
+      "id": "M7",
+      "parent": null,
+      "title": "Delegates, Events and Closures"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M7.L1",
+      "parent": "M7",
+      "title": "Delegate internals"
+    },
+    {
+      "kind": "Topic",
+      "id": "M7.L1.T1",
+      "parent": "M7.L1",
+      "title": "Representation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L1.T1.St1",
+      "parent": "M7.L1.T1",
+      "title": "Method and target"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L1.T1.St2",
+      "parent": "M7.L1.T1",
+      "title": "Delegate invocation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M7.L1.T2",
+      "parent": "M7.L1",
+      "title": "Binding"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L1.T2.St1",
+      "parent": "M7.L1.T2",
+      "title": "Open and closed delegates"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L1.T2.St2",
+      "parent": "M7.L1.T2",
+      "title": "Allocation"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M7.L2",
+      "parent": "M7",
+      "title": "Multicast delegates"
+    },
+    {
+      "kind": "Topic",
+      "id": "M7.L2.T1",
+      "parent": "M7.L2",
+      "title": "Invocation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L2.T1.St1",
+      "parent": "M7.L2.T1",
+      "title": "Invocation lists"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L2.T1.St2",
+      "parent": "M7.L2.T1",
+      "title": "Return values"
+    },
+    {
+      "kind": "Topic",
+      "id": "M7.L2.T2",
+      "parent": "M7.L2",
+      "title": "Failure"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L2.T2.St1",
+      "parent": "M7.L2.T2",
+      "title": "Exception propagation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L2.T2.St2",
+      "parent": "M7.L2.T2",
+      "title": "Combining and removing"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M7.L3",
+      "parent": "M7",
+      "title": "Closures and captured variables"
+    },
+    {
+      "kind": "Topic",
+      "id": "M7.L3.T1",
+      "parent": "M7.L3",
+      "title": "Lowering"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L3.T1.St1",
+      "parent": "M7.L3.T1",
+      "title": "Display classes"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L3.T1.St2",
+      "parent": "M7.L3.T1",
+      "title": "Variable capture"
+    },
+    {
+      "kind": "Topic",
+      "id": "M7.L3.T2",
+      "parent": "M7.L3",
+      "title": "Pitfalls"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L3.T2.St1",
+      "parent": "M7.L3.T2",
+      "title": "Loop capture"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L3.T2.St2",
+      "parent": "M7.L3.T2",
+      "title": "Allocation and lifetime"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M7.L4",
+      "parent": "M7",
+      "title": "Events and memory leaks"
+    },
+    {
+      "kind": "Topic",
+      "id": "M7.L4.T1",
+      "parent": "M7.L4",
+      "title": "Events"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L4.T1.St1",
+      "parent": "M7.L4.T1",
+      "title": "Subscription and removal"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L4.T1.St2",
+      "parent": "M7.L4.T1",
+      "title": "Event accessors"
+    },
+    {
+      "kind": "Topic",
+      "id": "M7.L4.T2",
+      "parent": "M7.L4",
+      "title": "Lifetime"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L4.T2.St1",
+      "parent": "M7.L4.T2",
+      "title": "Publisher retention"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M7.L4.T2.St2",
+      "parent": "M7.L4.T2",
+      "title": "Weak subscriptions"
+    },
+    {
+      "kind": "Module",
+      "id": "M8",
+      "parent": null,
+      "title": "LINQ and Expression Trees"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M8.L1",
+      "parent": "M8",
+      "title": "Deferred execution"
+    },
+    {
+      "kind": "Topic",
+      "id": "M8.L1.T1",
+      "parent": "M8.L1",
+      "title": "Iterators"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L1.T1.St1",
+      "parent": "M8.L1.T1",
+      "title": "Lazy evaluation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L1.T1.St2",
+      "parent": "M8.L1.T1",
+      "title": "Yield state machines"
+    },
+    {
+      "kind": "Topic",
+      "id": "M8.L1.T2",
+      "parent": "M8.L1",
+      "title": "Pitfalls"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L1.T2.St1",
+      "parent": "M8.L1.T2",
+      "title": "Repeated enumeration"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L1.T2.St2",
+      "parent": "M8.L1.T2",
+      "title": "Materialization"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M8.L2",
+      "parent": "M8",
+      "title": "IEnumerable vs. IQueryable"
+    },
+    {
+      "kind": "Topic",
+      "id": "M8.L2.T1",
+      "parent": "M8.L2",
+      "title": "Contracts"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L2.T1.St1",
+      "parent": "M8.L2.T1",
+      "title": "Enumerable delegates"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L2.T1.St2",
+      "parent": "M8.L2.T1",
+      "title": "Queryable expressions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M8.L2.T2",
+      "parent": "M8.L2",
+      "title": "Execution"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L2.T2.St1",
+      "parent": "M8.L2.T2",
+      "title": "Local evaluation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L2.T2.St2",
+      "parent": "M8.L2.T2",
+      "title": "Provider boundaries"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M8.L3",
+      "parent": "M8",
+      "title": "Expression trees"
+    },
+    {
+      "kind": "Topic",
+      "id": "M8.L3.T1",
+      "parent": "M8.L3",
+      "title": "Representation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L3.T1.St1",
+      "parent": "M8.L3.T1",
+      "title": "Expression nodes"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L3.T1.St2",
+      "parent": "M8.L3.T1",
+      "title": "Lambda trees"
+    },
+    {
+      "kind": "Topic",
+      "id": "M8.L3.T2",
+      "parent": "M8.L3",
+      "title": "Manipulation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L3.T2.St1",
+      "parent": "M8.L3.T2",
+      "title": "Visitors"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L3.T2.St2",
+      "parent": "M8.L3.T2",
+      "title": "Compilation"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M8.L4",
+      "parent": "M8",
+      "title": "Query translation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M8.L4.T1",
+      "parent": "M8.L4",
+      "title": "Providers"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L4.T1.St1",
+      "parent": "M8.L4.T1",
+      "title": "Translation pipeline"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L4.T1.St2",
+      "parent": "M8.L4.T1",
+      "title": "Unsupported expressions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M8.L4.T2",
+      "parent": "M8.L4",
+      "title": "Execution"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L4.T2.St1",
+      "parent": "M8.L4.T2",
+      "title": "SQL semantics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L4.T2.St2",
+      "parent": "M8.L4.T2",
+      "title": "Client evaluation"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M8.L5",
+      "parent": "M8",
+      "title": "Performance pitfalls"
+    },
+    {
+      "kind": "Topic",
+      "id": "M8.L5.T1",
+      "parent": "M8.L5",
+      "title": "Costs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L5.T1.St1",
+      "parent": "M8.L5.T1",
+      "title": "Allocations and enumeration"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L5.T1.St2",
+      "parent": "M8.L5.T1",
+      "title": "Multiple queries"
+    },
+    {
+      "kind": "Topic",
+      "id": "M8.L5.T2",
+      "parent": "M8.L5",
+      "title": "Optimization"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L5.T2.St1",
+      "parent": "M8.L5.T2",
+      "title": "Projection"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M8.L5.T2.St2",
+      "parent": "M8.L5.T2",
+      "title": "Materialization strategy"
+    },
+    {
+      "kind": "Module",
+      "id": "M9",
+      "parent": null,
+      "title": "Exception Handling"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M9.L1",
+      "parent": "M9",
+      "title": "Exception propagation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M9.L1.T1",
+      "parent": "M9.L1",
+      "title": "Mechanics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L1.T1.St1",
+      "parent": "M9.L1.T1",
+      "title": "Stack unwinding"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L1.T1.St2",
+      "parent": "M9.L1.T1",
+      "title": "Catch selection"
+    },
+    {
+      "kind": "Topic",
+      "id": "M9.L1.T2",
+      "parent": "M9.L1",
+      "title": "Cleanup"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L1.T2.St1",
+      "parent": "M9.L1.T2",
+      "title": "Finally"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L1.T2.St2",
+      "parent": "M9.L1.T2",
+      "title": "Rethrow semantics"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M9.L2",
+      "parent": "M9",
+      "title": "Exception filters"
+    },
+    {
+      "kind": "Topic",
+      "id": "M9.L2.T1",
+      "parent": "M9.L2",
+      "title": "Filters"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L2.T1.St1",
+      "parent": "M9.L2.T1",
+      "title": "When clauses"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L2.T1.St2",
+      "parent": "M9.L2.T1",
+      "title": "Evaluation order"
+    },
+    {
+      "kind": "Topic",
+      "id": "M9.L2.T2",
+      "parent": "M9.L2",
+      "title": "Use cases"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L2.T2.St1",
+      "parent": "M9.L2.T2",
+      "title": "Logging"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L2.T2.St2",
+      "parent": "M9.L2.T2",
+      "title": "Selective handling"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M9.L3",
+      "parent": "M9",
+      "title": "Stack traces"
+    },
+    {
+      "kind": "Topic",
+      "id": "M9.L3.T1",
+      "parent": "M9.L3",
+      "title": "Diagnostics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L3.T1.St1",
+      "parent": "M9.L3.T1",
+      "title": "Stack trace preservation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L3.T1.St2",
+      "parent": "M9.L3.T1",
+      "title": "Exception dispatch info"
+    },
+    {
+      "kind": "Topic",
+      "id": "M9.L3.T2",
+      "parent": "M9.L3",
+      "title": "Async"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L3.T2.St1",
+      "parent": "M9.L3.T2",
+      "title": "Logical stacks"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L3.T2.St2",
+      "parent": "M9.L3.T2",
+      "title": "Inner exceptions"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M9.L4",
+      "parent": "M9",
+      "title": "Exception handling performance"
+    },
+    {
+      "kind": "Topic",
+      "id": "M9.L4.T1",
+      "parent": "M9.L4",
+      "title": "Costs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L4.T1.St1",
+      "parent": "M9.L4.T1",
+      "title": "Throwing vs. catching"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L4.T1.St2",
+      "parent": "M9.L4.T1",
+      "title": "Hot paths"
+    },
+    {
+      "kind": "Topic",
+      "id": "M9.L4.T2",
+      "parent": "M9.L4",
+      "title": "Design"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L4.T2.St1",
+      "parent": "M9.L4.T2",
+      "title": "Try-pattern APIs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M9.L4.T2.St2",
+      "parent": "M9.L4.T2",
+      "title": "Failure contracts"
+    },
+    {
+      "kind": "Module",
+      "id": "M10",
+      "parent": null,
+      "title": "Asynchronous Programming"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M10.L1",
+      "parent": "M10",
+      "title": "Async state machines"
+    },
+    {
+      "kind": "Topic",
+      "id": "M10.L1.T1",
+      "parent": "M10.L1",
+      "title": "Lowering"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L1.T1.St1",
+      "parent": "M10.L1.T1",
+      "title": "State machine fields"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L1.T1.St2",
+      "parent": "M10.L1.T1",
+      "title": "Awaiter protocol"
+    },
+    {
+      "kind": "Topic",
+      "id": "M10.L1.T2",
+      "parent": "M10.L1",
+      "title": "Execution"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L1.T2.St1",
+      "parent": "M10.L1.T2",
+      "title": "Suspension and resumption"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L1.T2.St2",
+      "parent": "M10.L1.T2",
+      "title": "Exception propagation"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M10.L2",
+      "parent": "M10",
+      "title": "Task vs. ValueTask"
+    },
+    {
+      "kind": "Topic",
+      "id": "M10.L2.T1",
+      "parent": "M10.L2",
+      "title": "Contracts"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L2.T1.St1",
+      "parent": "M10.L2.T1",
+      "title": "Task completion"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L2.T1.St2",
+      "parent": "M10.L2.T1",
+      "title": "ValueTask representation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M10.L2.T2",
+      "parent": "M10.L2",
+      "title": "Trade-offs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L2.T2.St1",
+      "parent": "M10.L2.T2",
+      "title": "Allocation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L2.T2.St2",
+      "parent": "M10.L2.T2",
+      "title": "Consumption restrictions"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M10.L3",
+      "parent": "M10",
+      "title": "SynchronizationContext"
+    },
+    {
+      "kind": "Topic",
+      "id": "M10.L3.T1",
+      "parent": "M10.L3",
+      "title": "Context"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L3.T1.St1",
+      "parent": "M10.L3.T1",
+      "title": "Continuation capture"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L3.T1.St2",
+      "parent": "M10.L3.T1",
+      "title": "UI contexts"
+    },
+    {
+      "kind": "Topic",
+      "id": "M10.L3.T2",
+      "parent": "M10.L3",
+      "title": "Server"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L3.T2.St1",
+      "parent": "M10.L3.T2",
+      "title": "ASP.NET Core behavior"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L3.T2.St2",
+      "parent": "M10.L3.T2",
+      "title": "TaskScheduler interaction"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M10.L4",
+      "parent": "M10",
+      "title": "ConfigureAwait"
+    },
+    {
+      "kind": "Topic",
+      "id": "M10.L4.T1",
+      "parent": "M10.L4",
+      "title": "Continuations"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L4.T1.St1",
+      "parent": "M10.L4.T1",
+      "title": "Context capture"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L4.T1.St2",
+      "parent": "M10.L4.T1",
+      "title": "ConfigureAwait(false)"
+    },
+    {
+      "kind": "Topic",
+      "id": "M10.L4.T2",
+      "parent": "M10.L4",
+      "title": "Design"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L4.T2.St1",
+      "parent": "M10.L4.T2",
+      "title": "Library guidance"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L4.T2.St2",
+      "parent": "M10.L4.T2",
+      "title": "ExecutionContext distinction"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M10.L5",
+      "parent": "M10",
+      "title": "Cancellation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M10.L5.T1",
+      "parent": "M10.L5",
+      "title": "Cooperation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L5.T1.St1",
+      "parent": "M10.L5.T1",
+      "title": "CancellationToken"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L5.T1.St2",
+      "parent": "M10.L5.T1",
+      "title": "CancellationTokenSource"
+    },
+    {
+      "kind": "Topic",
+      "id": "M10.L5.T2",
+      "parent": "M10.L5",
+      "title": "Composition"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L5.T2.St1",
+      "parent": "M10.L5.T2",
+      "title": "Linked tokens"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L5.T2.St2",
+      "parent": "M10.L5.T2",
+      "title": "Timeout and cleanup"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M10.L6",
+      "parent": "M10",
+      "title": "Async deadlocks"
+    },
+    {
+      "kind": "Topic",
+      "id": "M10.L6.T1",
+      "parent": "M10.L6",
+      "title": "Causes"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L6.T1.St1",
+      "parent": "M10.L6.T1",
+      "title": "Sync-over-async"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L6.T1.St2",
+      "parent": "M10.L6.T1",
+      "title": "Context deadlocks"
+    },
+    {
+      "kind": "Topic",
+      "id": "M10.L6.T2",
+      "parent": "M10.L6",
+      "title": "Prevention"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L6.T2.St1",
+      "parent": "M10.L6.T2",
+      "title": "Async all the way"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M10.L6.T2.St2",
+      "parent": "M10.L6.T2",
+      "title": "Starvation distinction"
+    },
+    {
+      "kind": "Module",
+      "id": "M11",
+      "parent": null,
+      "title": "Multithreading and Concurrency"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M11.L1",
+      "parent": "M11",
+      "title": "Thread pool"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L1.T1",
+      "parent": "M11.L1",
+      "title": "Thread pool fundamentals"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T1.St1",
+      "parent": "M11.L1.T1",
+      "title": "What is the .NET thread pool?"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T1.St2",
+      "parent": "M11.L1.T1",
+      "title": "Thread lifecycle and reuse"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T1.St3",
+      "parent": "M11.L1.T1",
+      "title": "Worker threads and I/O completion"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T1.St4",
+      "parent": "M11.L1.T1",
+      "title": "Thread pool vs. dedicated threads"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L1.T2",
+      "parent": "M11.L1",
+      "title": "Scheduling and work queues"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T2.St1",
+      "parent": "M11.L1.T2",
+      "title": "Global work queue"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T2.St2",
+      "parent": "M11.L1.T2",
+      "title": "Local work-stealing queues"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T2.St3",
+      "parent": "M11.L1.T2",
+      "title": "Work stealing"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T2.St4",
+      "parent": "M11.L1.T2",
+      "title": "TaskScheduler.Default"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T2.St5",
+      "parent": "M11.L1.T2",
+      "title": "ExecutionContext propagation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L1.T3",
+      "parent": "M11.L1",
+      "title": "Thread pool management"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T3.St1",
+      "parent": "M11.L1.T3",
+      "title": "Minimum and maximum threads"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T3.St2",
+      "parent": "M11.L1.T3",
+      "title": "Hill-climbing algorithm"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T3.St3",
+      "parent": "M11.L1.T3",
+      "title": "Thread injection"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T3.St4",
+      "parent": "M11.L1.T3",
+      "title": "Blocking compensation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T3.St5",
+      "parent": "M11.L1.T3",
+      "title": "Idle thread retirement"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L1.T4",
+      "parent": "M11.L1",
+      "title": "Thread pool APIs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T4.St1",
+      "parent": "M11.L1.T4",
+      "title": "ThreadPool.QueueUserWorkItem"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T4.St2",
+      "parent": "M11.L1.T4",
+      "title": "ThreadPool.UnsafeQueueUserWorkItem"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T4.St3",
+      "parent": "M11.L1.T4",
+      "title": "Task.Run"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T4.St4",
+      "parent": "M11.L1.T4",
+      "title": "TaskCreationOptions.LongRunning"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T4.St5",
+      "parent": "M11.L1.T4",
+      "title": "ThreadPool configuration APIs"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L1.T5",
+      "parent": "M11.L1",
+      "title": "Asynchronous programming"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T5.St1",
+      "parent": "M11.L1.T5",
+      "title": "CPU-bound vs. I/O-bound operations"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T5.St2",
+      "parent": "M11.L1.T5",
+      "title": "Async/await and thread utilization"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T5.St3",
+      "parent": "M11.L1.T5",
+      "title": "Task continuations"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T5.St4",
+      "parent": "M11.L1.T5",
+      "title": "ASP.NET Core request processing"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L1.T6",
+      "parent": "M11.L1",
+      "title": "Thread pool starvation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T6.St1",
+      "parent": "M11.L1.T6",
+      "title": "What is thread pool starvation?"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T6.St2",
+      "parent": "M11.L1.T6",
+      "title": "Sync-over-async"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T6.St3",
+      "parent": "M11.L1.T6",
+      "title": "Long-running blocking operations"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T6.St4",
+      "parent": "M11.L1.T6",
+      "title": "Starvation vs. deadlock"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T6.St5",
+      "parent": "M11.L1.T6",
+      "title": "Preventing starvation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L1.T7",
+      "parent": "M11.L1",
+      "title": "Performance and diagnostics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T7.St1",
+      "parent": "M11.L1.T7",
+      "title": "Scheduling overhead"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T7.St2",
+      "parent": "M11.L1.T7",
+      "title": "Thread pool runtime counters"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T7.St3",
+      "parent": "M11.L1.T7",
+      "title": "Diagnosing starvation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T7.St4",
+      "parent": "M11.L1.T7",
+      "title": "Thread pool tuning"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T7.St5",
+      "parent": "M11.L1.T7",
+      "title": "Production performance scenarios"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L1.T8",
+      "parent": "M11.L1",
+      "title": "Technical interview practice"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T8.St1",
+      "parent": "M11.L1.T8",
+      "title": "Predict the execution behavior"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T8.St2",
+      "parent": "M11.L1.T8",
+      "title": "Identify the performance problem"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T8.St3",
+      "parent": "M11.L1.T8",
+      "title": "Thread pool vs. Task vs. Thread"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T8.St4",
+      "parent": "M11.L1.T8",
+      "title": "Production troubleshooting"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L1.T8.St5",
+      "parent": "M11.L1.T8",
+      "title": "Senior-level interview questions"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M11.L2",
+      "parent": "M11",
+      "title": "Race conditions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L2.T1",
+      "parent": "M11.L2",
+      "title": "Correctness"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L2.T1.St1",
+      "parent": "M11.L2.T1",
+      "title": "Data races"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L2.T1.St2",
+      "parent": "M11.L2.T1",
+      "title": "Atomicity"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L2.T2",
+      "parent": "M11.L2",
+      "title": "Prevention"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L2.T2.St1",
+      "parent": "M11.L2.T2",
+      "title": "Shared state"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L2.T2.St2",
+      "parent": "M11.L2.T2",
+      "title": "Thread confinement"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M11.L3",
+      "parent": "M11",
+      "title": "Locking and synchronization"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L3.T1",
+      "parent": "M11.L3",
+      "title": "Primitives"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L3.T1.St1",
+      "parent": "M11.L3.T1",
+      "title": "Monitor and Lock"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L3.T1.St2",
+      "parent": "M11.L3.T1",
+      "title": "SemaphoreSlim"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L3.T2",
+      "parent": "M11.L3",
+      "title": "Design"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L3.T2.St1",
+      "parent": "M11.L3.T2",
+      "title": "Lock ordering"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L3.T2.St2",
+      "parent": "M11.L3.T2",
+      "title": "Contention and deadlocks"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M11.L4",
+      "parent": "M11",
+      "title": "Interlocked and volatile"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L4.T1",
+      "parent": "M11.L4",
+      "title": "Atomic operations"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L4.T1.St1",
+      "parent": "M11.L4.T1",
+      "title": "CompareExchange"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L4.T1.St2",
+      "parent": "M11.L4.T1",
+      "title": "Increment"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L4.T2",
+      "parent": "M11.L4",
+      "title": "Visibility"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L4.T2.St1",
+      "parent": "M11.L4.T2",
+      "title": "Volatile reads and writes"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L4.T2.St2",
+      "parent": "M11.L4.T2",
+      "title": "Compound operations"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M11.L5",
+      "parent": "M11",
+      "title": "Memory barriers"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L5.T1",
+      "parent": "M11.L5",
+      "title": "Memory model"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L5.T1.St1",
+      "parent": "M11.L5.T1",
+      "title": "Reordering"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L5.T1.St2",
+      "parent": "M11.L5.T1",
+      "title": "Acquire and release"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L5.T2",
+      "parent": "M11.L5",
+      "title": "Correctness"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L5.T2.St1",
+      "parent": "M11.L5.T2",
+      "title": "Publication"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L5.T2.St2",
+      "parent": "M11.L5.T2",
+      "title": "Happens-before relationships"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M11.L6",
+      "parent": "M11",
+      "title": "Parallel programming"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L6.T1",
+      "parent": "M11.L6",
+      "title": "Parallelism"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L6.T1.St1",
+      "parent": "M11.L6.T1",
+      "title": "Parallel.For and PLINQ"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L6.T1.St2",
+      "parent": "M11.L6.T1",
+      "title": "Partitioning"
+    },
+    {
+      "kind": "Topic",
+      "id": "M11.L6.T2",
+      "parent": "M11.L6",
+      "title": "Trade-offs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L6.T2.St1",
+      "parent": "M11.L6.T2",
+      "title": "Degree of parallelism"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M11.L6.T2.St2",
+      "parent": "M11.L6.T2",
+      "title": "Cancellation and overhead"
+    },
+    {
+      "kind": "Module",
+      "id": "M12",
+      "parent": null,
+      "title": "CLR and Runtime Internals"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M12.L1",
+      "parent": "M12",
+      "title": "IL and metadata"
+    },
+    {
+      "kind": "Topic",
+      "id": "M12.L1.T1",
+      "parent": "M12.L1",
+      "title": "Representation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L1.T1.St1",
+      "parent": "M12.L1.T1",
+      "title": "IL instructions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L1.T1.St2",
+      "parent": "M12.L1.T1",
+      "title": "Metadata tokens"
+    },
+    {
+      "kind": "Topic",
+      "id": "M12.L1.T2",
+      "parent": "M12.L1",
+      "title": "Inspection"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L1.T2.St1",
+      "parent": "M12.L1.T2",
+      "title": "Disassembly"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L1.T2.St2",
+      "parent": "M12.L1.T2",
+      "title": "Verification"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M12.L2",
+      "parent": "M12",
+      "title": "JIT compilation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M12.L2.T1",
+      "parent": "M12.L2",
+      "title": "Pipeline"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L2.T1.St1",
+      "parent": "M12.L2.T1",
+      "title": "Import and optimization"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L2.T1.St2",
+      "parent": "M12.L2.T1",
+      "title": "Native code generation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M12.L2.T2",
+      "parent": "M12.L2",
+      "title": "Optimization"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L2.T2.St1",
+      "parent": "M12.L2.T2",
+      "title": "Inlining"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L2.T2.St2",
+      "parent": "M12.L2.T2",
+      "title": "Bounds-check elimination"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M12.L3",
+      "parent": "M12",
+      "title": "Tiered compilation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M12.L3.T1",
+      "parent": "M12.L3",
+      "title": "Tiers"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L3.T1.St1",
+      "parent": "M12.L3.T1",
+      "title": "Quick JIT"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L3.T1.St2",
+      "parent": "M12.L3.T1",
+      "title": "Optimized code"
+    },
+    {
+      "kind": "Topic",
+      "id": "M12.L3.T2",
+      "parent": "M12.L3",
+      "title": "Feedback"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L3.T2.St1",
+      "parent": "M12.L3.T2",
+      "title": "Dynamic PGO"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L3.T2.St2",
+      "parent": "M12.L3.T2",
+      "title": "On-stack replacement"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M12.L4",
+      "parent": "M12",
+      "title": "Native AOT"
+    },
+    {
+      "kind": "Topic",
+      "id": "M12.L4.T1",
+      "parent": "M12.L4",
+      "title": "Publishing"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L4.T1.St1",
+      "parent": "M12.L4.T1",
+      "title": "Static analysis"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L4.T1.St2",
+      "parent": "M12.L4.T1",
+      "title": "Trimming"
+    },
+    {
+      "kind": "Topic",
+      "id": "M12.L4.T2",
+      "parent": "M12.L4",
+      "title": "Constraints"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L4.T2.St1",
+      "parent": "M12.L4.T2",
+      "title": "Reflection"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L4.T2.St2",
+      "parent": "M12.L4.T2",
+      "title": "Dynamic code generation"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M12.L5",
+      "parent": "M12",
+      "title": "Assembly loading"
+    },
+    {
+      "kind": "Topic",
+      "id": "M12.L5.T1",
+      "parent": "M12.L5",
+      "title": "Contexts"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L5.T1.St1",
+      "parent": "M12.L5.T1",
+      "title": "AssemblyLoadContext"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L5.T1.St2",
+      "parent": "M12.L5.T1",
+      "title": "Dependency resolution"
+    },
+    {
+      "kind": "Topic",
+      "id": "M12.L5.T2",
+      "parent": "M12.L5",
+      "title": "Lifetime"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L5.T2.St1",
+      "parent": "M12.L5.T2",
+      "title": "Collectible contexts"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M12.L5.T2.St2",
+      "parent": "M12.L5.T2",
+      "title": "Unloadability"
+    },
+    {
+      "kind": "Module",
+      "id": "M13",
+      "parent": null,
+      "title": "Memory Management"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M13.L1",
+      "parent": "M13",
+      "title": "Stack and heap"
+    },
+    {
+      "kind": "Topic",
+      "id": "M13.L1.T1",
+      "parent": "M13.L1",
+      "title": "Storage"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L1.T1.St1",
+      "parent": "M13.L1.T1",
+      "title": "Stack frames"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L1.T1.St2",
+      "parent": "M13.L1.T1",
+      "title": "Managed heap"
+    },
+    {
+      "kind": "Topic",
+      "id": "M13.L1.T2",
+      "parent": "M13.L1",
+      "title": "Semantics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L1.T2.St1",
+      "parent": "M13.L1.T2",
+      "title": "Inline values"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L1.T2.St2",
+      "parent": "M13.L1.T2",
+      "title": "Escape and lifetime"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M13.L2",
+      "parent": "M13",
+      "title": "Garbage collection generations"
+    },
+    {
+      "kind": "Topic",
+      "id": "M13.L2.T1",
+      "parent": "M13.L2",
+      "title": "Collection"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L2.T1.St1",
+      "parent": "M13.L2.T1",
+      "title": "Generations 0–2"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L2.T1.St2",
+      "parent": "M13.L2.T1",
+      "title": "Roots and reachability"
+    },
+    {
+      "kind": "Topic",
+      "id": "M13.L2.T2",
+      "parent": "M13.L2",
+      "title": "Modes"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L2.T2.St1",
+      "parent": "M13.L2.T2",
+      "title": "Server vs. workstation GC"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L2.T2.St2",
+      "parent": "M13.L2.T2",
+      "title": "Background collection"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M13.L3",
+      "parent": "M13",
+      "title": "Large object heap"
+    },
+    {
+      "kind": "Topic",
+      "id": "M13.L3.T1",
+      "parent": "M13.L3",
+      "title": "Allocation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L3.T1.St1",
+      "parent": "M13.L3.T1",
+      "title": "Large objects"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L3.T1.St2",
+      "parent": "M13.L3.T1",
+      "title": "Fragmentation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M13.L3.T2",
+      "parent": "M13.L3",
+      "title": "Management"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L3.T2.St1",
+      "parent": "M13.L3.T2",
+      "title": "Compaction"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L3.T2.St2",
+      "parent": "M13.L3.T2",
+      "title": "Pinned object heap"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M13.L4",
+      "parent": "M13",
+      "title": "Disposal and finalization"
+    },
+    {
+      "kind": "Topic",
+      "id": "M13.L4.T1",
+      "parent": "M13.L4",
+      "title": "Ownership"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L4.T1.St1",
+      "parent": "M13.L4.T1",
+      "title": "IDisposable"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L4.T1.St2",
+      "parent": "M13.L4.T1",
+      "title": "Using declarations"
+    },
+    {
+      "kind": "Topic",
+      "id": "M13.L4.T2",
+      "parent": "M13.L4",
+      "title": "Cleanup"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L4.T2.St1",
+      "parent": "M13.L4.T2",
+      "title": "Finalizers"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L4.T2.St2",
+      "parent": "M13.L4.T2",
+      "title": "SafeHandle and IAsyncDisposable"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M13.L5",
+      "parent": "M13",
+      "title": "Span and Memory"
+    },
+    {
+      "kind": "Topic",
+      "id": "M13.L5.T1",
+      "parent": "M13.L5",
+      "title": "Views"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L5.T1.St1",
+      "parent": "M13.L5.T1",
+      "title": "Span and ReadOnlySpan"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L5.T1.St2",
+      "parent": "M13.L5.T1",
+      "title": "Memory and ReadOnlyMemory"
+    },
+    {
+      "kind": "Topic",
+      "id": "M13.L5.T2",
+      "parent": "M13.L5",
+      "title": "Lifetime"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L5.T2.St1",
+      "parent": "M13.L5.T2",
+      "title": "Ref safety"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L5.T2.St2",
+      "parent": "M13.L5.T2",
+      "title": "Async boundaries"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M13.L6",
+      "parent": "M13",
+      "title": "Memory leaks"
+    },
+    {
+      "kind": "Topic",
+      "id": "M13.L6.T1",
+      "parent": "M13.L6",
+      "title": "Retention"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L6.T1.St1",
+      "parent": "M13.L6.T1",
+      "title": "Static roots"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L6.T1.St2",
+      "parent": "M13.L6.T1",
+      "title": "Event subscriptions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M13.L6.T2",
+      "parent": "M13.L6",
+      "title": "Diagnostics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L6.T2.St1",
+      "parent": "M13.L6.T2",
+      "title": "Heap dumps"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M13.L6.T2.St2",
+      "parent": "M13.L6.T2",
+      "title": "Root paths"
+    },
+    {
+      "kind": "Module",
+      "id": "M14",
+      "parent": null,
+      "title": "Performance Optimization"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M14.L1",
+      "parent": "M14",
+      "title": "Allocations"
+    },
+    {
+      "kind": "Topic",
+      "id": "M14.L1.T1",
+      "parent": "M14.L1",
+      "title": "Costs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L1.T1.St1",
+      "parent": "M14.L1.T1",
+      "title": "Allocation rate"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L1.T1.St2",
+      "parent": "M14.L1.T1",
+      "title": "Boxing and closures"
+    },
+    {
+      "kind": "Topic",
+      "id": "M14.L1.T2",
+      "parent": "M14.L1",
+      "title": "Reduction"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L1.T2.St1",
+      "parent": "M14.L1.T2",
+      "title": "Reuse"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L1.T2.St2",
+      "parent": "M14.L1.T2",
+      "title": "Allocation-free APIs"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M14.L2",
+      "parent": "M14",
+      "title": "Benchmarking"
+    },
+    {
+      "kind": "Topic",
+      "id": "M14.L2.T1",
+      "parent": "M14.L2",
+      "title": "Methodology"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L2.T1.St1",
+      "parent": "M14.L2.T1",
+      "title": "BenchmarkDotNet"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L2.T1.St2",
+      "parent": "M14.L2.T1",
+      "title": "Warmup and measurement"
+    },
+    {
+      "kind": "Topic",
+      "id": "M14.L2.T2",
+      "parent": "M14.L2",
+      "title": "Pitfalls"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L2.T2.St1",
+      "parent": "M14.L2.T2",
+      "title": "Dead code elimination"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L2.T2.St2",
+      "parent": "M14.L2.T2",
+      "title": "Representative workloads"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M14.L3",
+      "parent": "M14",
+      "title": "Object pooling"
+    },
+    {
+      "kind": "Topic",
+      "id": "M14.L3.T1",
+      "parent": "M14.L3",
+      "title": "Pools"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L3.T1.St1",
+      "parent": "M14.L3.T1",
+      "title": "ArrayPool"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L3.T1.St2",
+      "parent": "M14.L3.T1",
+      "title": "ObjectPool"
+    },
+    {
+      "kind": "Topic",
+      "id": "M14.L3.T2",
+      "parent": "M14.L3",
+      "title": "Safety"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L3.T2.St1",
+      "parent": "M14.L3.T2",
+      "title": "Ownership"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L3.T2.St2",
+      "parent": "M14.L3.T2",
+      "title": "Clearing and returning"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M14.L4",
+      "parent": "M14",
+      "title": "Profiling"
+    },
+    {
+      "kind": "Topic",
+      "id": "M14.L4.T1",
+      "parent": "M14.L4",
+      "title": "Tools"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L4.T1.St1",
+      "parent": "M14.L4.T1",
+      "title": "CPU sampling"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L4.T1.St2",
+      "parent": "M14.L4.T1",
+      "title": "Allocation profiling"
+    },
+    {
+      "kind": "Topic",
+      "id": "M14.L4.T2",
+      "parent": "M14.L4",
+      "title": "Analysis"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L4.T2.St1",
+      "parent": "M14.L4.T2",
+      "title": "Flame graphs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L4.T2.St2",
+      "parent": "M14.L4.T2",
+      "title": "Tracing"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M14.L5",
+      "parent": "M14",
+      "title": "CPU and memory optimization"
+    },
+    {
+      "kind": "Topic",
+      "id": "M14.L5.T1",
+      "parent": "M14.L5",
+      "title": "CPU"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L5.T1.St1",
+      "parent": "M14.L5.T1",
+      "title": "Algorithmic improvements"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L5.T1.St2",
+      "parent": "M14.L5.T1",
+      "title": "Cache locality"
+    },
+    {
+      "kind": "Topic",
+      "id": "M14.L5.T2",
+      "parent": "M14.L5",
+      "title": "Memory"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L5.T2.St1",
+      "parent": "M14.L5.T2",
+      "title": "Data layout"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M14.L5.T2.St2",
+      "parent": "M14.L5.T2",
+      "title": "Allocation and retention"
+    },
+    {
+      "kind": "Module",
+      "id": "M15",
+      "parent": null,
+      "title": "ASP.NET Core"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M15.L1",
+      "parent": "M15",
+      "title": "Request pipeline"
+    },
+    {
+      "kind": "Topic",
+      "id": "M15.L1.T1",
+      "parent": "M15.L1",
+      "title": "Hosting"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L1.T1.St1",
+      "parent": "M15.L1.T1",
+      "title": "Kestrel"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L1.T1.St2",
+      "parent": "M15.L1.T1",
+      "title": "Request lifecycle"
+    },
+    {
+      "kind": "Topic",
+      "id": "M15.L1.T2",
+      "parent": "M15.L1",
+      "title": "Execution"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L1.T2.St1",
+      "parent": "M15.L1.T2",
+      "title": "Routing"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L1.T2.St2",
+      "parent": "M15.L1.T2",
+      "title": "Endpoint execution"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M15.L2",
+      "parent": "M15",
+      "title": "Middleware"
+    },
+    {
+      "kind": "Topic",
+      "id": "M15.L2.T1",
+      "parent": "M15.L2",
+      "title": "Composition"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L2.T1.St1",
+      "parent": "M15.L2.T1",
+      "title": "Request delegates"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L2.T1.St2",
+      "parent": "M15.L2.T1",
+      "title": "Ordering"
+    },
+    {
+      "kind": "Topic",
+      "id": "M15.L2.T2",
+      "parent": "M15.L2",
+      "title": "Design"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L2.T2.St1",
+      "parent": "M15.L2.T2",
+      "title": "Short circuiting"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L2.T2.St2",
+      "parent": "M15.L2.T2",
+      "title": "Exception handling"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M15.L3",
+      "parent": "M15",
+      "title": "Dependency injection lifetimes"
+    },
+    {
+      "kind": "Topic",
+      "id": "M15.L3.T1",
+      "parent": "M15.L3",
+      "title": "Lifetimes"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L3.T1.St1",
+      "parent": "M15.L3.T1",
+      "title": "Singleton and scoped"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L3.T1.St2",
+      "parent": "M15.L3.T1",
+      "title": "Transient"
+    },
+    {
+      "kind": "Topic",
+      "id": "M15.L3.T2",
+      "parent": "M15.L3",
+      "title": "Pitfalls"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L3.T2.St1",
+      "parent": "M15.L3.T2",
+      "title": "Captive dependencies"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L3.T2.St2",
+      "parent": "M15.L3.T2",
+      "title": "Disposal and scopes"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M15.L4",
+      "parent": "M15",
+      "title": "Filters"
+    },
+    {
+      "kind": "Topic",
+      "id": "M15.L4.T1",
+      "parent": "M15.L4",
+      "title": "MVC filters"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L4.T1.St1",
+      "parent": "M15.L4.T1",
+      "title": "Authorization and resource filters"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L4.T1.St2",
+      "parent": "M15.L4.T1",
+      "title": "Action and exception filters"
+    },
+    {
+      "kind": "Topic",
+      "id": "M15.L4.T2",
+      "parent": "M15.L4",
+      "title": "Endpoints"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L4.T2.St1",
+      "parent": "M15.L4.T2",
+      "title": "Result filters"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L4.T2.St2",
+      "parent": "M15.L4.T2",
+      "title": "Endpoint filters"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M15.L5",
+      "parent": "M15",
+      "title": "Web API design"
+    },
+    {
+      "kind": "Topic",
+      "id": "M15.L5.T1",
+      "parent": "M15.L5",
+      "title": "Contracts"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L5.T1.St1",
+      "parent": "M15.L5.T1",
+      "title": "HTTP semantics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L5.T1.St2",
+      "parent": "M15.L5.T1",
+      "title": "Validation and problem details"
+    },
+    {
+      "kind": "Topic",
+      "id": "M15.L5.T2",
+      "parent": "M15.L5",
+      "title": "Evolution"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L5.T2.St1",
+      "parent": "M15.L5.T2",
+      "title": "Versioning"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L5.T2.St2",
+      "parent": "M15.L5.T2",
+      "title": "Pagination and idempotency"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M15.L6",
+      "parent": "M15",
+      "title": "Authentication and authorization"
+    },
+    {
+      "kind": "Topic",
+      "id": "M15.L6.T1",
+      "parent": "M15.L6",
+      "title": "Identity"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L6.T1.St1",
+      "parent": "M15.L6.T1",
+      "title": "Authentication schemes"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L6.T1.St2",
+      "parent": "M15.L6.T1",
+      "title": "JWT and cookies"
+    },
+    {
+      "kind": "Topic",
+      "id": "M15.L6.T2",
+      "parent": "M15.L6",
+      "title": "Access"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L6.T2.St1",
+      "parent": "M15.L6.T2",
+      "title": "Policies and claims"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M15.L6.T2.St2",
+      "parent": "M15.L6.T2",
+      "title": "Resource authorization"
+    },
+    {
+      "kind": "Module",
+      "id": "M16",
+      "parent": null,
+      "title": "Entity Framework Core"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M16.L1",
+      "parent": "M16",
+      "title": "Change tracking"
+    },
+    {
+      "kind": "Topic",
+      "id": "M16.L1.T1",
+      "parent": "M16.L1",
+      "title": "Tracking"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L1.T1.St1",
+      "parent": "M16.L1.T1",
+      "title": "Entity states"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L1.T1.St2",
+      "parent": "M16.L1.T1",
+      "title": "Identity resolution"
+    },
+    {
+      "kind": "Topic",
+      "id": "M16.L1.T2",
+      "parent": "M16.L1",
+      "title": "Performance"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L1.T2.St1",
+      "parent": "M16.L1.T2",
+      "title": "No-tracking queries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L1.T2.St2",
+      "parent": "M16.L1.T2",
+      "title": "DetectChanges"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M16.L2",
+      "parent": "M16",
+      "title": "Query translation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M16.L2.T1",
+      "parent": "M16.L2",
+      "title": "Pipeline"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L2.T1.St1",
+      "parent": "M16.L2.T1",
+      "title": "Expression translation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L2.T1.St2",
+      "parent": "M16.L2.T1",
+      "title": "SQL generation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M16.L2.T2",
+      "parent": "M16.L2",
+      "title": "Pitfalls"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L2.T2.St1",
+      "parent": "M16.L2.T2",
+      "title": "Client evaluation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L2.T2.St2",
+      "parent": "M16.L2.T2",
+      "title": "Query shape"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M16.L3",
+      "parent": "M16",
+      "title": "Loading strategies"
+    },
+    {
+      "kind": "Topic",
+      "id": "M16.L3.T1",
+      "parent": "M16.L3",
+      "title": "Relationships"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L3.T1.St1",
+      "parent": "M16.L3.T1",
+      "title": "Eager loading"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L3.T1.St2",
+      "parent": "M16.L3.T1",
+      "title": "Explicit and lazy loading"
+    },
+    {
+      "kind": "Topic",
+      "id": "M16.L3.T2",
+      "parent": "M16.L3",
+      "title": "Trade-offs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L3.T2.St1",
+      "parent": "M16.L3.T2",
+      "title": "N+1 queries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L3.T2.St2",
+      "parent": "M16.L3.T2",
+      "title": "Split queries"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M16.L4",
+      "parent": "M16",
+      "title": "Transactions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M16.L4.T1",
+      "parent": "M16.L4",
+      "title": "Atomicity"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L4.T1.St1",
+      "parent": "M16.L4.T1",
+      "title": "SaveChanges transactions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L4.T1.St2",
+      "parent": "M16.L4.T1",
+      "title": "Explicit transactions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M16.L4.T2",
+      "parent": "M16.L4",
+      "title": "Reliability"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L4.T2.St1",
+      "parent": "M16.L4.T2",
+      "title": "Savepoints"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L4.T2.St2",
+      "parent": "M16.L4.T2",
+      "title": "Execution strategies"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M16.L5",
+      "parent": "M16",
+      "title": "Concurrency"
+    },
+    {
+      "kind": "Topic",
+      "id": "M16.L5.T1",
+      "parent": "M16.L5",
+      "title": "Optimistic concurrency"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L5.T1.St1",
+      "parent": "M16.L5.T1",
+      "title": "Concurrency tokens"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L5.T1.St2",
+      "parent": "M16.L5.T1",
+      "title": "Conflict detection"
+    },
+    {
+      "kind": "Topic",
+      "id": "M16.L5.T2",
+      "parent": "M16.L5",
+      "title": "Resolution"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L5.T2.St1",
+      "parent": "M16.L5.T2",
+      "title": "Retry and merge"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L5.T2.St2",
+      "parent": "M16.L5.T2",
+      "title": "Isolation levels"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M16.L6",
+      "parent": "M16",
+      "title": "Query optimization"
+    },
+    {
+      "kind": "Topic",
+      "id": "M16.L6.T1",
+      "parent": "M16.L6",
+      "title": "SQL"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L6.T1.St1",
+      "parent": "M16.L6.T1",
+      "title": "Indexes and execution plans"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L6.T1.St2",
+      "parent": "M16.L6.T1",
+      "title": "Projection"
+    },
+    {
+      "kind": "Topic",
+      "id": "M16.L6.T2",
+      "parent": "M16.L6",
+      "title": "EF costs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L6.T2.St1",
+      "parent": "M16.L6.T2",
+      "title": "Compiled queries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M16.L6.T2.St2",
+      "parent": "M16.L6.T2",
+      "title": "Batching"
+    },
+    {
+      "kind": "Module",
+      "id": "M17",
+      "parent": null,
+      "title": "Advanced C#"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M17.L1",
+      "parent": "M17",
+      "title": "Reflection"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L1.T1",
+      "parent": "M17.L1",
+      "title": "Inspection"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L1.T1.St1",
+      "parent": "M17.L1.T1",
+      "title": "Type and member metadata"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L1.T1.St2",
+      "parent": "M17.L1.T1",
+      "title": "Binding flags"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L1.T2",
+      "parent": "M17.L1",
+      "title": "Execution"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L1.T2.St1",
+      "parent": "M17.L1.T2",
+      "title": "Invocation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L1.T2.St2",
+      "parent": "M17.L1.T2",
+      "title": "Caching and trimming"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M17.L2",
+      "parent": "M17",
+      "title": "Attributes"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L2.T1",
+      "parent": "M17.L2",
+      "title": "Metadata"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L2.T1.St1",
+      "parent": "M17.L2.T1",
+      "title": "Attribute declarations"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L2.T1.St2",
+      "parent": "M17.L2.T1",
+      "title": "Attribute targets"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L2.T2",
+      "parent": "M17.L2",
+      "title": "Consumption"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L2.T2.St1",
+      "parent": "M17.L2.T2",
+      "title": "Reflection"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L2.T2.St2",
+      "parent": "M17.L2.T2",
+      "title": "Source generators"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M17.L3",
+      "parent": "M17",
+      "title": "Dynamic programming"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L3.T1",
+      "parent": "M17.L3",
+      "title": "Binding"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L3.T1.St1",
+      "parent": "M17.L3.T1",
+      "title": "Dynamic language runtime"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L3.T1.St2",
+      "parent": "M17.L3.T1",
+      "title": "Call sites"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L3.T2",
+      "parent": "M17.L3",
+      "title": "Trade-offs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L3.T2.St1",
+      "parent": "M17.L3.T2",
+      "title": "Runtime failures"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L3.T2.St2",
+      "parent": "M17.L3.T2",
+      "title": "Performance"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M17.L4",
+      "parent": "M17",
+      "title": "Expression trees"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L4.T1",
+      "parent": "M17.L4",
+      "title": "Construction"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L4.T1.St1",
+      "parent": "M17.L4.T1",
+      "title": "Expression factories"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L4.T1.St2",
+      "parent": "M17.L4.T1",
+      "title": "Parameter binding"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L4.T2",
+      "parent": "M17.L4",
+      "title": "Transformation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L4.T2.St1",
+      "parent": "M17.L4.T2",
+      "title": "Visitors"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L4.T2.St2",
+      "parent": "M17.L4.T2",
+      "title": "Compiled delegates"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M17.L5",
+      "parent": "M17",
+      "title": "Advanced type system"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L5.T1",
+      "parent": "M17.L5",
+      "title": "Types"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L5.T1.St1",
+      "parent": "M17.L5.T1",
+      "title": "Generic math"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L5.T1.St2",
+      "parent": "M17.L5.T1",
+      "title": "Static abstract interface members"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L5.T2",
+      "parent": "M17.L5",
+      "title": "Safety"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L5.T2.St1",
+      "parent": "M17.L5.T2",
+      "title": "Ref safety"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L5.T2.St2",
+      "parent": "M17.L5.T2",
+      "title": "Variance interactions"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M17.L6",
+      "parent": "M17",
+      "title": "Advanced language features"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L6.T1",
+      "parent": "M17.L6",
+      "title": "Modern syntax"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L6.T1.St1",
+      "parent": "M17.L6.T1",
+      "title": "Pattern matching"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L6.T1.St2",
+      "parent": "M17.L6.T1",
+      "title": "Collection expressions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L6.T2",
+      "parent": "M17.L6",
+      "title": "Modern design"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L6.T2.St1",
+      "parent": "M17.L6.T2",
+      "title": "Required members"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L6.T2.St2",
+      "parent": "M17.L6.T2",
+      "title": "Primary constructors"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L6.T2.St3",
+      "parent": "M17.L6.T2",
+      "title": "Extension members"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M17.L7",
+      "parent": "M17",
+      "title": "Unsafe code"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L7.T1",
+      "parent": "M17.L7",
+      "title": "Memory"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L7.T1.St1",
+      "parent": "M17.L7.T1",
+      "title": "Pointers"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L7.T1.St2",
+      "parent": "M17.L7.T1",
+      "title": "Fixed and pinning"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L7.T2",
+      "parent": "M17.L7",
+      "title": "Safety"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L7.T2.St1",
+      "parent": "M17.L7.T2",
+      "title": "Native memory"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L7.T2.St2",
+      "parent": "M17.L7.T2",
+      "title": "Bounds and lifetime"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M17.L8",
+      "parent": "M17",
+      "title": "Runtime code generation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L8.T1",
+      "parent": "M17.L8",
+      "title": "Generation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L8.T1.St1",
+      "parent": "M17.L8.T1",
+      "title": "Reflection.Emit"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L8.T1.St2",
+      "parent": "M17.L8.T1",
+      "title": "DynamicMethod"
+    },
+    {
+      "kind": "Topic",
+      "id": "M17.L8.T2",
+      "parent": "M17.L8",
+      "title": "Alternatives"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L8.T2.St1",
+      "parent": "M17.L8.T2",
+      "title": "Source generators"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M17.L8.T2.St2",
+      "parent": "M17.L8.T2",
+      "title": "AOT compatibility"
+    },
+    {
+      "kind": "Module",
+      "id": "M18",
+      "parent": null,
+      "title": "Software Architecture and Design"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M18.L1",
+      "parent": "M18",
+      "title": "SOLID principles"
+    },
+    {
+      "kind": "Topic",
+      "id": "M18.L1.T1",
+      "parent": "M18.L1",
+      "title": "Principles"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L1.T1.St1",
+      "parent": "M18.L1.T1",
+      "title": "Single responsibility and open-closed"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L1.T1.St2",
+      "parent": "M18.L1.T1",
+      "title": "Liskov substitution"
+    },
+    {
+      "kind": "Topic",
+      "id": "M18.L1.T2",
+      "parent": "M18.L1",
+      "title": "Boundaries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L1.T2.St1",
+      "parent": "M18.L1.T2",
+      "title": "Interface segregation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L1.T2.St2",
+      "parent": "M18.L1.T2",
+      "title": "Dependency inversion"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M18.L2",
+      "parent": "M18",
+      "title": "Design patterns"
+    },
+    {
+      "kind": "Topic",
+      "id": "M18.L2.T1",
+      "parent": "M18.L2",
+      "title": "Creation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L2.T1.St1",
+      "parent": "M18.L2.T1",
+      "title": "Factory and builder"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L2.T1.St2",
+      "parent": "M18.L2.T1",
+      "title": "Dependency injection"
+    },
+    {
+      "kind": "Topic",
+      "id": "M18.L2.T2",
+      "parent": "M18.L2",
+      "title": "Behavior and structure"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L2.T2.St1",
+      "parent": "M18.L2.T2",
+      "title": "Strategy and decorator"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L2.T2.St2",
+      "parent": "M18.L2.T2",
+      "title": "Adapter and observer"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M18.L3",
+      "parent": "M18",
+      "title": "Clean architecture"
+    },
+    {
+      "kind": "Topic",
+      "id": "M18.L3.T1",
+      "parent": "M18.L3",
+      "title": "Boundaries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L3.T1.St1",
+      "parent": "M18.L3.T1",
+      "title": "Dependency rule"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L3.T1.St2",
+      "parent": "M18.L3.T1",
+      "title": "Use cases"
+    },
+    {
+      "kind": "Topic",
+      "id": "M18.L3.T2",
+      "parent": "M18.L3",
+      "title": "Implementation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L3.T2.St1",
+      "parent": "M18.L3.T2",
+      "title": "Ports and adapters"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L3.T2.St2",
+      "parent": "M18.L3.T2",
+      "title": "Infrastructure isolation"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M18.L4",
+      "parent": "M18",
+      "title": "Domain-driven design (DDD)"
+    },
+    {
+      "kind": "Topic",
+      "id": "M18.L4.T1",
+      "parent": "M18.L4",
+      "title": "Modeling"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L4.T1.St1",
+      "parent": "M18.L4.T1",
+      "title": "Entities and value objects"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L4.T1.St2",
+      "parent": "M18.L4.T1",
+      "title": "Aggregates"
+    },
+    {
+      "kind": "Topic",
+      "id": "M18.L4.T2",
+      "parent": "M18.L4",
+      "title": "Boundaries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L4.T2.St1",
+      "parent": "M18.L4.T2",
+      "title": "Bounded contexts"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L4.T2.St2",
+      "parent": "M18.L4.T2",
+      "title": "Domain events"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M18.L5",
+      "parent": "M18",
+      "title": "Command Query Responsibility Segregation (CQRS)"
+    },
+    {
+      "kind": "Topic",
+      "id": "M18.L5.T1",
+      "parent": "M18.L5",
+      "title": "Separation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L5.T1.St1",
+      "parent": "M18.L5.T1",
+      "title": "Commands and queries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L5.T1.St2",
+      "parent": "M18.L5.T1",
+      "title": "Read models"
+    },
+    {
+      "kind": "Topic",
+      "id": "M18.L5.T2",
+      "parent": "M18.L5",
+      "title": "Trade-offs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L5.T2.St1",
+      "parent": "M18.L5.T2",
+      "title": "Consistency"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L5.T2.St2",
+      "parent": "M18.L5.T2",
+      "title": "Operational complexity"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M18.L6",
+      "parent": "M18",
+      "title": "Event-driven architecture"
+    },
+    {
+      "kind": "Topic",
+      "id": "M18.L6.T1",
+      "parent": "M18.L6",
+      "title": "Events"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L6.T1.St1",
+      "parent": "M18.L6.T1",
+      "title": "Domain vs. integration events"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L6.T1.St2",
+      "parent": "M18.L6.T1",
+      "title": "Event contracts"
+    },
+    {
+      "kind": "Topic",
+      "id": "M18.L6.T2",
+      "parent": "M18.L6",
+      "title": "Reliability"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L6.T2.St1",
+      "parent": "M18.L6.T2",
+      "title": "Outbox"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M18.L6.T2.St2",
+      "parent": "M18.L6.T2",
+      "title": "Ordering and replay"
+    },
+    {
+      "kind": "Module",
+      "id": "M19",
+      "parent": null,
+      "title": "Distributed Systems"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M19.L1",
+      "parent": "M19",
+      "title": "Microservices"
+    },
+    {
+      "kind": "Topic",
+      "id": "M19.L1.T1",
+      "parent": "M19.L1",
+      "title": "Boundaries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L1.T1.St1",
+      "parent": "M19.L1.T1",
+      "title": "Service decomposition"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L1.T1.St2",
+      "parent": "M19.L1.T1",
+      "title": "Independent deployment"
+    },
+    {
+      "kind": "Topic",
+      "id": "M19.L1.T2",
+      "parent": "M19.L1",
+      "title": "Trade-offs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L1.T2.St1",
+      "parent": "M19.L1.T2",
+      "title": "Network failures"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L1.T2.St2",
+      "parent": "M19.L1.T2",
+      "title": "Data ownership"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M19.L2",
+      "parent": "M19",
+      "title": "Messaging"
+    },
+    {
+      "kind": "Topic",
+      "id": "M19.L2.T1",
+      "parent": "M19.L2",
+      "title": "Delivery"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L2.T1.St1",
+      "parent": "M19.L2.T1",
+      "title": "Queues and topics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L2.T1.St2",
+      "parent": "M19.L2.T1",
+      "title": "Delivery guarantees"
+    },
+    {
+      "kind": "Topic",
+      "id": "M19.L2.T2",
+      "parent": "M19.L2",
+      "title": "Reliability"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L2.T2.St1",
+      "parent": "M19.L2.T2",
+      "title": "Retries and dead letters"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L2.T2.St2",
+      "parent": "M19.L2.T2",
+      "title": "Ordering"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M19.L3",
+      "parent": "M19",
+      "title": "Caching"
+    },
+    {
+      "kind": "Topic",
+      "id": "M19.L3.T1",
+      "parent": "M19.L3",
+      "title": "Strategies"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L3.T1.St1",
+      "parent": "M19.L3.T1",
+      "title": "Cache-aside"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L3.T1.St2",
+      "parent": "M19.L3.T1",
+      "title": "Distributed caching"
+    },
+    {
+      "kind": "Topic",
+      "id": "M19.L3.T2",
+      "parent": "M19.L3",
+      "title": "Correctness"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L3.T2.St1",
+      "parent": "M19.L3.T2",
+      "title": "Invalidation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L3.T2.St2",
+      "parent": "M19.L3.T2",
+      "title": "Stampede prevention"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M19.L4",
+      "parent": "M19",
+      "title": "Idempotency"
+    },
+    {
+      "kind": "Topic",
+      "id": "M19.L4.T1",
+      "parent": "M19.L4",
+      "title": "Semantics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L4.T1.St1",
+      "parent": "M19.L4.T1",
+      "title": "Idempotency keys"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L4.T1.St2",
+      "parent": "M19.L4.T1",
+      "title": "Deduplication"
+    },
+    {
+      "kind": "Topic",
+      "id": "M19.L4.T2",
+      "parent": "M19.L4",
+      "title": "Implementation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L4.T2.St1",
+      "parent": "M19.L4.T2",
+      "title": "Atomic persistence"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L4.T2.St2",
+      "parent": "M19.L4.T2",
+      "title": "Retry safety"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M19.L5",
+      "parent": "M19",
+      "title": "Resilience"
+    },
+    {
+      "kind": "Topic",
+      "id": "M19.L5.T1",
+      "parent": "M19.L5",
+      "title": "Failures"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L5.T1.St1",
+      "parent": "M19.L5.T1",
+      "title": "Timeouts and retries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L5.T1.St2",
+      "parent": "M19.L5.T1",
+      "title": "Circuit breakers"
+    },
+    {
+      "kind": "Topic",
+      "id": "M19.L5.T2",
+      "parent": "M19.L5",
+      "title": "Isolation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L5.T2.St1",
+      "parent": "M19.L5.T2",
+      "title": "Bulkheads"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L5.T2.St2",
+      "parent": "M19.L5.T2",
+      "title": "Backpressure"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M19.L6",
+      "parent": "M19",
+      "title": "Distributed transactions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M19.L6.T1",
+      "parent": "M19.L6",
+      "title": "Consistency"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L6.T1.St1",
+      "parent": "M19.L6.T1",
+      "title": "Two-phase commit"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L6.T1.St2",
+      "parent": "M19.L6.T1",
+      "title": "Saga patterns"
+    },
+    {
+      "kind": "Topic",
+      "id": "M19.L6.T2",
+      "parent": "M19.L6",
+      "title": "Reliability"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L6.T2.St1",
+      "parent": "M19.L6.T2",
+      "title": "Transactional outbox"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M19.L6.T2.St2",
+      "parent": "M19.L6.T2",
+      "title": "Compensation"
+    },
+    {
+      "kind": "Module",
+      "id": "M20",
+      "parent": null,
+      "title": "Testing and Diagnostics"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M20.L1",
+      "parent": "M20",
+      "title": "Unit testing"
+    },
+    {
+      "kind": "Topic",
+      "id": "M20.L1.T1",
+      "parent": "M20.L1",
+      "title": "Fundamentals"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L1.T1.St1",
+      "parent": "M20.L1.T1",
+      "title": "Arrange-act-assert"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L1.T1.St2",
+      "parent": "M20.L1.T1",
+      "title": "Test isolation"
+    },
+    {
+      "kind": "Topic",
+      "id": "M20.L1.T2",
+      "parent": "M20.L1",
+      "title": "Design"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L1.T2.St1",
+      "parent": "M20.L1.T2",
+      "title": "Parameterized tests"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L1.T2.St2",
+      "parent": "M20.L1.T2",
+      "title": "Behavior vs. implementation"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M20.L2",
+      "parent": "M20",
+      "title": "Integration testing"
+    },
+    {
+      "kind": "Topic",
+      "id": "M20.L2.T1",
+      "parent": "M20.L2",
+      "title": "Infrastructure"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L2.T1.St1",
+      "parent": "M20.L2.T1",
+      "title": "WebApplicationFactory"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L2.T1.St2",
+      "parent": "M20.L2.T1",
+      "title": "Test databases"
+    },
+    {
+      "kind": "Topic",
+      "id": "M20.L2.T2",
+      "parent": "M20.L2",
+      "title": "Reliability"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L2.T2.St1",
+      "parent": "M20.L2.T2",
+      "title": "Test containers"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L2.T2.St2",
+      "parent": "M20.L2.T2",
+      "title": "Deterministic cleanup"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M20.L3",
+      "parent": "M20",
+      "title": "Mocking"
+    },
+    {
+      "kind": "Topic",
+      "id": "M20.L3.T1",
+      "parent": "M20.L3",
+      "title": "Test doubles"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L3.T1.St1",
+      "parent": "M20.L3.T1",
+      "title": "Mocks and stubs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L3.T1.St2",
+      "parent": "M20.L3.T1",
+      "title": "Fakes"
+    },
+    {
+      "kind": "Topic",
+      "id": "M20.L3.T2",
+      "parent": "M20.L3",
+      "title": "Trade-offs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L3.T2.St1",
+      "parent": "M20.L3.T2",
+      "title": "Interaction testing"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L3.T2.St2",
+      "parent": "M20.L3.T2",
+      "title": "Over-mocking"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M20.L4",
+      "parent": "M20",
+      "title": "Structured logging"
+    },
+    {
+      "kind": "Topic",
+      "id": "M20.L4.T1",
+      "parent": "M20.L4",
+      "title": "Events"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L4.T1.St1",
+      "parent": "M20.L4.T1",
+      "title": "Message templates"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L4.T1.St2",
+      "parent": "M20.L4.T1",
+      "title": "Log scopes"
+    },
+    {
+      "kind": "Topic",
+      "id": "M20.L4.T2",
+      "parent": "M20.L4",
+      "title": "Operations"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L4.T2.St1",
+      "parent": "M20.L4.T2",
+      "title": "Correlation IDs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L4.T2.St2",
+      "parent": "M20.L4.T2",
+      "title": "Sensitive data handling"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M20.L5",
+      "parent": "M20",
+      "title": "Distributed tracing"
+    },
+    {
+      "kind": "Topic",
+      "id": "M20.L5.T1",
+      "parent": "M20.L5",
+      "title": "Telemetry"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L5.T1.St1",
+      "parent": "M20.L5.T1",
+      "title": "Activity and spans"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L5.T1.St2",
+      "parent": "M20.L5.T1",
+      "title": "OpenTelemetry"
+    },
+    {
+      "kind": "Topic",
+      "id": "M20.L5.T2",
+      "parent": "M20.L5",
+      "title": "Analysis"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L5.T2.St1",
+      "parent": "M20.L5.T2",
+      "title": "Trace propagation"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M20.L5.T2.St2",
+      "parent": "M20.L5.T2",
+      "title": "Sampling"
+    },
+    {
+      "kind": "Module",
+      "id": "M21",
+      "parent": null,
+      "title": "Technical Interview Practice"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M21.L1",
+      "parent": "M21",
+      "title": "Advanced C# questions"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L1.T1",
+      "parent": "M21.L1",
+      "title": "Language"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L1.T1.St1",
+      "parent": "M21.L1.T1",
+      "title": "Type semantics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L1.T1.St2",
+      "parent": "M21.L1.T1",
+      "title": "Generics and dispatch"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L1.T2",
+      "parent": "M21.L1",
+      "title": "Runtime"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L1.T2.St1",
+      "parent": "M21.L1.T2",
+      "title": "GC and JIT"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L1.T2.St2",
+      "parent": "M21.L1.T2",
+      "title": "Async and concurrency"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M21.L2",
+      "parent": "M21",
+      "title": "Predict the output"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L2.T1",
+      "parent": "M21.L2",
+      "title": "Semantics"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L2.T1.St1",
+      "parent": "M21.L2.T1",
+      "title": "Copying and equality"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L2.T1.St2",
+      "parent": "M21.L2.T1",
+      "title": "Closures"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L2.T2",
+      "parent": "M21.L2",
+      "title": "Execution"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L2.T2.St1",
+      "parent": "M21.L2.T2",
+      "title": "Async ordering"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L2.T2.St2",
+      "parent": "M21.L2.T2",
+      "title": "Exception flow"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M21.L3",
+      "parent": "M21",
+      "title": "Identify the bug"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L3.T1",
+      "parent": "M21.L3",
+      "title": "Correctness"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L3.T1.St1",
+      "parent": "M21.L3.T1",
+      "title": "Race conditions"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L3.T1.St2",
+      "parent": "M21.L3.T1",
+      "title": "Lifetime errors"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L3.T2",
+      "parent": "M21.L3",
+      "title": "Performance"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L3.T2.St1",
+      "parent": "M21.L3.T2",
+      "title": "Allocation traps"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L3.T2.St2",
+      "parent": "M21.L3.T2",
+      "title": "Query inefficiencies"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M21.L4",
+      "parent": "M21",
+      "title": "Code review"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L4.T1",
+      "parent": "M21.L4",
+      "title": "Quality"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L4.T1.St1",
+      "parent": "M21.L4.T1",
+      "title": "API contracts"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L4.T1.St2",
+      "parent": "M21.L4.T1",
+      "title": "Maintainability"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L4.T2",
+      "parent": "M21.L4",
+      "title": "Production"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L4.T2.St1",
+      "parent": "M21.L4.T2",
+      "title": "Security boundaries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L4.T2.St2",
+      "parent": "M21.L4.T2",
+      "title": "Reliability"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M21.L5",
+      "parent": "M21",
+      "title": "Live coding"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L5.T1",
+      "parent": "M21.L5",
+      "title": "Algorithms"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L5.T1.St1",
+      "parent": "M21.L5.T1",
+      "title": "Collections and hashing"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L5.T1.St2",
+      "parent": "M21.L5.T1",
+      "title": "Complexity"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L5.T2",
+      "parent": "M21.L5",
+      "title": "Engineering"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L5.T2.St1",
+      "parent": "M21.L5.T2",
+      "title": "Async APIs"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L5.T2.St2",
+      "parent": "M21.L5.T2",
+      "title": "Tests and edge cases"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M21.L6",
+      "parent": "M21",
+      "title": "System design"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L6.T1",
+      "parent": "M21.L6",
+      "title": "Architecture"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L6.T1.St1",
+      "parent": "M21.L6.T1",
+      "title": "Requirements and boundaries"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L6.T1.St2",
+      "parent": "M21.L6.T1",
+      "title": "Data and messaging"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L6.T2",
+      "parent": "M21.L6",
+      "title": "Operations"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L6.T2.St1",
+      "parent": "M21.L6.T2",
+      "title": "Scaling and resilience"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L6.T2.St2",
+      "parent": "M21.L6.T2",
+      "title": "Observability"
+    },
+    {
+      "kind": "Lesson",
+      "id": "M21.L7",
+      "parent": "M21",
+      "title": "Mock technical interviews"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L7.T1",
+      "parent": "M21.L7",
+      "title": "Practice"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L7.T1.St1",
+      "parent": "M21.L7.T1",
+      "title": "Senior engineering interview"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L7.T1.St2",
+      "parent": "M21.L7.T1",
+      "title": "Lead and principal interview"
+    },
+    {
+      "kind": "Topic",
+      "id": "M21.L7.T2",
+      "parent": "M21.L7",
+      "title": "Feedback"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L7.T2.St1",
+      "parent": "M21.L7.T2",
+      "title": "Scoring and gaps"
+    },
+    {
+      "kind": "Subtopic",
+      "id": "M21.L7.T2.St2",
+      "parent": "M21.L7.T2",
+      "title": "Targeted revision"
+    }
+  ]
+}

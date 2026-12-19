@@ -1,0 +1,40 @@
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import {
+    configurationSchema,
+    curriculumSchema,
+    manifestSchema,
+    parseTutorial,
+} from "../core/schemas";
+import type { Manifest, TutorialDocument, CanonicalNode } from "../core/model";
+import type { z } from "zod";
+export const dataApi = createApi({
+    reducerPath: "dataApi",
+    baseQuery: fetchBaseQuery({ baseUrl: `${import.meta.env.BASE_URL}data/` }),
+    keepUnusedDataFor: 300,
+    endpoints: (builder) => ({
+        curriculum: builder.query<
+            {
+                schemaVersion: 1;
+                nodes: CanonicalNode[];
+            },
+            void
+        >({
+            query: () => "curriculum.json",
+            transformResponse: (data: unknown) => curriculumSchema.parse(data),
+        }),
+        manifest: builder.query<Manifest, void>({
+            query: () => "manifest.json",
+            transformResponse: (data: unknown) => manifestSchema.parse(data),
+        }),
+        configuration: builder.query<z.infer<typeof configurationSchema>, void>({
+            query: () => "configuration.json",
+            transformResponse: (data: unknown) => configurationSchema.parse(data),
+        }),
+        document: builder.query<TutorialDocument, string>({
+            query: (path) => path,
+            transformResponse: (data: unknown) => parseTutorial(data),
+        }),
+    }),
+});
+export const { useCurriculumQuery, useManifestQuery, useConfigurationQuery, useDocumentQuery } =
+    dataApi;
