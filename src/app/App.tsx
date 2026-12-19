@@ -1,3 +1,4 @@
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { Alert, AppBar, Box, Button, CircularProgress, Container, Stack, Toolbar, Typography } from "@mui/material";
 import { useCallback, useMemo } from "react";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
@@ -16,6 +17,7 @@ const noNodes: CanonicalNode[] = [];
 const noDocuments: DocumentIndex[] = [];
 
 export function App({ retrySave }: { retrySave: () => void }) {
+    const componentPath = useComponentPath("App");
     const nav = useNavigate();
     const dispatch = useAppDispatch();
 
@@ -90,8 +92,9 @@ export function App({ retrySave }: { retrySave: () => void }) {
             </Box>
         );
     return (
+        <ComponentScope name="App">
         <CourseContext.Provider value={context}>
-            <AppBar position="sticky" color="primary" elevation={0}>
+            <AppBar data-testid={"App"} data-component-path={componentPath} position="sticky" color="primary" elevation={0}>
                 <Toolbar sx={{ gap: 0.5, flexWrap: "wrap", minHeight: 64 }}>
                     <Button
                         color="inherit"
@@ -152,5 +155,6 @@ export function App({ retrySave }: { retrySave: () => void }) {
                 </Stack>
             </Container>
         </CourseContext.Provider>
+        </ComponentScope>
     );
 }

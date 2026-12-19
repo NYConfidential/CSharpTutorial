@@ -1,3 +1,4 @@
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { Capacitor } from "@capacitor/core";
 import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
@@ -46,6 +47,7 @@ async function downloadJson(name: string, value: unknown) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export function DataTransfer() {
+    const componentPath = useComponentPath("DataTransfer");
     const { indexes, navigateTo } = useCourse();
     const snapshot = useAppSelector(selectLearning);
     const dispatch = useAppDispatch();
@@ -114,8 +116,9 @@ export function DataTransfer() {
         setPending(null);
     }
     return (
+        <ComponentScope name="DataTransfer">
         <>
-            <Button
+            <Button data-testid={"DataTransfer"} data-component-path={componentPath}
                 color="inherit"
                 onClick={() => {
                     setOpen(true);
@@ -225,5 +228,6 @@ export function DataTransfer() {
                 </DialogActions>
             </Dialog>
         </>
+        </ComponentScope>
     );
 }

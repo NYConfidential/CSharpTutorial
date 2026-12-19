@@ -1,3 +1,4 @@
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import {
     Box,
     Button,
@@ -43,6 +44,7 @@ export function BookmarkHeading({
     compact?: boolean;
     extra?: ReactNode;
 }) {
+    const componentPath = useComponentPath("BookmarkHeading");
     const { mark } = useCourse();
 
     const checked = useAppSelector(
@@ -50,7 +52,8 @@ export function BookmarkHeading({
     );
 
     return (
-        <Stack
+        <ComponentScope name="BookmarkHeading">
+        <Stack data-testid={`BookmarkHeading.${id}`} data-component-path={componentPath}
             direction="row"
             alignItems="center"
             gap={1}
@@ -82,6 +85,7 @@ export function BookmarkHeading({
                 <BookmarkControl id={id} checked={checked} onChange={(v) => mark(id, v)} />
             ) : null}
         </Stack>
+        </ComponentScope>
     );
 }
 
@@ -112,8 +116,10 @@ function CodeText({ code, language }: { code: string; language: string }) {
     );
 }
 export function CodePanel({ example }: { example: Example }) {
+    const componentPath = useComponentPath("CodePanel");
     return (
-        <Box className="code-panel">
+        <ComponentScope name="CodePanel">
+        <Box data-testid={`CodePanel.${example.id}`} data-component-path={componentPath} className="code-panel">
             <Typography
                 variant="caption"
                 sx={{ display: "block", color: "text.secondary", mb: 0.6 }}
@@ -133,9 +139,11 @@ export function CodePanel({ example }: { example: Example }) {
                 <code>{example.output}</code>
             </pre>
         </Box>
+        </ComponentScope>
     );
 }
 export function ExampleCard({ example, doc }: { example: Example; doc: TutorialDocument }) {
+    const componentPath = useComponentPath("ExampleCard");
     const [open, setOpen] = useState(false);
     const [notice, setNotice] = useState("");
     const { mark, nodes, indexes } = useCourse();
@@ -164,7 +172,8 @@ export function ExampleCard({ example, doc }: { example: Example; doc: TutorialD
         }
     }
     return (
-        <Box sx={{ mb: 2.5 }}>
+        <ComponentScope name="ExampleCard">
+        <Box data-testid={`ExampleCard.${example.id}`} data-component-path={componentPath} sx={{ mb: 2.5 }}>
             <BookmarkHeading
                 id={example.id}
                 title={`${example.id.split(".E").at(-1)?.replace(/^/, "E")} — ${example.title}`}
@@ -224,6 +233,7 @@ export function ExampleCard({ example, doc }: { example: Example; doc: TutorialD
                 </DialogActions>
             </Dialog>
         </Box>
+        </ComponentScope>
     );
 }
 export function RenderBlock({ block, doc }: { block: Block; doc: TutorialDocument }) {
@@ -279,10 +289,12 @@ export function ReferenceCard({
     doc: TutorialDocument;
     requestedId: string;
 }) {
+    const componentPath = useComponentPath("ReferenceCard");
     const targeted = reference.examples.some((e) => e.id === requestedId);
     const [expanded, setExpanded] = useState(targeted);
     return (
-        <Paper
+        <ComponentScope name="ReferenceCard">
+        <Paper data-testid={`ReferenceCard.${reference.id}`} data-component-path={componentPath}
             variant="outlined"
             sx={{
                 border: `${dimensions.referenceBorder}px solid #005FB8`,
@@ -322,5 +334,6 @@ export function ReferenceCard({
                 </Box>
             )}
         </Paper>
+        </ComponentScope>
     );
 }

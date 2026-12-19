@@ -1,3 +1,4 @@
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { Box, Button, Paper, Stack, Typography } from "@mui/material";
 import { AllCommunityModule, type ColDef,ModuleRegistry, themeQuartz } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
@@ -17,6 +18,7 @@ interface ProgressRow {
     bookmark: string;
 }
 export function ProgressPage() {
+    const componentPath = useComponentPath("ProgressPage");
     const { nodes, indexes, navigateTo } = useCourse();
     const progress = useAppSelector(selectProgress);
 
@@ -63,7 +65,8 @@ export function ProgressPage() {
     );
 
     return (
-        <Stack gap={2}>
+        <ComponentScope name="ProgressPage">
+        <Stack data-testid={"ProgressPage"} data-component-path={componentPath} gap={2}>
             <Paper variant="outlined" sx={{ p: 2 }}>
                 <Stack direction="row" gap={1} alignItems="center">
                     <Typography variant="h6" sx={{ flex: 1 }}>
@@ -112,5 +115,6 @@ export function ProgressPage() {
                 </Box>
             </Paper>
         </Stack>
+        </ComponentScope>
     );
 }

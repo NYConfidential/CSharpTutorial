@@ -1,3 +1,4 @@
+import { useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { Checkbox } from "@mui/material";
 
 import { hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
@@ -12,8 +13,9 @@ export function BookmarkControl({
     onChange?: (checked: boolean) => void;
     readOnly?: boolean;
 }) {
+    const componentPath = useComponentPath("BookmarkControl");
     return (
-        <Checkbox
+        <Checkbox data-testid={`BookmarkControl.${id}`} data-component-path={componentPath}
             size="small"
             checked={checked}
             disabled={readOnly}

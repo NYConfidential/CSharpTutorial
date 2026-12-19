@@ -1,3 +1,4 @@
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { Box, Button, Divider, Paper, Stack, Typography } from "@mui/material";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -16,6 +17,7 @@ interface TreeEntry {
     level: DisplayLevel;
 }
 export function ContentsPage() {
+    const componentPath = useComponentPath("ContentsPage");
     const { module = "M4" } = useParams();
     const { nodes, indexes } = useCourse();
     const nav = useNavigate();
@@ -28,7 +30,8 @@ export function ContentsPage() {
     for (const h of indexes.flatMap((d) => d.headings))
         if (isWithin(h.id, current.id) && !entries.some((e) => e.id === h.id)) entries.push(h);
     return (
-        <Box
+        <ComponentScope name="ContentsPage">
+        <Box data-testid={"ContentsPage"} data-component-path={componentPath}
             sx={{
                 display: "grid",
                 gridTemplateColumns: { xs: "1fr", md: "260px minmax(0,1fr)" },
@@ -60,9 +63,11 @@ export function ContentsPage() {
                 Reading bookmark: {currentBookmark(progress)} — {nameOf(currentBookmark(progress), nodes, indexes)}
             </Box>
         </Box>
+        </ComponentScope>
     );
 }
 function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] }) {
+    const componentPath = useComponentPath("ContentsTree");
     const [collapsed, setCollapsed] = useState<string[]>([]);
     const { navigateTo, indexes, nodes } = useCourse();
     const progress = useAppSelector(selectProgress);
@@ -161,7 +166,8 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
     const reached = nodes.filter((n) => isWithin(n.id, root) && n.kind === "Subtopic" && selected.includes(n.id)).length;
 
     return (
-        <Paper variant="outlined" sx={{ p: { xs: 1.5, sm: 2 } }}>
+        <ComponentScope name="ContentsTree">
+        <Paper data-testid={`ContentsTree.${root}`} data-component-path={componentPath} variant="outlined" sx={{ p: { xs: 1.5, sm: 2 } }}>
             <Stack direction="row" alignItems="center" flexWrap="wrap" gap={1}>
                 <Typography variant="h6" sx={{ flex: 1 }}>
                     Contents
@@ -187,5 +193,6 @@ function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] })
             <Divider sx={{ my: 1 }} />
             {render(rootEntry, 0)}
         </Paper>
+        </ComponentScope>
     );
 }

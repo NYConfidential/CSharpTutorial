@@ -1,3 +1,4 @@
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import { Box, Button, Paper, Stack, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
@@ -18,8 +19,9 @@ export function Arrow({
     label: string;
     small?: boolean;
 }) {
+    const componentPath = useComponentPath("Arrow");
     return (
-        <Button
+        <Button data-testid={`Arrow.${label}`} data-component-path={componentPath}
             aria-label={label}
             title={label}
             onClick={onClick}
@@ -55,6 +57,7 @@ export function Arrow({
     );
 }
 export function Breadcrumbs({ displayed }: { displayed: string }) {
+    const componentPath = useComponentPath("Breadcrumbs");
     const { nodes, indexes, mark, navigateTo } = useCourse();
     const history = useAppSelector((s) => s.learning.progress.histories[moduleOf(displayed)] ?? []);
 
@@ -83,7 +86,8 @@ export function Breadcrumbs({ displayed }: { displayed: string }) {
             crumbs.push({ id: h.id, title: h.title, level: h.level });
     if (target) crumbs.push({ ...target, level: "Example" });
     return (
-        <Box
+        <ComponentScope name="Breadcrumbs">
+        <Box data-testid={`Breadcrumbs.${displayed}`} data-component-path={componentPath}
             aria-label="Current reading ancestry"
             sx={{ display: "flex", flexDirection: "column", gap: "6px", my: 2 }}
         >
@@ -133,6 +137,7 @@ export function Breadcrumbs({ displayed }: { displayed: string }) {
                 </Stack>
             ))}
         </Box>
+        </ComponentScope>
     );
 }
 export function Navigation({
@@ -144,6 +149,7 @@ export function Navigation({
     onQuiz: () => void;
     hasQuiz: boolean;
 }) {
+    const componentPath = useComponentPath("Navigation");
     const { nodes, indexes, navigateTo } = useCourse();
     const nav = useNavigate();
     const progress = useAppSelector(selectProgress);
@@ -212,7 +218,8 @@ export function Navigation({
     );
 
     return (
-        <Box sx={{ mt: 3 }}>
+        <ComponentScope name="Navigation">
+        <Box data-testid={"Navigation"} data-component-path={componentPath} sx={{ mt: 3 }}>
             <Box
                 sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }}
             >
@@ -262,5 +269,6 @@ export function Navigation({
                 Reading bookmark: {bookmark} — {cardTitle(bookmark)}
             </Typography>
         </Box>
+        </ComponentScope>
     );
 }

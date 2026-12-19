@@ -1,3 +1,4 @@
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import {
     Alert,
     Box,
@@ -23,6 +24,7 @@ export function QuizPanel({
     expanded: boolean;
     onToggle: () => void;
 }) {
+    const componentPath = useComponentPath("QuizPanel");
     const dispatch = useAppDispatch();
     const [revealed, setRevealed] = useState<string[]>([]);
     const [started, setStarted] = useState(false);
@@ -87,7 +89,8 @@ export function QuizPanel({
                             );
 
                         return (
-                            <Paper key={q.id} variant="outlined" sx={{ p: 2, my: 1 }}>
+        <ComponentScope name="QuizPanel">
+                            <Paper data-testid={`QuizPanel.${doc.id}`} data-component-path={componentPath} key={q.id} variant="outlined" sx={{ p: 2, my: 1 }}>
                                 <Stack direction="row" gap={1} alignItems="start">
                                     <Typography sx={{ flex: 1, color: "#005FB8", fontWeight: 600 }}>
                                         {q.id.split(".").at(-1)} — {q.question}
@@ -224,5 +227,6 @@ export function QuizPanel({
                 </Box>
             )}
         </Paper>
+        </ComponentScope>
     );
 }

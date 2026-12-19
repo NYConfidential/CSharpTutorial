@@ -1,3 +1,4 @@
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import {
     Alert,
     Box,
@@ -21,6 +22,7 @@ import { useDocumentQuery } from "../services/dataApi";
 import { useAppSelector } from "../store";
 
 export function ReaderPage() {
+    const componentPath = useComponentPath("ReaderPage");
     const { id = "M4" } = useParams();
     const location = useLocation();
     const nav = useNavigate();
@@ -45,6 +47,8 @@ export function ReaderPage() {
             </Alert>
         );
     return (
+        <ComponentScope name="ReaderPage">
+        <div data-testid="ReaderPage" data-component-path={componentPath} style={{ display: "contents" }}>
         <ReaderContent
             key={`${id}:${location.key}`}
             id={id}
@@ -54,6 +58,8 @@ export function ReaderPage() {
             loadError={query.isError && !doc}
             retry={query.refetch}
         />
+        </div>
+        </ComponentScope>
     );
 }
 function ReaderContent({
@@ -71,6 +77,7 @@ function ReaderContent({
     loadError: boolean;
     retry: () => unknown;
 }) {
+    const componentPath = useComponentPath("ReaderContent");
     const { nodes, indexes, mark, navigateTo } = useCourse();
     const nav = useNavigate();
     const [quiz, setQuiz] = useState(false);
@@ -98,7 +105,8 @@ function ReaderContent({
         }
     }
     return (
-        <Paper variant="outlined" sx={{ p: { xs: 2, md: 3 }, borderRadius: 2 }}>
+        <ComponentScope name="ReaderContent">
+        <Paper data-testid={`ReaderContent.${unit}`} data-component-path={componentPath} variant="outlined" sx={{ p: { xs: 2, md: 3 }, borderRadius: 2 }}>
             <Box className="triple-separator">
                 <div />
                 <div />
@@ -246,5 +254,6 @@ function ReaderContent({
                 </Typography>
             </Box>
         </Paper>
+        </ComponentScope>
     );
 }

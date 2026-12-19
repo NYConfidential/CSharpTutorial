@@ -1,3 +1,4 @@
+import { ComponentScope, useComponentPath } from "../core/diagnostics/ComponentPathContext";
 import {
     Accordion,
     AccordionDetails,
@@ -17,10 +18,12 @@ import {
 } from "../core/baseline/CSharp_Tutorial_Master";
 import { useConfigurationQuery } from "../services/dataApi";
 export function ConfigurationPage() {
+    const componentPath = useComponentPath("ConfigurationPage");
     const { data, isError, isFetching, refetch } = useConfigurationQuery();
     const results = validateConfiguration();
     return (
-        <Stack gap={2}>
+        <ComponentScope name="ConfigurationPage">
+        <Stack data-testid={"ConfigurationPage"} data-component-path={componentPath} gap={2}>
             <Paper variant="outlined" sx={{ p: 2 }}>
                 <Typography variant="h6">Master configuration</Typography>
                 <Typography variant="body2">
@@ -92,5 +95,6 @@ export function ConfigurationPage() {
                     ))}
             </Paper>
         </Stack>
+        </ComponentScope>
     );
 }
