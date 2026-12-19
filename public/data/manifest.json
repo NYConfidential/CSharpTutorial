@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.2.2",
+  "contentVersion": "0.2.3",
   "documents": [
     {
       "id": "M4",
@@ -319,9 +319,13 @@
         "M4.L1.T2.St1",
         "M4.L1.T2.St1.S1",
         "M4.L1.T2.St1.E01",
+        "M4.L1.T2.St1.S2",
+        "M4.L1.T2.St1.E02",
         "M4.L1.T2.St2",
         "M4.L1.T2.St2.S1",
-        "M4.L1.T2.St2.E01"
+        "M4.L1.T2.St2.E01",
+        "M4.L1.T2.St2.S2",
+        "M4.L1.T2.St2.E02"
       ],
       "headings": [
         {
@@ -337,6 +341,12 @@
           "level": "Section"
         },
         {
+          "id": "M4.L1.T2.St1.S2",
+          "parent": "M4.L1.T2.St1",
+          "title": "Readonly access paths and compiler lowering",
+          "level": "Section"
+        },
+        {
           "id": "M4.L1.T2.St2",
           "parent": "M4.L1.T2",
           "title": "Layout",
@@ -347,18 +357,34 @@
           "parent": "M4.L1.T2.St2",
           "title": "Measuring marshalled layout",
           "level": "Section"
+        },
+        {
+          "id": "M4.L1.T2.St2.S2",
+          "parent": "M4.L1.T2.St2",
+          "title": "Managed size, padding and interoperability",
+          "level": "Section"
         }
       ],
       "examples": [
         {
           "id": "M4.L1.T2.St1.E01",
-          "parent": "M4.L1.T2.St1.S1",
-          "title": "Receiver mutation and temporary storage"
+          "title": "Receiver mutation and temporary storage",
+          "parent": "M4.L1.T2.St1.S1"
+        },
+        {
+          "id": "M4.L1.T2.St1.E02",
+          "title": "Copy elimination and aliasing",
+          "parent": "M4.L1.T2.St1.S2"
         },
         {
           "id": "M4.L1.T2.St2.E01",
-          "parent": "M4.L1.T2.St2.S1",
-          "title": "Measuring marshalled layout"
+          "title": "Measuring marshalled layout",
+          "parent": "M4.L1.T2.St2.S1"
+        },
+        {
+          "id": "M4.L1.T2.St2.E02",
+          "title": "Managed versus marshalled Boolean size",
+          "parent": "M4.L1.T2.St2.S2"
         }
       ]
     },
@@ -392,9 +418,13 @@
         "M4.L2.T1.St1",
         "M4.L2.T1.St1.S1",
         "M4.L2.T1.St1.E01",
+        "M4.L2.T1.St1.S2",
+        "M4.L2.T1.St1.E02",
         "M4.L2.T1.St2",
         "M4.L2.T1.St2.S1",
-        "M4.L2.T1.St2.E01"
+        "M4.L2.T1.St2.E01",
+        "M4.L2.T1.St2.S2",
+        "M4.L2.T1.St2.E02"
       ],
       "headings": [
         {
@@ -410,6 +440,12 @@
           "level": "Section"
         },
         {
+          "id": "M4.L2.T1.St1.S2",
+          "parent": "M4.L2.T1.St1",
+          "title": "Synthesized members, inheritance and domain modeling",
+          "level": "Section"
+        },
+        {
           "id": "M4.L2.T1.St2",
           "parent": "M4.L2.T1",
           "title": "Record structs",
@@ -420,18 +456,34 @@
           "parent": "M4.L2.T1.St2",
           "title": "Copying a mutable positional record struct",
           "level": "Section"
+        },
+        {
+          "id": "M4.L2.T1.St2.S2",
+          "parent": "M4.L2.T1.St2",
+          "title": "Record struct representation and initialization",
+          "level": "Section"
         }
       ],
       "examples": [
         {
           "id": "M4.L2.T1.St1.E01",
-          "parent": "M4.L2.T1.St1.S1",
-          "title": "Identity versus equality"
+          "title": "Identity versus equality",
+          "parent": "M4.L2.T1.St1.S1"
+        },
+        {
+          "id": "M4.L2.T1.St1.E02",
+          "title": "Record inheritance and equality",
+          "parent": "M4.L2.T1.St1.S2"
         },
         {
           "id": "M4.L2.T1.St2.E01",
-          "parent": "M4.L2.T1.St2.S1",
-          "title": "Copying a mutable positional record struct"
+          "title": "Copying a mutable positional record struct",
+          "parent": "M4.L2.T1.St2.S1"
+        },
+        {
+          "id": "M4.L2.T1.St2.E02",
+          "title": "Default bypasses a validating constructor",
+          "parent": "M4.L2.T1.St2.S2"
         }
       ]
     },
@@ -442,9 +494,13 @@
         "M4.L2.T2.St1",
         "M4.L2.T2.St1.S1",
         "M4.L2.T2.St1.E01",
+        "M4.L2.T2.St1.S2",
+        "M4.L2.T2.St1.E02",
         "M4.L2.T2.St2",
         "M4.L2.T2.St2.S1",
-        "M4.L2.T2.St2.E01"
+        "M4.L2.T2.St2.E01",
+        "M4.L2.T2.St2.S2",
+        "M4.L2.T2.St2.E02"
       ],
       "headings": [
         {
@@ -460,6 +516,12 @@
           "level": "Section"
         },
         {
+          "id": "M4.L2.T2.St1.S2",
+          "parent": "M4.L2.T2.St1",
+          "title": "Equality contracts, hashing and collection behavior",
+          "level": "Section"
+        },
+        {
           "id": "M4.L2.T2.St2",
           "parent": "M4.L2.T2",
           "title": "With expressions and shallow copies",
@@ -470,18 +532,34 @@
           "parent": "M4.L2.T2.St2",
           "title": "Shared mutable data after with",
           "level": "Section"
+        },
+        {
+          "id": "M4.L2.T2.St2.S2",
+          "parent": "M4.L2.T2.St2",
+          "title": "Non-destructive mutation and ownership boundaries",
+          "level": "Section"
         }
       ],
       "examples": [
         {
           "id": "M4.L2.T2.St1.E01",
-          "parent": "M4.L2.T2.St1.S1",
-          "title": "Reference-valued members"
+          "title": "Reference-valued members",
+          "parent": "M4.L2.T2.St1.S1"
+        },
+        {
+          "id": "M4.L2.T2.St1.E02",
+          "title": "Domain-specific comparison without changing record equality",
+          "parent": "M4.L2.T2.St1.S2"
         },
         {
           "id": "M4.L2.T2.St2.E01",
-          "parent": "M4.L2.T2.St2.S1",
-          "title": "Shared mutable data after with"
+          "title": "Shared mutable data after with",
+          "parent": "M4.L2.T2.St2.S1"
+        },
+        {
+          "id": "M4.L2.T2.St2.E02",
+          "title": "Immutable update and snapshot isolation",
+          "parent": "M4.L2.T2.St2.S2"
         }
       ]
     },
