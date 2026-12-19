@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "M1.L8.T2",
-  "version": 1,
+  "version": 2,
   "title": "Interop",
   "status": "draft",
   "provenance": "C# 14 / .NET 10. Authored expected outputs; execution and full technical review pending.",
@@ -36,11 +36,12 @@
       "id": "M1.L8.T2.St1.E01",
       "parent": "M1.L8.T2.St1.S2",
       "title": "Windows native process identifier",
-      "code": "using System;\nusing System.Runtime.InteropServices;\n\nif (OperatingSystem.IsWindows())\n{\n    Console.WriteLine(Native.GetCurrentProcessId() == (uint)Environment.ProcessId); // True\n}\nelse\n{\n    Console.WriteLine(\"Windows-only API skipped\"); // Windows-only API skipped\n}\nstatic class Native\n{\n    [DllImport(\"kernel32.dll\", ExactSpelling = true)]\n    internal static extern uint GetCurrentProcessId();\n}",
-      "output": "Windows: True\nOther platforms: Windows-only API skipped",
-      "explanation": "GetCurrentProcessId returns a Windows DWORD. The declared uint matches its width. Output depends on the operating system; this is a complete example with conditional expected results.",
+      "code": "using System;\nusing System.Runtime.InteropServices;\n\nbool matches = !OperatingSystem.IsWindows() ||\n    Native.GetCurrentProcessId() == (uint)Environment.ProcessId;\nConsole.WriteLine(matches); // True\n\nstatic class Native\n{\n    [DllImport(\"kernel32.dll\", ExactSpelling = true)]\n    internal static extern uint GetCurrentProcessId();\n}",
+      "output": "True",
+      "explanation": "On Windows, GetCurrentProcessId returns a DWORD that matches the managed process identifier. On other platforms, short-circuit evaluation skips the Windows-only native call and the result is True. This verifies a portable guard around a platform-specific binding, not execution of the native function on every OS.",
       "language": "csharp",
-      "isFragment": true
+      "isFragment": false,
+      "outputInline": true
     },
     {
       "kind": "heading",
