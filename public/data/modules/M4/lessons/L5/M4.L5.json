@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "id": "M4.L5",
-    "version": 1,
+    "version": 2,
     "title": "Ref structs",
     "status": "draft",
-    "provenance": "Newly authored M4 introduction from A037 canonical curriculum; technical and full policy review pending.",
+    "provenance": "Expanded conceptual introduction and interview preparation against A037 sections 1 and 20; full application and technical acceptance review pending.",
     "introduction": "Ref structs represent values whose lifetime and escape rules prevent unsafe retention of references into short-lived storage. Span<T> and ReadOnlySpan<T> are prominent examples.",
     "blocks": [
         {
@@ -13,7 +13,7 @@
             "parent": "M4.L5",
             "level": "Section",
             "title": "Conceptual overview",
-            "text": "Separate ref safety from memory location: a span may refer to stack, managed heap or unmanaged memory. Compiler escape analysis restricts where a ref-like value can travel. Modern C# permits certain ref struct uses in async and iterator methods, subject to suspension restrictions."
+            "text": "A ref struct is a value type with ref-like lifetime restrictions designed to prevent references into short-lived storage from escaping to unsafe locations. Span<T> and ReadOnlySpan<T> are common examples of bounded views over contiguous storage. The referenced storage may be managed, stack-allocated or unmanaged; the view's ref safety is separate from where its data resides. The compiler restricts storage, boxing, capture and escape according to the type and context."
         },
         {
             "kind": "heading",
@@ -21,14 +21,39 @@
             "parent": "M4.L5",
             "level": "Section",
             "title": "Engineering perspective",
-            "text": "Choose spans for synchronous bounded views, Memory<T> for storable asynchronous buffers, and explicit ownership rules for pooled or unmanaged memory."
+            "text": "Use span-based APIs for synchronous slicing and processing where avoiding unnecessary allocation or copies matters. Memory<T> and ReadOnlyMemory<T> provide storable views suited to asynchronous boundaries, with explicit ownership discipline for pooled buffers. ReadonlySpan<T> prevents writes through the view, not through every alias. Modern C# allows some ref-like locals in async and iterator methods where they do not cross suspension boundaries. The detailed topics develop these lifetime rules and their practical application."
         }
     ],
     "references": [],
     "interview": {
-        "traps": [],
-        "takeaway": "Choose spans for synchronous bounded views, Memory<T> for storable asynchronous buffers, and explicit ownership rules for pooled or unmanaged memory.",
-        "questions": [],
+        "traps": [
+            "Span does not imply stackalloc.",
+            "Readonly views are not immutable buffers.",
+            "Async methods are not universally forbidden from using ref-like locals in modern C#."
+        ],
+        "takeaway": "Separate language guarantees from implementation choices; select types based on domain contracts, ownership, equality and lifetime, then measure relevant costs.",
+        "questions": [
+            {
+                "id": "M4.L5.IQ01",
+                "question": "Does ref struct mean its referenced data must be on the stack?",
+                "answer": "No. The ref-like value is subject to escape restrictions; it may refer to an array, stack storage or unmanaged memory."
+            },
+            {
+                "id": "M4.L5.IQ02",
+                "question": "Why is boxing a ref struct prohibited?",
+                "answer": "A boxed value resides in an object that can outlive the original storage. Ref safety prevents that escape."
+            },
+            {
+                "id": "M4.L5.IQ03",
+                "question": "When should Memory<T> be used instead of Span<T>?",
+                "answer": "When the view must be stored or passed across asynchronous suspension, subject to the underlying buffer's ownership and lifetime."
+            },
+            {
+                "id": "M4.L5.IQ04",
+                "question": "Does ReadOnlySpan<T> guarantee immutable data?",
+                "answer": "No. It limits writes through that view; other aliases can modify the underlying storage."
+            }
+        ],
         "quiz": []
     }
 }

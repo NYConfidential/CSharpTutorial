@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "id": "M4.L4",
-    "version": 1,
+    "version": 2,
     "title": "Nullable reference types",
     "status": "draft",
-    "provenance": "Newly authored M4 introduction from A037 canonical curriculum; technical and full policy review pending.",
+    "provenance": "Expanded conceptual introduction and interview preparation against A037 sections 1 and 20; full application and technical acceptance review pending.",
     "introduction": "Nullable reference types express whether references are intended to permit null and enable compiler flow analysis. They are not a runtime wrapper analogous to Nullable<T> for value types.",
     "blocks": [
         {
@@ -13,7 +13,7 @@
             "parent": "M4.L4",
             "level": "Section",
             "title": "Conceptual overview",
-            "text": "Distinguish annotation context from warning context and declared nullability from the compiler's current null-state. Attributes communicate relationships across method boundaries. Suppression changes static analysis, not the value or runtime behavior."
+            "text": "Nullable reference types provide annotations and flow analysis that help express and check reference null contracts. A non-nullable reference annotation indicates an intended non-null value, while a nullable annotation permits null. The compiler tracks possible null-state along control-flow paths; annotations and inferred state are not identical. Unlike System.Nullable<T> for value types, string and string? are the same underlying CLR type. Runtime callers, reflection, interop and deserialization may still violate the declared contract."
         },
         {
             "kind": "heading",
@@ -21,14 +21,39 @@
             "parent": "M4.L4",
             "level": "Section",
             "title": "Engineering perspective",
-            "text": "Treat nullability warnings as contract feedback; validate inputs at trust boundaries and reserve suppression for justified invariants."
+            "text": "Nullability is an API design tool, not a replacement for runtime validation at trust boundaries. A method can communicate conditional guarantees through nullability attributes; suppression with the null-forgiving operator changes static analysis but does not validate or transform a value. Enable annotations and warnings deliberately when migrating existing systems. Treat warnings as evidence about a possible contract mismatch and establish correct invariants instead of suppressing them indiscriminately. The detailed topics examine flow analysis, attributes and suppression."
         }
     ],
     "references": [],
     "interview": {
-        "traps": [],
-        "takeaway": "Treat nullability warnings as contract feedback; validate inputs at trust boundaries and reserve suppression for justified invariants.",
-        "questions": [],
+        "traps": [
+            "Non-nullable references can still contain null at runtime.",
+            "The null-forgiving operator does not perform a runtime check.",
+            "Nullable value types and nullable reference annotations are different mechanisms."
+        ],
+        "takeaway": "Separate language guarantees from implementation choices; select types based on domain contracts, ownership, equality and lifetime, then measure relevant costs.",
+        "questions": [
+            {
+                "id": "M4.L4.IQ01",
+                "question": "Does string? introduce a new runtime type?",
+                "answer": "No. Nullable reference annotations describe intended nullability and can be encoded as metadata; they do not wrap the reference."
+            },
+            {
+                "id": "M4.L4.IQ02",
+                "question": "How does declared nullability differ from flow state?",
+                "answer": "A declaration specifies the contract; analysis tracks whether a value is known or possibly null at a particular program point."
+            },
+            {
+                "id": "M4.L4.IQ03",
+                "question": "Why are runtime guards still necessary?",
+                "answer": "Static analysis is not runtime enforcement, and external callers or data can violate an annotated contract."
+            },
+            {
+                "id": "M4.L4.IQ04",
+                "question": "What is the purpose of nullability attributes?",
+                "answer": "They convey preconditions, postconditions and conditional relationships that cannot be expressed adequately by a simple nullable annotation."
+            }
+        ],
         "quiz": []
     }
 }

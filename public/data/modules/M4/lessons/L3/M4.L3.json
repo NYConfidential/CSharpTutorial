@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "id": "M4.L3",
-    "version": 1,
+    "version": 2,
     "title": "Tuples and deconstruction",
     "status": "draft",
-    "provenance": "Newly authored M4 introduction from A037 canonical curriculum; technical and full policy review pending.",
+    "provenance": "Expanded conceptual introduction and interview preparation against A037 sections 1 and 20; full application and technical acceptance review pending.",
     "introduction": "Tuples group a fixed set of values; deconstruction extracts values into separate destinations. Named tuple elements communicate intent at compile time without creating a new nominal runtime type.",
     "blocks": [
         {
@@ -13,7 +13,7 @@
             "parent": "M4.L3",
             "level": "Section",
             "title": "Conceptual overview",
-            "text": "System.ValueTuple types are mutable value types. Tuple names are largely compile-time information with metadata support on declarations. Deconstruction may be built into tuple syntax or use a matching Deconstruct method; pattern matching additionally tests shape or conditions."
+            "text": "A tuple is an ordered, fixed-arity group of values that may have different types. C# tuple syntax uses System.ValueTuple, a family of value types; the older System.Tuple family uses reference types. Tuple element names improve readability but are not a distinct nominal runtime identity. Deconstruction maps a composite value to separate destinations; positional patterns use a related shape to test and extract values. Custom types can participate through appropriately shaped Deconstruct methods."
         },
         {
             "kind": "heading",
@@ -21,14 +21,39 @@
             "parent": "M4.L3",
             "level": "Section",
             "title": "Engineering perspective",
-            "text": "Use tuples for local coordination and short-lived results; consider a named type for durable public contracts with invariants."
+            "text": "Use tuples for short-lived coordinated results where the meaning is clear from context, such as an internal parsing result. Prefer named types for public contracts requiring explicit invariants, behavior, long-term versioning or documentation. Assignment of a ValueTuple copies the value, including any reference fields, whereas assignment of a System.Tuple copies the reference. Large value tuples can incur copying costs; converting them to object can box. Detailed topics cover representations, tuple names, extended arities, deconstruction and pattern behavior."
         }
     ],
     "references": [],
     "interview": {
-        "traps": [],
-        "takeaway": "Use tuples for local coordination and short-lived results; consider a named type for durable public contracts with invariants.",
-        "questions": [],
+        "traps": [
+            "Tuple names do not create new CLR types.",
+            "A tuple is not necessarily immutable.",
+            "Deconstruction is not limited to tuples."
+        ],
+        "takeaway": "Separate language guarantees from implementation choices; select types based on domain contracts, ownership, equality and lifetime, then measure relevant costs.",
+        "questions": [
+            {
+                "id": "M4.L3.IQ01",
+                "question": "What distinguishes System.Tuple from System.ValueTuple?",
+                "answer": "The former uses reference-type instances; the latter uses value types with mutable element fields. Their assignment and allocation characteristics therefore differ."
+            },
+            {
+                "id": "M4.L3.IQ02",
+                "question": "Are tuple element names part of CLR type identity?",
+                "answer": "No. Element types and arity determine the constructed ValueTuple type; names are primarily compile-time information and may be encoded as metadata on declarations."
+            },
+            {
+                "id": "M4.L3.IQ03",
+                "question": "When is a named type preferable to a tuple?",
+                "answer": "When domain meaning, invariants, behavior, public API versioning or serialization contracts require an explicit nominal abstraction."
+            },
+            {
+                "id": "M4.L3.IQ04",
+                "question": "What is the distinction between deconstruction and a positional pattern?",
+                "answer": "Deconstruction assigns extracted components to destinations. A positional pattern tests a value against component patterns and may bind variables."
+            }
+        ],
         "quiz": []
     }
 }

@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "id": "M4.L2",
-    "version": 1,
+    "version": 2,
     "title": "Records and immutability",
     "status": "draft",
-    "provenance": "Newly authored M4 introduction from A037 canonical curriculum; technical and full policy review pending.",
+    "provenance": "Expanded conceptual introduction and interview preparation against A037 sections 1 and 20; full application and technical acceptance review pending.",
     "introduction": "Records synthesize members supporting value-oriented equality, textual display and copying. Record classes still have reference identity; record structs remain value types.",
     "blocks": [
         {
@@ -13,7 +13,7 @@
             "parent": "M4.L2",
             "level": "Section",
             "title": "Conceptual overview",
-            "text": "Distinguish synthesized equality from domain equality and immutability from aliasing. A record may contain mutable references, so a with expression can leave old and new instances sharing state. Hash-based collections require keys whose equality and hash do not change while stored."
+            "text": "Records are language declarations that synthesize selected members for equality, hashing, printing and, depending on record kind, copying and deconstruction. A record class remains a class with reference assignment semantics and supports record inheritance. A record struct remains a struct with value assignment semantics and cannot participate in record-class inheritance. Positional declarations are shorthand for constructors and properties; non-positional records permit explicit member design. An init accessor restricts assignment to initialization contexts, not mutation of referenced collections."
         },
         {
             "kind": "heading",
@@ -21,14 +21,39 @@
             "parent": "M4.L2",
             "level": "Section",
             "title": "Engineering perspective",
-            "text": "Use records for suitable value-oriented models, not automatically for identity-based entities or deeply immutable object graphs."
+            "text": "Use a record where the intended equality contract corresponds to the modeled state, such as a value-oriented message or data transfer object. A record with mutable equality components can be unsafe as a dictionary key, since changing its hash after insertion can break lookup. A with expression creates a new record class instance or copies a record struct, then applies selected assignments; it does not automatically clone nested objects. Domain entities with stable identity may require explicit equality instead. The detailed topics examine synthesized members and the resulting equality and copying contract."
         }
     ],
     "references": [],
     "interview": {
-        "traps": [],
-        "takeaway": "Use records for suitable value-oriented models, not automatically for identity-based entities or deeply immutable object graphs.",
-        "questions": [],
+        "traps": [
+            "Record equality is not reference identity.",
+            "Init-only is not deep immutability.",
+            "With does not automatically clone object graphs."
+        ],
+        "takeaway": "Separate language guarantees from implementation choices; select types based on domain contracts, ownership, equality and lifetime, then measure relevant costs.",
+        "questions": [
+            {
+                "id": "M4.L2.IQ01",
+                "question": "Why is a record class still a reference type?",
+                "answer": "Record modifies synthesized members and language features, not the class representation. Assignment copies references, and distinct instances can be value-equal without sharing identity."
+            },
+            {
+                "id": "M4.L2.IQ02",
+                "question": "Is a positional record immutable?",
+                "answer": "Not necessarily. Record classes normally synthesize init-only positional properties; ordinary record structs synthesize read-write properties. Reference-valued properties can designate mutable objects."
+            },
+            {
+                "id": "M4.L2.IQ03",
+                "question": "Why do mutable record keys threaten hash collections?",
+                "answer": "Hash lookup assumes stable equality and hash behavior during membership. Mutating state used in hashing can make an existing key unreachable through ordinary lookup."
+            },
+            {
+                "id": "M4.L2.IQ04",
+                "question": "What does with mean at a conceptual level?",
+                "answer": "Copy the record according to its kind, then assign specified members. The default copying mechanism is shallow."
+            }
+        ],
         "quiz": []
     }
 }

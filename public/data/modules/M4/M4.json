@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "id": "M4",
-    "version": 1,
+    "version": 2,
     "title": "Advanced Type System",
     "status": "draft",
-    "provenance": "Newly authored M4 introduction from A037 canonical curriculum; technical and full policy review pending.",
+    "provenance": "Expanded conceptual introduction and interview preparation against A037 sections 1 and 20; full application and technical acceptance review pending.",
     "introduction": "Advanced type design requires reasoning separately about identity, storage, copying, equality, null-state and lifetime. C# 14 and .NET 10 provide distinct tools for each; selecting a type by syntax alone can obscure allocation, aliasing and API-contract costs.",
     "blocks": [
         {
@@ -13,7 +13,7 @@
             "parent": "M4",
             "level": "Section",
             "title": "Conceptual overview",
-            "text": "Choose value semantics for small independent values, reference semantics for shared identity, and ref-like views for bounded access to existing storage. Records automate selected equality and copying operations but do not imply deep immutability. Nullable reference analysis helps express absence without changing the runtime identity of a reference type. The module progresses from ordinary value types to compiler-enforced lifetime restrictions."
+            "text": "A type defines the set of permitted values and operations, including representation and behavioral contracts. A variable is a typed storage location; an instance is a particular value or object created under a type's rules. In the reference-type case, an object has identity and a variable holds a reference or null; assigning the reference does not duplicate the object. A value-type variable contains its value directly, potentially including reference fields. The CTS (Common Type System) defines how .NET types are represented and interact across languages. The CLR (Common Language Runtime) uses runtime type information for operations such as virtual dispatch, casting and boxing; the compile-time type controls member lookup, overload resolution and assignment compatibility. Neither storage location nor equality follows solely from the word object."
         },
         {
             "kind": "heading",
@@ -21,14 +21,39 @@
             "parent": "M4",
             "level": "Section",
             "title": "Engineering perspective",
-            "text": "Explain a design choice by stating the semantic guarantee first, then the likely runtime cost, and finally how it would be measured."
+            "text": "Structs and readonly structs model values and constrain mutation. Record classes are reference types with synthesized value-oriented equality; record structs are value types with synthesized equality. Tuples group a fixed sequence of heterogeneous elements without introducing a new nominal domain type for every shape. Nullable value types represent absence using System.Nullable<T>; nullable reference annotations express intended null contracts and drive static analysis, without creating a distinct CLR reference type. Ref structs restrict escape and lifetime, supporting bounded memory views. These categories overlap: a readonly record struct combines several guarantees, but none establishes deep immutability automatically. Choose based on ownership, identity, invariants and lifetime before optimizing representation."
         }
     ],
     "references": [],
     "interview": {
-        "traps": [],
-        "takeaway": "Explain a design choice by stating the semantic guarantee first, then the likely runtime cost, and finally how it would be measured.",
-        "questions": [],
+        "traps": [
+            "A type is not a storage location or an object identity.",
+            "Value types are not necessarily stack allocated.",
+            "Record syntax does not guarantee immutable object graphs."
+        ],
+        "takeaway": "Separate language guarantees from implementation choices; select types based on domain contracts, ownership, equality and lifetime, then measure relevant costs.",
+        "questions": [
+            {
+                "id": "M4.IQ01",
+                "question": "What distinguishes a type, a variable and an instance?",
+                "answer": "A type defines permissible values and operations. A variable is typed storage holding a value or reference; an instance is a concrete realization of a type. Multiple reference variables may designate one object, whereas copying an ordinary value type copies its fields."
+            },
+            {
+                "id": "M4.IQ02",
+                "question": "How do compile-time and runtime types differ?",
+                "answer": "The compile-time type governs legal operations and overload selection. The runtime type of a non-null object determines virtual dispatch and runtime casts. A base-typed reference may hold a derived object without changing its identity."
+            },
+            {
+                "id": "M4.IQ03",
+                "question": "Why is stack versus heap an insufficient distinction?",
+                "answer": "Value semantics describe copying, not allocation location. A struct field may reside in a heap object or array; a reference local may be in a register. Boxing creates an object containing a value copy."
+            },
+            {
+                "id": "M4.IQ04",
+                "question": "How would you choose between a record, struct and class?",
+                "answer": "Start with domain identity and equality, then ownership and mutation, then measure copying and allocation. Records synthesize equality and display features but neither guarantee deep immutability nor replace domain invariants."
+            }
+        ],
         "quiz": []
     }
 }

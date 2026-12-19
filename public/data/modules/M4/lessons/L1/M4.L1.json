@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "id": "M4.L1",
-    "version": 1,
+    "version": 2,
     "title": "Structs and readonly structs",
     "status": "draft",
-    "provenance": "Newly authored M4 introduction from A037 canonical curriculum; technical and full policy review pending.",
+    "provenance": "Expanded conceptual introduction and interview preparation against A037 sections 1 and 20; full application and technical acceptance review pending.",
     "introduction": "Structs model values rather than shared object identity. Their assignment and by-value argument semantics copy the value, which can include references to shared objects. Readonly restrictions constrain writes through particular receivers or fields.",
     "blocks": [
         {
@@ -13,7 +13,7 @@
             "parent": "M4.L1",
             "level": "Section",
             "title": "Conceptual overview",
-            "text": "Analyze storage location and receiver mutability before predicting a copy. A struct in an array or class field need not live on the stack. Copy elision and register passing are implementation optimizations; the observable language semantics must remain intact. Layout and interop require separate attention to alignment and representation."
+            "text": "A struct is a value type whose fields constitute its value. Assignment, by-value arguments and by-value returns have value-copy semantics. References inside a struct are copied as references, not as newly cloned objects. A readonly struct declares its instance state nonmutable through ordinary instance members; referenced objects may still change. Readonly fields, readonly receivers and readonly members express related but distinct restrictions. The compiler may protect a readonly receiver by calling a mutating member on a defensive copy. The first topic develops these semantic rules; the second examines copying cost, layout and optimization."
         },
         {
             "kind": "heading",
@@ -21,14 +21,39 @@
             "parent": "M4.L1",
             "level": "Section",
             "title": "Engineering perspective",
-            "text": "Favor small logically immutable values when appropriate; benchmark larger values and never infer allocation from the struct keyword alone."
+            "text": "Structs are natural candidates for coordinates, numeric measurements and compact immutable domain values. The representation of a struct embedded in an array or object is inline; boxing and some interface conversions instead create an object representation. Alignment, padding and reference fields affect size. Layout needed for interop is distinct from the managed representation and depends on platform and marshaling rules. Measure realistic workload costs rather than assuming every struct is faster than a class."
         }
     ],
     "references": [],
     "interview": {
-        "traps": [],
-        "takeaway": "Favor small logically immutable values when appropriate; benchmark larger values and never infer allocation from the struct keyword alone.",
-        "questions": [],
+        "traps": [
+            "Struct assignment is not a deep clone.",
+            "Readonly does not mean deeply immutable.",
+            "Stack allocation is not a language guarantee for structs."
+        ],
+        "takeaway": "Separate language guarantees from implementation choices; select types based on domain contracts, ownership, equality and lifetime, then measure relevant costs.",
+        "questions": [
+            {
+                "id": "M4.L1.IQ01",
+                "question": "When does assigning a struct create independent state?",
+                "answer": "Its fields are copied, so subsequent writes to independent scalar fields diverge. Reference fields still designate shared objects."
+            },
+            {
+                "id": "M4.L1.IQ02",
+                "question": "Does readonly struct prevent every mutation?",
+                "answer": "It prevents ordinary mutation of its own instance fields through its members; it does not make reachable reference objects immutable."
+            },
+            {
+                "id": "M4.L1.IQ03",
+                "question": "Why might a readonly receiver cause a copy?",
+                "answer": "A non-readonly instance method may mutate its receiver. The compiler can preserve the readonly contract by invoking it on a temporary value instead."
+            },
+            {
+                "id": "M4.L1.IQ04",
+                "question": "What determines whether a struct is an appropriate design?",
+                "answer": "Value semantics, size, invariants, usage patterns and measurement. Large frequent copies and boxing may outweigh allocation savings."
+            }
+        ],
         "quiz": []
     }
 }
