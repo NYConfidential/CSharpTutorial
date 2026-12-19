@@ -27,5 +27,6 @@ test("separate results remain for compiler errors and legacy examples", () => {
     const { container } = render(
         <CodePanel example={{ ...example, code: "x = 1;", output: "Compiler error", isFragment: true }} />,
     );
+
     expect(container.querySelector("pre.output")?.textContent).toBe("Compiler error");
 });

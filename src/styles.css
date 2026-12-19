@@ -45,7 +45,7 @@ body {
     display: block;
     color: #000000;
     background: transparent;
-    font: 14px/1.65 "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    font: 14px/1.85 "JetBrains Mono", "Cascadia Code", Consolas, monospace;
     font-variant-ligatures: contextual;
     letter-spacing: 0;
 }
