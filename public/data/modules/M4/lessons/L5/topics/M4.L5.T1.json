@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "id": "M4.L5.T1",
-    "version": 1,
+    "version": 2,
     "title": "Lifetime",
     "status": "draft",
-    "provenance": "New draft based on canonical M4 curriculum; expected outputs not executed; full A037 and technical review pending.",
+    "provenance": "Expanded senior-level content; example outputs are authored expectations pending .NET execution and full A037 review.",
     "introduction": "Ref-like types express bounded lifetimes and restrict escape. A ref struct can hold managed references into storage that must remain valid for its use.",
     "blocks": [
         {
@@ -36,6 +36,25 @@
         },
         {
             "kind": "heading",
+            "id": "M4.L5.T1.St1.S2",
+            "parent": "M4.L5.T1.St1",
+            "title": "Ref-like values, interfaces and generic constraints",
+            "level": "Section",
+            "text": "Ref structs are value types whose permitted storage and escape are restricted. They cannot be boxed, captured into ordinary closures, stored in ordinary heap objects or used as array elements. A ref struct can contain ref fields and other ref-like fields, subject to safety rules. Since C# 13 a ref struct can implement interfaces, but conversion to an interface value remains prohibited because it would require boxing. A type parameter that permits ref structs uses the allows ref struct anti-constraint; the generic implementation must obey ref-safety rules for every permitted instantiation. This anti-constraint follows ordinary constraints, and cannot be combined with class or class?. Constrained calls can use interface members without converting the value to a boxed interface object. Distinguish the legal lifetime of the ref-like value from the allocation of referenced storage: a span can reference managed arrays, stack memory or unmanaged memory."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L5.T1.St1.E02",
+            "parent": "M4.L5.T1.St1.S2",
+            "title": "Generic constrained ref struct call",
+            "code": "using System;\n\ninterface ICount\n{\n    int Count { get; }\n}\n\nref struct Counter : ICount\n{\n    public int Count => 7;\n}\n\nstatic class Program\n{\n    static int Read<T>(T value) where T : ICount, allows ref struct =>\n        value.Count;\n\n    static void Main()\n    {\n        Counter counter = new Counter();\n        Console.WriteLine(Read(counter)); // 7\n    }\n}",
+            "output": "7",
+            "explanation": "The anti-constraint permits the ref struct type argument. The constrained call does not require converting the value to a boxed interface reference.",
+            "language": "csharp",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
             "id": "M4.L5.T1.St2",
             "parent": "M4.L5.T1",
             "title": "Ref safety",
@@ -60,20 +79,41 @@
             "explanation": "The ref return and ref local preserve aliasing to the element.",
             "language": "csharp",
             "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L5.T1.St2.S2",
+            "parent": "M4.L5.T1.St2",
+            "title": "Scoped borrowing and escape analysis",
+            "level": "Section",
+            "text": "Ref-safe-context describes where a reference may safely escape; safe-context similarly limits a value containing references. Returning a reference to an ordinary local would outlive its storage and is rejected. Returning a reference to an array element can be safe because the managed reference retains access to appropriately long-lived storage. A scoped ref parameter restricts the escape of the reference; a scoped ref-like value parameter restricts escape of the value. Scoped is a compile-time contract, not a pinning operation or runtime lifetime manager. Ref return, ref readonly return and value return have distinct aliasing and mutability guarantees. When interacting with native or pooled storage, the language cannot enforce all external ownership protocols; callers must maintain leases and avoid using invalidated buffers. Prefer bounded synchronous borrowing and explicit ownership boundaries."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L5.T1.St2.E02",
+            "parent": "M4.L5.T1.St2.S2",
+            "title": "Scoped synchronous borrowing",
+            "code": "using System;\n\nstatic class Program\n{\n    static int Sum(scoped ReadOnlySpan<int> values)\n    {\n        int result = 0;\n        foreach (int value in values) result += value;\n        return result;\n    }\n\n    static void Main()\n    {\n        Span<int> values = stackalloc int[] { 2, 3, 4 };\n        Console.WriteLine(Sum(values)); // 9\n    }\n}",
+            "output": "9",
+            "explanation": "The scoped parameter expresses a bounded borrow. The method returns an ordinary integer, not an alias to the caller's stack storage.",
+            "language": "csharp",
+            "isFragment": false
         }
     ],
     "references": [
         {
             "id": "M4.L5.T1.AR01",
-            "title": "Engineering trade-offs and verification",
-            "overview": "Use scoped and ref-like types to communicate bounded borrowing; retain explicit ownership contracts for external buffers.",
-            "details": "Stack-only is not synonymous with stack-backed data; never infer lifetime from an address alone. A boxed object could survive the lifetime of references held by the ref-like value, defeating escape restrictions. Verify assumptions using compiler diagnostics, focused tests and representative runtime measurements.",
+            "title": "Escape safety and ownership",
+            "overview": "Ref-like restrictions protect references from unsafe retention. They do not determine the allocation site of the referenced data. C# 13 introduced controlled interface and generic support for ref structs. Scoped restricts escape rather than managing lifetime dynamically. External memory ownership still requires explicit contracts.",
+            "details": "Use ref structs to represent short-lived views and enforce constraints at compile time. Generic algorithms that accept ref structs must remain valid for a ref-like instantiation: no boxing, heap capture or inappropriate storage. Constrained member access differs from converting a value to an interface reference. A scoped declaration can communicate that the callee does not return an alias that escapes the allowed context. It does not protect against an application returning a pooled array too early or freeing native memory. Test invalid escape cases separately from executable examples and inspect compiler diagnostics. API design should distinguish the owner of a buffer, the lifetime of a borrow and the mutability of each access path.",
             "examples": []
         }
     ],
     "interview": {
         "traps": [
-            "Stack-only is not synonymous with stack-backed data; never infer lifetime from an address alone."
+            "Stack-only is not synonymous with stack-backed data; never infer lifetime from an address alone.",
+            "Modern C# allows implementation and constrained calls; ordinary interface conversion would require boxing the ref-like value.",
+            "It permits ref-like type arguments while requiring the generic body to obey their safety restrictions."
         ],
         "takeaway": "Use scoped and ref-like types to communicate bounded borrowing; retain explicit ownership contracts for external buffers.",
         "questions": [
@@ -81,6 +121,26 @@
                 "id": "M4.L5.T1.IQ01",
                 "question": "Why is boxing a ref struct prohibited?",
                 "answer": "A boxed object could survive the lifetime of references held by the ref-like value, defeating escape restrictions."
+            },
+            {
+                "id": "M4.L5.T1.IQ02",
+                "question": "Why can a ref struct implement an interface but not be converted to it?",
+                "answer": "Modern C# allows implementation and constrained calls; ordinary interface conversion would require boxing the ref-like value."
+            },
+            {
+                "id": "M4.L5.T1.IQ03",
+                "question": "What does allows ref struct mean?",
+                "answer": "It permits ref-like type arguments while requiring the generic body to obey their safety restrictions."
+            },
+            {
+                "id": "M4.L5.T1.IQ04",
+                "question": "What does scoped guarantee?",
+                "answer": "It restricts reference or ref-like value escape through the annotated declaration; it does not pin or allocate storage."
+            },
+            {
+                "id": "M4.L5.T1.IQ05",
+                "question": "Why does ref safety not replace memory ownership?",
+                "answer": "A compiler cannot enforce every external lease, unmanaged allocation or buffer-pool protocol."
             }
         ],
         "quiz": [

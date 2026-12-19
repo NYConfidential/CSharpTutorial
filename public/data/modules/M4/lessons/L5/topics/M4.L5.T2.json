@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "id": "M4.L5.T2",
-    "version": 1,
+    "version": 2,
     "title": "Applications",
     "status": "draft",
-    "provenance": "New draft based on canonical M4 curriculum; expected outputs not executed; full A037 and technical review pending.",
+    "provenance": "Expanded senior-level content; example outputs are authored expectations pending .NET execution and full A037 review.",
     "introduction": "Span-based APIs enable allocation-conscious synchronous processing; asynchronous code requires careful separation of views from suspension and ownership.",
     "blocks": [
         {
@@ -36,6 +36,25 @@
         },
         {
             "kind": "heading",
+            "id": "M4.L5.T2.St1.S2",
+            "parent": "M4.L5.T2.St1",
+            "title": "Span algorithms, bounds and buffer ownership",
+            "level": "Section",
+            "text": "Span<T> and ReadOnlySpan<T> are ref-like contiguous views. A span carries access to backing storage and a length; its representation is a runtime implementation detail, not an application serialization contract. The indexer provides by-reference access and enforces bounds; ReadOnlySpan<T> exposes readonly access, not globally immutable storage. Slicing adjusts the range and aliases the original memory. CopyTo copies elements into a destination and handles overlap; TryCopyTo reports insufficient space without copying. The JIT can sometimes eliminate redundant bounds checks, but benchmark actual hot paths. stackalloc avoids ordinary heap allocation for the buffer, but large or repeated stack allocations risk stack exhaustion. For large transient buffers, pooling may be appropriate if ownership, return and clearing are handled correctly. Avoid retaining views after releasing leased or unmanaged storage."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L5.T2.St1.E02",
+            "parent": "M4.L5.T2.St1.S2",
+            "title": "Overlapping copy and readonly alias",
+            "code": "using System;\n\nstatic class Program\n{\n    static void Main()\n    {\n        int[] values = { 1, 2, 3, 4 };\n        Span<int> span = values;\n        ReadOnlySpan<int> view = span;\n        span.Slice(0, 3).CopyTo(span.Slice(1));\n        Console.WriteLine(string.Join(\",\", values)); // 1,1,2,3\n        Console.WriteLine(view[3]); // 3\n    }\n}",
+            "output": "1,1,2,3\n3",
+            "explanation": "CopyTo handles overlapping ranges. The readonly view observes the mutated shared buffer.",
+            "language": "csharp",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
             "id": "M4.L5.T2.St2",
             "parent": "M4.L5.T2",
             "title": "Async and iterator restrictions",
@@ -60,20 +79,41 @@
             "explanation": "Memory is storable; the span exists only during the synchronous helper.",
             "language": "csharp",
             "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L5.T2.St2.S2",
+            "parent": "M4.L5.T2.St2",
+            "title": "Suspension, state machines and memory leases",
+            "level": "Section",
+            "text": "Async methods and iterator methods may be transformed into state machines, which retain locals that must survive suspension. A ref-like value cannot be retained across await or yield return. C# 13 and later permit ref-like locals in non-suspending portions of such methods where ref-safety rules allow it; this does not permit arbitrary ref-like parameters or state-machine fields. Use Memory<T> or ReadOnlyMemory<T> for a storable view and acquire a span after resumption or inside a synchronous helper. Memory is a view, not necessarily an owner. If it comes from ArrayPool<T> or an IMemoryOwner<T>, the lease must remain valid until every asynchronous consumer finishes. Use try/finally for returning rented buffers and cancellation or exception paths. Prefer explicit ownership transfer contracts when buffers outlive the initiating method."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L5.T2.St2.E02",
+            "parent": "M4.L5.T2.St2.S2",
+            "title": "Acquire spans after suspension",
+            "code": "using System;\nusing System.Threading.Tasks;\n\nstatic class Program\n{\n    static async Task<int> SumAsync(ReadOnlyMemory<int> memory)\n    {\n        await Task.Yield();\n        ReadOnlySpan<int> span = memory.Span;\n        return span[0] + span[1];\n    }\n\n    static async Task Main()\n    {\n        ReadOnlyMemory<int> memory = new int[] { 4, 5 };\n        Console.WriteLine(await SumAsync(memory)); // 9\n    }\n}",
+            "output": "9",
+            "explanation": "The memory survives the await. The span is created after suspension and is not retained across another suspension.",
+            "language": "csharp",
+            "isFragment": false
         }
     ],
     "references": [
         {
             "id": "M4.L5.T2.AR01",
-            "title": "Engineering trade-offs and verification",
-            "overview": "Use synchronous spans for bounded work and memory plus ownership contracts for asynchronous pipelines.",
-            "details": "Do not retain a span across suspension or return pooled memory before asynchronous consumers finish. Memory<T> is an ordinary struct representing a storable region; Span<T> is ref-like and cannot be hoisted across suspension. Verify assumptions using compiler diagnostics, focused tests and representative runtime measurements.",
+            "title": "Synchronous views and asynchronous ownership",
+            "overview": "Span slicing borrows existing storage instead of copying elements. Readonly access does not freeze underlying memory. Memory can be retained across asynchronous suspension, but it does not by itself own its backing buffer. Modern C# allows non-suspending ref-like local usage within async methods. Pooling requires a separate lease protocol.",
+            "details": "Use Span and ReadOnlySpan for bounded synchronous parsing, formatting and bulk algorithms. Use Memory at async boundaries and reacquire spans only where lifetime rules permit. Keep stack allocations bounded; do not place repeated large stackalloc operations inside loops. If using a pool, return buffers in finally only after all consumers have finished. Clearing may be necessary for sensitive data or reference-containing elements. Test cancellation and failure paths as well as successful processing. Avoid claiming every span operation is allocation-free: the backing storage may have been allocated and downstream operations can allocate. Compare end-to-end workload performance and inspect the cost of data conversion.",
             "examples": []
         }
     ],
     "interview": {
         "traps": [
-            "Do not retain a span across suspension or return pooled memory before asynchronous consumers finish."
+            "Do not retain a span across suspension or return pooled memory before asynchronous consumers finish.",
+            "It creates another bounded view of the same storage; it does not copy elements.",
+            "No; another writable alias can modify the underlying memory."
         ],
         "takeaway": "Use synchronous spans for bounded work and memory plus ownership contracts for asynchronous pipelines.",
         "questions": [
@@ -81,6 +121,26 @@
                 "id": "M4.L5.T2.IQ01",
                 "question": "Why can Memory<T> cross await when Span<T> cannot?",
                 "answer": "Memory<T> is an ordinary struct representing a storable region; Span<T> is ref-like and cannot be hoisted across suspension."
+            },
+            {
+                "id": "M4.L5.T2.IQ02",
+                "question": "Does Slice allocate or copy the underlying elements?",
+                "answer": "It creates another bounded view of the same storage; it does not copy elements."
+            },
+            {
+                "id": "M4.L5.T2.IQ03",
+                "question": "Does ReadOnlySpan ensure an immutable snapshot?",
+                "answer": "No; another writable alias can modify the underlying memory."
+            },
+            {
+                "id": "M4.L5.T2.IQ04",
+                "question": "How can an async method use a span in modern C#?",
+                "answer": "Create and consume it in a region where the ref-like local is not retained across await or yield."
+            },
+            {
+                "id": "M4.L5.T2.IQ05",
+                "question": "Why is Memory insufficient to establish ownership?",
+                "answer": "It is a storable view; a separate owner or lease determines when the backing storage may be released."
             }
         ],
         "quiz": [

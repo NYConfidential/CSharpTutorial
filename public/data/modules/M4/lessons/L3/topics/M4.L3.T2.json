@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "id": "M4.L3.T2",
-    "version": 1,
+    "version": 2,
     "title": "Deconstruction",
     "status": "draft",
-    "provenance": "New draft based on canonical M4 curriculum; expected outputs not executed; full A037 and technical review pending.",
+    "provenance": "Expanded senior-level content; example outputs are authored expectations pending .NET execution and full A037 review.",
     "introduction": "Deconstruction extracts components into destinations. Pattern matching tests shape and optionally binds values; deconstruction assignment does not itself test whether a pattern matches.",
     "blocks": [
         {
@@ -36,6 +36,25 @@
         },
         {
             "kind": "heading",
+            "id": "M4.L3.T2.St1.S2",
+            "parent": "M4.L3.T2.St1",
+            "title": "Recursive patterns and decision order",
+            "level": "Section",
+            "text": "A positional pattern matches the shape of a tuple or calls an applicable Deconstruct method, then applies patterns to the extracted components. A switch expression uses the first matching arm whose guard is true. Relational, logical and property patterns can be nested within positional patterns. An earlier general arm may make a later specific arm unreachable; the compiler diagnoses subsumption when it can prove it. Use a final discard where all remaining inputs must be handled. A discard in a pattern does not bind a variable; a discard in deconstruction means an output is not retained. Neither guarantees that the corresponding component computation has no cost. Do not depend on a specific number or ordering of repeated property evaluations inside complex patterns, and keep getters and Deconstruct methods free of surprising side effects."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L3.T2.St1.E02",
+            "parent": "M4.L3.T2.St1.S2",
+            "title": "Guarded positional patterns",
+            "code": "using System;\n\nstatic class Program\n{\n    static string Classify((int X, int Y) point) => point switch\n    {\n        (0, 0) => \"origin\",\n        (> 0, > 0) when point.X == point.Y => \"diagonal\",\n        (> 0, > 0) => \"first quadrant\",\n        _ => \"other\"\n    };\n\n    static void Main()\n    {\n        Console.WriteLine(Classify((2, 2))); // diagonal\n        Console.WriteLine(Classify((2, 3))); // first quadrant\n        Console.WriteLine(Classify((-1, 4))); // other\n    }\n}",
+            "output": "diagonal\nfirst quadrant\nother",
+            "explanation": "The guard distinguishes a diagonal from other first-quadrant points. The first matching eligible arm wins.",
+            "language": "csharp",
+            "isFragment": false
+        },
+        {
+            "kind": "heading",
             "id": "M4.L3.T2.St2",
             "parent": "M4.L3.T2",
             "title": "Custom deconstruct methods",
@@ -60,20 +79,41 @@
             "explanation": "The compiler resolves the two-output Deconstruct method. No tuple allocation is required by the language.",
             "language": "csharp",
             "isFragment": false
+        },
+        {
+            "kind": "heading",
+            "id": "M4.L3.T2.St2.S2",
+            "parent": "M4.L3.T2.St2",
+            "title": "Deconstruct overloads and projections",
+            "level": "Section",
+            "text": "The language looks for an appropriate Deconstruct method with out parameters and void return; an extension method may supply a projection when no suitable instance member is found. The number of destinations matters. Deconstruction is not arbitrary overload selection based solely on destination types; ambiguous candidates can produce a diagnostic. Use different arities for different intentional projections instead of ambiguous overloads. Positional records normally synthesize Deconstruct; ordinary classes and structs can declare it explicitly. The chosen components need not mirror internal representation or constructor parameters. Assignment into existing variables can use conversions; deconstruction declarations introduce new variables. Discards avoid retaining outputs, not necessarily evaluating them. Avoid exposing secrets or expensive calculations through broad implicit projections. Prefer explicit methods when meaning or error handling would otherwise be unclear."
+        },
+        {
+            "kind": "example",
+            "id": "M4.L3.T2.St2.E02",
+            "parent": "M4.L3.T2.St2.S2",
+            "title": "Alternative projection arities",
+            "code": "using System;\n\nsealed class Coordinate\n{\n    public int X { get; }\n    public int Y { get; }\n    public int Z { get; }\n\n    public Coordinate(int x, int y, int z) =>\n        (X, Y, Z) = (x, y, z);\n\n    public void Deconstruct(out int x, out int y) =>\n        (x, y) = (X, Y);\n\n    public void Deconstruct(out int x, out int y, out int z) =>\n        (x, y, z) = (X, Y, Z);\n}\n\nstatic class Program\n{\n    static void Main()\n    {\n        Coordinate coordinate = new Coordinate(7, 9, 11);\n        var (x, y) = coordinate;\n        var (_, _, z) = coordinate;\n        Console.WriteLine($\"{x},{y}\"); // 7,9\n        Console.WriteLine(z); // 11\n    }\n}",
+            "output": "7,9\n11",
+            "explanation": "Arity selects the intended projection. Discarded components still belong to the invoked method's output contract.",
+            "language": "csharp",
+            "isFragment": false
         }
     ],
     "references": [
         {
             "id": "M4.L3.T2.AR01",
-            "title": "Engineering trade-offs and verification",
-            "overview": "Design projections intentionally and keep pattern-facing Deconstruct methods predictable.",
-            "details": "Deconstruct is not a constructor in reverse and need not expose all fields. A positional pattern tests its components and can fail; assignment extracts components into destinations without a pattern-success result. Verify assumptions using compiler diagnostics, focused tests and representative runtime measurements.",
+            "title": "Projection design and pattern evaluation",
+            "overview": "Deconstruction exposes an intentional view of a value. Positional patterns can test that view rather than the object's full state. Arity and overload resolution determine the available projection. A discard does not imply skipped computation. Keep pattern-facing methods predictable and inexpensive.",
+            "details": "Use a Deconstruct method when a stable projection has clear semantics. Avoid making positional order the only documentation for long-lived domain contracts. Pattern matching should normally classify data without mutation; expensive getters or side-effectful projection methods undermine predictable reasoning and may be evaluated in ways callers do not expect. Prefer property patterns for named concepts that should not depend on positional order. Verify null behavior, unmatched cases and overlapping switch arms. A non-exhaustive switch expression can throw at runtime; a final discard or deliberate exception arm documents how unrecognized cases are handled.",
             "examples": []
         }
     ],
     "interview": {
         "traps": [
-            "Deconstruct is not a constructor in reverse and need not expose all fields."
+            "Deconstruct is not a constructor in reverse and need not expose all fields.",
+            "No general guarantee exists; the method executes according to its implementation even when a destination is discarded.",
+            "Pattern evaluation and compiler decision optimizations should not depend on side effects or a particular evaluation order."
         ],
         "takeaway": "Design projections intentionally and keep pattern-facing Deconstruct methods predictable.",
         "questions": [
@@ -81,6 +121,26 @@
                 "id": "M4.L3.T2.IQ01",
                 "question": "How does positional pattern matching differ from deconstruction assignment?",
                 "answer": "A positional pattern tests its components and can fail; assignment extracts components into destinations without a pattern-success result."
+            },
+            {
+                "id": "M4.L3.T2.IQ02",
+                "question": "Does a discard skip a Deconstruct output calculation?",
+                "answer": "No general guarantee exists; the method executes according to its implementation even when a destination is discarded."
+            },
+            {
+                "id": "M4.L3.T2.IQ03",
+                "question": "Why should a positional pattern avoid side-effectful projections?",
+                "answer": "Pattern evaluation and compiler decision optimizations should not depend on side effects or a particular evaluation order."
+            },
+            {
+                "id": "M4.L3.T2.IQ04",
+                "question": "When should property patterns replace positional patterns?",
+                "answer": "When named domain properties communicate meaning better than a positional projection."
+            },
+            {
+                "id": "M4.L3.T2.IQ05",
+                "question": "What happens when no switch expression arm matches?",
+                "answer": "A runtime exception is possible; exhaustiveness analysis can warn, and an explicit fallback handles remaining values."
             }
         ],
         "quiz": [

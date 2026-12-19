@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.2.3",
+  "contentVersion": "0.2.4",
   "documents": [
     {
       "id": "M4",
@@ -593,9 +593,13 @@
         "M4.L3.T1.St1",
         "M4.L3.T1.St1.S1",
         "M4.L3.T1.St1.E01",
+        "M4.L3.T1.St1.S2",
+        "M4.L3.T1.St1.E02",
         "M4.L3.T1.St2",
         "M4.L3.T1.St2.S1",
-        "M4.L3.T1.St2.E01"
+        "M4.L3.T1.St2.E01",
+        "M4.L3.T1.St2.S2",
+        "M4.L3.T1.St2.E02"
       ],
       "headings": [
         {
@@ -611,6 +615,12 @@
           "level": "Section"
         },
         {
+          "id": "M4.L3.T1.St1.S2",
+          "parent": "M4.L3.T1.St1",
+          "title": "Extended arity, representation and equality",
+          "level": "Section"
+        },
+        {
           "id": "M4.L3.T1.St2",
           "parent": "M4.L3.T1",
           "title": "Tuple names",
@@ -621,18 +631,34 @@
           "parent": "M4.L3.T1.St2",
           "title": "Names and runtime type",
           "level": "Section"
+        },
+        {
+          "id": "M4.L3.T1.St2.S2",
+          "parent": "M4.L3.T1.St2",
+          "title": "Names, conversions and public contracts",
+          "level": "Section"
         }
       ],
       "examples": [
         {
           "id": "M4.L3.T1.St1.E01",
-          "parent": "M4.L3.T1.St1.S1",
-          "title": "Value representation and aliasing"
+          "title": "Value representation and aliasing",
+          "parent": "M4.L3.T1.St1.S1"
+        },
+        {
+          "id": "M4.L3.T1.St1.E02",
+          "title": "Eight elements and nested Rest",
+          "parent": "M4.L3.T1.St1.S2"
         },
         {
           "id": "M4.L3.T1.St2.E01",
-          "parent": "M4.L3.T1.St2.S1",
-          "title": "Names and runtime type"
+          "title": "Names and runtime type",
+          "parent": "M4.L3.T1.St2.S1"
+        },
+        {
+          "id": "M4.L3.T1.St2.E02",
+          "title": "Elementwise conversion and naming",
+          "parent": "M4.L3.T1.St2.S2"
         }
       ]
     },
@@ -643,9 +669,13 @@
         "M4.L3.T2.St1",
         "M4.L3.T2.St1.S1",
         "M4.L3.T2.St1.E01",
+        "M4.L3.T2.St1.S2",
+        "M4.L3.T2.St1.E02",
         "M4.L3.T2.St2",
         "M4.L3.T2.St2.S1",
-        "M4.L3.T2.St2.E01"
+        "M4.L3.T2.St2.E01",
+        "M4.L3.T2.St2.S2",
+        "M4.L3.T2.St2.E02"
       ],
       "headings": [
         {
@@ -661,6 +691,12 @@
           "level": "Section"
         },
         {
+          "id": "M4.L3.T2.St1.S2",
+          "parent": "M4.L3.T2.St1",
+          "title": "Recursive patterns and decision order",
+          "level": "Section"
+        },
+        {
           "id": "M4.L3.T2.St2",
           "parent": "M4.L3.T2",
           "title": "Custom deconstruct methods",
@@ -671,18 +707,34 @@
           "parent": "M4.L3.T2.St2",
           "title": "Explicit projection",
           "level": "Section"
+        },
+        {
+          "id": "M4.L3.T2.St2.S2",
+          "parent": "M4.L3.T2.St2",
+          "title": "Deconstruct overloads and projections",
+          "level": "Section"
         }
       ],
       "examples": [
         {
           "id": "M4.L3.T2.St1.E01",
-          "parent": "M4.L3.T2.St1.S1",
-          "title": "Positional pattern matching"
+          "title": "Positional pattern matching",
+          "parent": "M4.L3.T2.St1.S1"
+        },
+        {
+          "id": "M4.L3.T2.St1.E02",
+          "title": "Guarded positional patterns",
+          "parent": "M4.L3.T2.St1.S2"
         },
         {
           "id": "M4.L3.T2.St2.E01",
-          "parent": "M4.L3.T2.St2.S1",
-          "title": "Explicit projection"
+          "title": "Explicit projection",
+          "parent": "M4.L3.T2.St2.S1"
+        },
+        {
+          "id": "M4.L3.T2.St2.E02",
+          "title": "Alternative projection arities",
+          "parent": "M4.L3.T2.St2.S2"
         }
       ]
     },
@@ -716,9 +768,13 @@
         "M4.L4.T1.St1",
         "M4.L4.T1.St1.S1",
         "M4.L4.T1.St1.E01",
+        "M4.L4.T1.St1.S2",
+        "M4.L4.T1.St1.E02",
         "M4.L4.T1.St2",
         "M4.L4.T1.St2.S1",
-        "M4.L4.T1.St2.E01"
+        "M4.L4.T1.St2.E01",
+        "M4.L4.T1.St2.S2",
+        "M4.L4.T1.St2.E02"
       ],
       "headings": [
         {
@@ -734,6 +790,12 @@
           "level": "Section"
         },
         {
+          "id": "M4.L4.T1.St1.S2",
+          "parent": "M4.L4.T1.St1",
+          "title": "Annotation contexts and runtime contracts",
+          "level": "Section"
+        },
+        {
           "id": "M4.L4.T1.St2",
           "parent": "M4.L4.T1",
           "title": "Flow analysis",
@@ -744,18 +806,34 @@
           "parent": "M4.L4.T1.St2",
           "title": "Guard and narrowing",
           "level": "Section"
+        },
+        {
+          "id": "M4.L4.T1.St2.S2",
+          "parent": "M4.L4.T1.St2",
+          "title": "Flow refinement and trust boundaries",
+          "level": "Section"
         }
       ],
       "examples": [
         {
           "id": "M4.L4.T1.St1.E01",
-          "parent": "M4.L4.T1.St1.S1",
-          "title": "Runtime identity and annotations"
+          "title": "Runtime identity and annotations",
+          "parent": "M4.L4.T1.St1.S1"
+        },
+        {
+          "id": "M4.L4.T1.St1.E02",
+          "title": "Nullable value boxing versus reference annotations",
+          "parent": "M4.L4.T1.St1.S2"
         },
         {
           "id": "M4.L4.T1.St2.E01",
-          "parent": "M4.L4.T1.St2.S1",
-          "title": "Guard and narrowing"
+          "title": "Guard and narrowing",
+          "parent": "M4.L4.T1.St2.S1"
+        },
+        {
+          "id": "M4.L4.T1.St2.E02",
+          "title": "Local snapshot and explicit validation",
+          "parent": "M4.L4.T1.St2.S2"
         }
       ]
     },
@@ -766,9 +844,13 @@
         "M4.L4.T2.St1",
         "M4.L4.T2.St1.S1",
         "M4.L4.T2.St1.E01",
+        "M4.L4.T2.St1.S2",
+        "M4.L4.T2.St1.E02",
         "M4.L4.T2.St2",
         "M4.L4.T2.St2.S1",
-        "M4.L4.T2.St2.E01"
+        "M4.L4.T2.St2.E01",
+        "M4.L4.T2.St2.S2",
+        "M4.L4.T2.St2.E02"
       ],
       "headings": [
         {
@@ -784,6 +866,12 @@
           "level": "Section"
         },
         {
+          "id": "M4.L4.T2.St1.S2",
+          "parent": "M4.L4.T2.St1",
+          "title": "Preconditions, postconditions and conditional guarantees",
+          "level": "Section"
+        },
+        {
           "id": "M4.L4.T2.St2",
           "parent": "M4.L4.T2",
           "title": "Suppression",
@@ -794,18 +882,34 @@
           "parent": "M4.L4.T2.St2",
           "title": "Suppression cannot prevent an exception",
           "level": "Section"
+        },
+        {
+          "id": "M4.L4.T2.St2.S2",
+          "parent": "M4.L4.T2.St2",
+          "title": "Suppression alternatives and narrow invariants",
+          "level": "Section"
         }
       ],
       "examples": [
         {
           "id": "M4.L4.T2.St1.E01",
-          "parent": "M4.L4.T2.St1.S1",
-          "title": "Try-pattern contract"
+          "title": "Try-pattern contract",
+          "parent": "M4.L4.T2.St1.S1"
+        },
+        {
+          "id": "M4.L4.T2.St1.E02",
+          "title": "Conditional return contract",
+          "parent": "M4.L4.T2.St1.S2"
         },
         {
           "id": "M4.L4.T2.St2.E01",
-          "parent": "M4.L4.T2.St2.S1",
-          "title": "Suppression cannot prevent an exception"
+          "title": "Suppression cannot prevent an exception",
+          "parent": "M4.L4.T2.St2.S1"
+        },
+        {
+          "id": "M4.L4.T2.St2.E02",
+          "title": "Explicit runtime contract rather than suppression",
+          "parent": "M4.L4.T2.St2.S2"
         }
       ]
     },
@@ -839,9 +943,13 @@
         "M4.L5.T1.St1",
         "M4.L5.T1.St1.S1",
         "M4.L5.T1.St1.E01",
+        "M4.L5.T1.St1.S2",
+        "M4.L5.T1.St1.E02",
         "M4.L5.T1.St2",
         "M4.L5.T1.St2.S1",
-        "M4.L5.T1.St2.E01"
+        "M4.L5.T1.St2.E01",
+        "M4.L5.T1.St2.S2",
+        "M4.L5.T1.St2.E02"
       ],
       "headings": [
         {
@@ -857,6 +965,12 @@
           "level": "Section"
         },
         {
+          "id": "M4.L5.T1.St1.S2",
+          "parent": "M4.L5.T1.St1",
+          "title": "Ref-like values, interfaces and generic constraints",
+          "level": "Section"
+        },
+        {
           "id": "M4.L5.T1.St2",
           "parent": "M4.L5.T1",
           "title": "Ref safety",
@@ -867,18 +981,34 @@
           "parent": "M4.L5.T1.St2",
           "title": "Returning an alias to an array element",
           "level": "Section"
+        },
+        {
+          "id": "M4.L5.T1.St2.S2",
+          "parent": "M4.L5.T1.St2",
+          "title": "Scoped borrowing and escape analysis",
+          "level": "Section"
         }
       ],
       "examples": [
         {
           "id": "M4.L5.T1.St1.E01",
-          "parent": "M4.L5.T1.St1.S1",
-          "title": "A view over stack storage"
+          "title": "A view over stack storage",
+          "parent": "M4.L5.T1.St1.S1"
+        },
+        {
+          "id": "M4.L5.T1.St1.E02",
+          "title": "Generic constrained ref struct call",
+          "parent": "M4.L5.T1.St1.S2"
         },
         {
           "id": "M4.L5.T1.St2.E01",
-          "parent": "M4.L5.T1.St2.S1",
-          "title": "Returning an alias to an array element"
+          "title": "Returning an alias to an array element",
+          "parent": "M4.L5.T1.St2.S1"
+        },
+        {
+          "id": "M4.L5.T1.St2.E02",
+          "title": "Scoped synchronous borrowing",
+          "parent": "M4.L5.T1.St2.S2"
         }
       ]
     },
@@ -889,9 +1019,13 @@
         "M4.L5.T2.St1",
         "M4.L5.T2.St1.S1",
         "M4.L5.T2.St1.E01",
+        "M4.L5.T2.St1.S2",
+        "M4.L5.T2.St1.E02",
         "M4.L5.T2.St2",
         "M4.L5.T2.St2.S1",
-        "M4.L5.T2.St2.E01"
+        "M4.L5.T2.St2.E01",
+        "M4.L5.T2.St2.S2",
+        "M4.L5.T2.St2.E02"
       ],
       "headings": [
         {
@@ -907,6 +1041,12 @@
           "level": "Section"
         },
         {
+          "id": "M4.L5.T2.St1.S2",
+          "parent": "M4.L5.T2.St1",
+          "title": "Span algorithms, bounds and buffer ownership",
+          "level": "Section"
+        },
+        {
           "id": "M4.L5.T2.St2",
           "parent": "M4.L5.T2",
           "title": "Async and iterator restrictions",
@@ -917,18 +1057,34 @@
           "parent": "M4.L5.T2.St2",
           "title": "Memory across await",
           "level": "Section"
+        },
+        {
+          "id": "M4.L5.T2.St2.S2",
+          "parent": "M4.L5.T2.St2",
+          "title": "Suspension, state machines and memory leases",
+          "level": "Section"
         }
       ],
       "examples": [
         {
           "id": "M4.L5.T2.St1.E01",
-          "parent": "M4.L5.T2.St1.S1",
-          "title": "Slicing and aliasing"
+          "title": "Slicing and aliasing",
+          "parent": "M4.L5.T2.St1.S1"
+        },
+        {
+          "id": "M4.L5.T2.St1.E02",
+          "title": "Overlapping copy and readonly alias",
+          "parent": "M4.L5.T2.St1.S2"
         },
         {
           "id": "M4.L5.T2.St2.E01",
-          "parent": "M4.L5.T2.St2.S1",
-          "title": "Memory across await"
+          "title": "Memory across await",
+          "parent": "M4.L5.T2.St2.S1"
+        },
+        {
+          "id": "M4.L5.T2.St2.E02",
+          "title": "Acquire spans after suspension",
+          "parent": "M4.L5.T2.St2.S2"
         }
       ]
     }
