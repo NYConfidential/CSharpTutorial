@@ -1,4 +1,4 @@
-import { Box, Button, Divider, Paper, Stack, Typography } from "@mui/material";
+import { Box, Button, Divider, MenuItem, Paper, Stack, TextField, Typography } from "@mui/material";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -37,7 +37,25 @@ export function ContentsPage() {
                 gap: 2,
             }}
         >
-            <Paper variant="outlined" sx={{ p: 2, alignSelf: "start" }}>
+            <TextField
+                select
+                fullWidth
+                size="small"
+                label="Module"
+                value={current.id}
+                onChange={(event) => nav(`/contents/${event.target.value}`)}
+                data-testid="ContentsPage.moduleSelector"
+                data-component-path={`${componentPath}.moduleSelector`}
+                sx={{ display: { xs: "block", md: "none" }, minWidth: 0 }}
+            >
+                {modules.map((m) => (
+                    <MenuItem key={m.id} value={m.id} sx={{ whiteSpace: "normal" }}>
+                        {m.id} — {m.title}
+                        {m.id === "M15" ? " (deferred)" : ""}
+                    </MenuItem>
+                ))}
+            </TextField>
+            <Paper variant="outlined" sx={{ p: 2, alignSelf: "start", display: { xs: "none", md: "block" } }}>
                 <Typography variant="h6">All modules</Typography>
                 {modules.map((m) => (
                     <Button data-testid={`ContentsPage.module.${m.id}`} data-component-path={`${componentPath}.module`}
