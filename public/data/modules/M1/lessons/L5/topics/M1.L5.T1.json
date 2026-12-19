@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L5.T1",
+  "version": 1,
+  "title": "Interoperability",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected outputs authored, not execution-tested; full technical and signature review pending.",
+  "introduction": "CLS specifies interoperability rules for the externally visible surface of managed components. Valid C# or valid CIL need not be CLS compliant.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L5.T1.St1",
+      "parent": "M1.L5.T1",
+      "level": "Subtopic",
+      "title": "CLS rules",
+      "text": "CLS rules define a subset of public CTS contracts that compliant languages can consume. They address type availability, naming, overloads and related signature constraints."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L5.T1.St1.S1",
+      "parent": "M1.L5.T1.St1",
+      "level": "Section",
+      "title": "Naming and representable signatures",
+      "text": "A CLS-compliant interface cannot require consumers to distinguish public identifiers solely by letter case. Some integral types, including UInt32 and UInt64, are not CLS compliant, although they are valid CTS types. An API that exposes non-CLS parameter or return types cannot claim that member is CLS compliant. Constructors, base types, generic constraints and member signatures can introduce additional compliance obligations. The rules apply to externally visible contracts, not just public methods on any arbitrary internal class."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L5.T1.St1.E01",
+      "parent": "M1.L5.T1.St1.S1",
+      "title": "Case-sensitive public names",
+      "code": "using System;\n[assembly: CLSCompliant(true)]\n\npublic class Catalog\n{\n    public int Count => 1;\n    public int count => 2;\n}",
+      "output": "Expected compiler warning CS3005 under normal C# compiler diagnostics.",
+      "explanation": "Identifiers differ only by case. A C# compiler can distinguish them, but this public contract violates CLS naming rules. This is a library declaration, not a console entry point.",
+      "language": "csharp",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L5.T1.St1.S2",
+      "parent": "M1.L5.T1.St1",
+      "level": "Section",
+      "title": "Overloads and language neutrality",
+      "text": "Do not assume all languages can distinguish every overload accepted by C#. CLS imposes restrictions on overload sets and types; C# also independently restricts overloads, such as prohibiting methods that differ only by return type in ordinary declarations. Prefer clear semantic names when overloads would be difficult to consume. A producer may remain valid C# while exposing a noncompliant public contract."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L5.T1.St2",
+      "parent": "M1.L5.T1",
+      "level": "Subtopic",
+      "title": "Public API compliance",
+      "text": "Public API compliance concerns the complete externally accessible signature and applicable containing declarations, rather than the method body alone."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L5.T1.St2.S1",
+      "parent": "M1.L5.T1.St2",
+      "level": "Section",
+      "title": "Expose a compliant facade",
+      "text": "Use a compliant representation when the full domain range can be preserved, or provide a clearly documented alternative. A signed long can represent every UInt32 value; it cannot represent every UInt64 value. A conversion that narrows the range must reject invalid inputs or document a different domain rather than silently truncate. A member may explicitly be marked noncompliant while the rest of an assembly advertises compliance."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L5.T1.St2.E01",
+      "parent": "M1.L5.T1.St2.S1",
+      "title": "Preserve the UInt32 range",
+      "code": "using System;\n[assembly: CLSCompliant(true)]\n\nConsole.WriteLine(Sequence.Maximum()); // 4294967295\npublic static class Sequence\n{\n    private const uint Max = uint.MaxValue;\n    public static long Maximum() => Max;\n}",
+      "output": "4294967295",
+      "explanation": "The private unsigned representation is allowed. The public return type is Int64, which represents the full UInt32 range.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L5.T1.St2.S2",
+      "parent": "M1.L5.T1.St2",
+      "level": "Section",
+      "title": "Consumer-driven validation",
+      "text": "Review all externally visible APIs, including interfaces, base classes, protected members, delegates, generic types and extension methods. Run compiler diagnostics with warnings treated appropriately, then compile representative F# or Visual Basic consumers when those languages are supported. CLS does not guarantee binary or behavioral compatibility across versions, nor does it guarantee ergonomic use of every API from every language."
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L5.T1.AR01",
+      "title": "CLS as a contract-design boundary",
+      "overview": "CLS is a subset of CTS. Public APIs are the interoperability boundary. Internal representations may use richer language features. Compiler diagnostics are useful but incomplete. Actual consumer tests establish usability.",
+      "details": "When a library is consumed by multiple managed languages, choose representations that preserve domain values without demanding language-specific syntax. Avoid case-only names and unnecessarily complex overload sets. Consider explicit noncompliant members paired with a compliant alternative when specialized operations are important. Mark the assembly's intended compliance and address diagnostics deliberately rather than suppressing them globally. Test common calls, subclassing and interface implementation from supported consumer languages. CLS rules do not replace API versioning, null-contract documentation or behavioral tests. Official guidance: https://learn.microsoft.com/dotnet/standard/language-independence .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "CLS compliance is not equivalent to validity under CTS.",
+      "A private uint field does not invalidate a compliant public contract.",
+      "Replacing ulong with long can lose representable values."
+    ],
+    "takeaway": "Design public signatures for their consumers and preserve domain semantics.",
+    "questions": [
+      {
+        "id": "M1.L5.T1.IQ01",
+        "question": "What is the main purpose of CLS?",
+        "answer": "It defines a public contract subset suitable for consumption by compliant managed languages."
+      },
+      {
+        "id": "M1.L5.T1.IQ02",
+        "question": "Can public members differ only by case?",
+        "answer": "C# permits such names, but they violate CLS interoperability rules for externally visible identifiers."
+      },
+      {
+        "id": "M1.L5.T1.IQ03",
+        "question": "How can an API expose the full UInt32 range compliantly?",
+        "answer": "A public long can represent all UInt32 values; the implementation may retain uint privately."
+      },
+      {
+        "id": "M1.L5.T1.IQ04",
+        "question": "Does CLS compliance guarantee every language consumer works?",
+        "answer": "No. Compliance addresses common representability rules; actual language support, compatibility and ergonomics still require consumer tests."
+      }
+    ],
+    "quiz": []
+  }
+}

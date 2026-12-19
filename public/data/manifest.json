@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.3.1",
+  "contentVersion": "0.3.2",
   "documents": [
     {
       "id": "M1",
@@ -719,6 +719,320 @@
           "id": "M1.L3.T3.St3.E01",
           "parent": "M1.L3.T3.St3.S1",
           "title": "Awaited operation"
+        }
+      ]
+    },
+    {
+      "id": "M1.L4",
+      "path": "modules/M1/lessons/L4/M1.L4.json",
+      "bookmarkIds": [
+        "M1.L4.S1",
+        "M1.L4.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L4.S1",
+          "parent": "M1.L4",
+          "title": "A shared type model",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L4.S2",
+          "parent": "M1.L4",
+          "title": "Identity and compatibility",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L4.T1",
+      "path": "modules/M1/lessons/L4/topics/M1.L4.T1.json",
+      "bookmarkIds": [
+        "M1.L4.T1.St1",
+        "M1.L4.T1.St1.S1",
+        "M1.L4.T1.St1.E01",
+        "M1.L4.T1.St1.S2",
+        "M1.L4.T1.St2",
+        "M1.L4.T1.St2.S1",
+        "M1.L4.T1.St2.E01",
+        "M1.L4.T1.St2.S2",
+        "M1.L4.T1.St2.E02"
+      ],
+      "headings": [
+        {
+          "id": "M1.L4.T1.St1",
+          "parent": "M1.L4.T1",
+          "title": "What is CTS?",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L4.T1.St1.S1",
+          "parent": "M1.L4.T1.St1",
+          "title": "Type definitions and runtime representation",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L4.T1.St1.S2",
+          "parent": "M1.L4.T1.St1",
+          "title": "Language features versus runtime types",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L4.T1.St2",
+          "parent": "M1.L4.T1",
+          "title": "Value and reference types",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L4.T1.St2.S1",
+          "parent": "M1.L4.T1.St2",
+          "title": "Copying and aliasing",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L4.T1.St2.S2",
+          "parent": "M1.L4.T1.St2",
+          "title": "Boxing and nested references",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L4.T1.St1.E01",
+          "parent": "M1.L4.T1.St1.S1",
+          "title": "Language aliases"
+        },
+        {
+          "id": "M1.L4.T1.St2.E01",
+          "parent": "M1.L4.T1.St2.S1",
+          "title": "Copy versus alias"
+        },
+        {
+          "id": "M1.L4.T1.St2.E02",
+          "parent": "M1.L4.T1.St2.S2",
+          "title": "Boxed snapshot"
+        }
+      ]
+    },
+    {
+      "id": "M1.L4.T2",
+      "path": "modules/M1/lessons/L4/topics/M1.L4.T2.json",
+      "bookmarkIds": [
+        "M1.L4.T2.St1",
+        "M1.L4.T2.St1.S1",
+        "M1.L4.T2.St1.E01",
+        "M1.L4.T2.St1.S2",
+        "M1.L4.T2.St2",
+        "M1.L4.T2.St2.S1",
+        "M1.L4.T2.St2.E01",
+        "M1.L4.T2.St2.S2",
+        "M1.L4.T2.St2.E02"
+      ],
+      "headings": [
+        {
+          "id": "M1.L4.T2.St1",
+          "parent": "M1.L4.T2",
+          "title": "Type identity",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L4.T2.St1.S1",
+          "parent": "M1.L4.T2.St1",
+          "title": "Definitions, construction and loading",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L4.T2.St1.S2",
+          "parent": "M1.L4.T2.St1",
+          "title": "Identity versus metadata names",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L4.T2.St2",
+          "parent": "M1.L4.T2",
+          "title": "Type compatibility",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L4.T2.St2.S1",
+          "parent": "M1.L4.T2.St2",
+          "title": "Reference conversion and polymorphism",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L4.T2.St2.S2",
+          "parent": "M1.L4.T2.St2",
+          "title": "Assignability and conversion limits",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L4.T2.St1.E01",
+          "parent": "M1.L4.T2.St1.S1",
+          "title": "Constructed and open generic types"
+        },
+        {
+          "id": "M1.L4.T2.St2.E01",
+          "parent": "M1.L4.T2.St2.S1",
+          "title": "Reference identity survives conversion"
+        },
+        {
+          "id": "M1.L4.T2.St2.E02",
+          "parent": "M1.L4.T2.St2.S2",
+          "title": "Conversion and array covariance"
+        }
+      ]
+    },
+    {
+      "id": "M1.L5",
+      "path": "modules/M1/lessons/L5/M1.L5.json",
+      "bookmarkIds": [
+        "M1.L5.S1",
+        "M1.L5.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L5.S1",
+          "parent": "M1.L5",
+          "title": "Interoperable contracts",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L5.S2",
+          "parent": "M1.L5",
+          "title": "Compliance and API design",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L5.T1",
+      "path": "modules/M1/lessons/L5/topics/M1.L5.T1.json",
+      "bookmarkIds": [
+        "M1.L5.T1.St1",
+        "M1.L5.T1.St1.S1",
+        "M1.L5.T1.St1.E01",
+        "M1.L5.T1.St1.S2",
+        "M1.L5.T1.St2",
+        "M1.L5.T1.St2.S1",
+        "M1.L5.T1.St2.E01",
+        "M1.L5.T1.St2.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L5.T1.St1",
+          "parent": "M1.L5.T1",
+          "title": "CLS rules",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L5.T1.St1.S1",
+          "parent": "M1.L5.T1.St1",
+          "title": "Naming and representable signatures",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L5.T1.St1.S2",
+          "parent": "M1.L5.T1.St1",
+          "title": "Overloads and language neutrality",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L5.T1.St2",
+          "parent": "M1.L5.T1",
+          "title": "Public API compliance",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L5.T1.St2.S1",
+          "parent": "M1.L5.T1.St2",
+          "title": "Expose a compliant facade",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L5.T1.St2.S2",
+          "parent": "M1.L5.T1.St2",
+          "title": "Consumer-driven validation",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L5.T1.St1.E01",
+          "parent": "M1.L5.T1.St1.S1",
+          "title": "Case-sensitive public names"
+        },
+        {
+          "id": "M1.L5.T1.St2.E01",
+          "parent": "M1.L5.T1.St2.S1",
+          "title": "Preserve the UInt32 range"
+        }
+      ]
+    },
+    {
+      "id": "M1.L5.T2",
+      "path": "modules/M1/lessons/L5/topics/M1.L5.T2.json",
+      "bookmarkIds": [
+        "M1.L5.T2.St1",
+        "M1.L5.T2.St1.S1",
+        "M1.L5.T2.St1.E01",
+        "M1.L5.T2.St1.S2",
+        "M1.L5.T2.St2",
+        "M1.L5.T2.St2.S1",
+        "M1.L5.T2.St2.E01",
+        "M1.L5.T2.St2.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L5.T2.St1",
+          "parent": "M1.L5.T2",
+          "title": "Non-CLS types",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L5.T2.St1.S1",
+          "parent": "M1.L5.T2.St1",
+          "title": "Unsigned values and domain contracts",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L5.T2.St1.S2",
+          "parent": "M1.L5.T2.St1",
+          "title": "Representability versus efficiency",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L5.T2.St2",
+          "parent": "M1.L5.T2",
+          "title": "Compliance attributes",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L5.T2.St2.S1",
+          "parent": "M1.L5.T2.St2",
+          "title": "Attribute semantics",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L5.T2.St2.S2",
+          "parent": "M1.L5.T2.St2",
+          "title": "Diagnostics and public surface governance",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L5.T2.St1.E01",
+          "parent": "M1.L5.T2.St1.S1",
+          "title": "Checked facade conversion"
+        },
+        {
+          "id": "M1.L5.T2.St2.E01",
+          "parent": "M1.L5.T2.St2.S1",
+          "title": "Explicit specialized API"
         }
       ]
     },

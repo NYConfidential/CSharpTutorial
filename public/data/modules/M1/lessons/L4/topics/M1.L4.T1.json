@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L4.T1",
+  "version": 1,
+  "title": "Type fundamentals",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected outputs authored, not execution-tested; full technical and signature review pending.",
+  "introduction": "CTS is the shared type model of the CLI. Languages can differ in syntax and source-level restrictions while exposing compatible managed contracts.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L4.T1.St1",
+      "parent": "M1.L4.T1",
+      "level": "Subtopic",
+      "title": "What is CTS?",
+      "text": "The Common Type System defines runtime types, their members, relationships and supported operations. CTS is wider than the set of language constructs exposed by any individual managed language."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L4.T1.St1.S1",
+      "parent": "M1.L4.T1.St1",
+      "level": "Section",
+      "title": "Type definitions and runtime representation",
+      "text": "Type definitions are encoded in assembly metadata. A class can inherit from one direct base class and implement interfaces; structs have value semantics and derive from System.ValueType; enum types derive from System.Enum. Interfaces define contracts and can contain implementation-bearing members under modern .NET. Arrays and delegates have runtime-supported type forms. Constructed generic types depend on a generic definition and its type arguments. C# aliases such as int and string refer to framework types rather than introducing independent types."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L4.T1.St1.E01",
+      "parent": "M1.L4.T1.St1.S1",
+      "title": "Language aliases",
+      "code": "using System;\n\nConsole.WriteLine(typeof(int) == typeof(Int32)); // True\nConsole.WriteLine(typeof(string) == typeof(String)); // True\nConsole.WriteLine(typeof(decimal).IsValueType); // True",
+      "output": "True\nTrue\nTrue",
+      "explanation": "C# aliases select the same runtime type definitions. Decimal is a struct despite having built-in arithmetic syntax.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L4.T1.St1.S2",
+      "parent": "M1.L4.T1.St1",
+      "level": "Section",
+      "title": "Language features versus runtime types",
+      "text": "Some language features have no corresponding independent CTS type. For example, dynamic is generally represented as object plus language-specific metadata; nullable reference annotations do not create a new CLR type. A compiler can synthesize members or additional types when lowering constructs such as iterators and async methods. A consumer that reads only CLI metadata may not recover every source-level distinction. Public library design should distinguish runtime compatibility from source-language convenience."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L4.T1.St2",
+      "parent": "M1.L4.T1",
+      "level": "Subtopic",
+      "title": "Value and reference types",
+      "text": "Value types contain their values directly in their storage; ordinary reference types hold references to objects or null."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L4.T1.St2.S1",
+      "parent": "M1.L4.T1.St2",
+      "level": "Section",
+      "title": "Copying and aliasing",
+      "text": "Assigning a struct normally copies its fields, including any reference fields; this is not a recursive clone of referenced objects. Assigning a class reference copies the reference, preserving object identity. A value type can live inside a class, array, boxed object or stack location, and the JIT can allocate locals to registers or eliminate storage. A reference variable and the object it denotes are different entities. A variable's storage location is not determined solely by its type category."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L4.T1.St2.E01",
+      "parent": "M1.L4.T1.St2.S1",
+      "title": "Copy versus alias",
+      "code": "using System;\n\nCounterValue value = new CounterValue { Count = 1 };\nCounterValue copy = value;\ncopy.Count = 2;\nCounterObject counter = new CounterObject { Count = 1 };\nCounterObject alias = counter;\nalias.Count = 2;\nConsole.WriteLine(value.Count); // 1\nConsole.WriteLine(counter.Count); // 2\nstruct CounterValue { public int Count; }\nsealed class CounterObject { public int Count; }",
+      "output": "1\n2",
+      "explanation": "Struct assignment copies the field; reference assignment preserves access to the same object. Mutable public fields are intentional for this isolated demonstration.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L4.T1.St2.S2",
+      "parent": "M1.L4.T1.St2",
+      "level": "Section",
+      "title": "Boxing and nested references",
+      "text": "Boxing an ordinary value type creates a managed object containing a copy of its value, subject to nullable special cases and implementation optimizations. Unboxing extracts a value of the boxed type, not an arbitrary compatible numeric value. A struct containing a reference does not become a reference type; copies of the struct can still refer to the same nested object. Choose types based on domain identity, invariants and copying cost rather than assumptions about allocation."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L4.T1.St2.E02",
+      "parent": "M1.L4.T1.St2.S2",
+      "title": "Boxed snapshot",
+      "code": "using System;\n\nint number = 7;\nobject boxed = number;\nnumber = 9;\nConsole.WriteLine((int)boxed); // 7\nConsole.WriteLine(number); // 9",
+      "output": "7\n9",
+      "explanation": "The box contains the value at the time of boxing. Subsequent reassignment of the original variable does not mutate that value.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L4.T1.AR01",
+      "title": "CTS and source-language lowering",
+      "overview": "CTS supplies a common runtime contract. Compilers map source constructs onto metadata and CIL. Some source distinctions exist primarily at compile time. Metadata can preserve annotations without defining new runtime types. Cross-language consumers may not reproduce all source-level features.",
+      "details": "A nullable reference annotation informs C# static analysis and can be recorded in metadata. The CLR still operates on the same underlying reference type. Likewise a dynamic expression is commonly stored as object, with a compiler-generated runtime binding mechanism for dynamic operations. Tuple element names may appear as metadata annotations while the underlying ValueTuple type is unchanged. These examples show why comparing runtime type identity cannot establish whether two source declarations express identical contracts. When publishing libraries, test language-specific consumer behavior and document semantic constraints. The ECMA CLI specification defines the common type model: https://ecma-international.org/publications-and-standards/standards/ecma-335/ .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "A value-type variable is not necessarily stack allocated.",
+      "A C# alias does not introduce a new runtime type.",
+      "Struct assignment does not recursively clone referenced objects."
+    ],
+    "takeaway": "Use runtime type categories to reason about copying and identity, not simplistic memory diagrams.",
+    "questions": [
+      {
+        "id": "M1.L4.T1.IQ01",
+        "question": "What is the relation between CTS and a language type system?",
+        "answer": "CTS defines runtime representations and compatibility. A source language may provide aliases, additional static analysis and restrictions that lower onto these representations."
+      },
+      {
+        "id": "M1.L4.T1.IQ02",
+        "question": "How can a struct be allocated on the heap?",
+        "answer": "It can be an inline field of a managed object, an array element or the value contained in a box. The category describes value semantics, not a fixed memory region."
+      },
+      {
+        "id": "M1.L4.T1.IQ03",
+        "question": "Does a struct containing a reference perform a deep copy?",
+        "answer": "No. Struct assignment copies the reference field value; the copied structs can alias the same nested object."
+      },
+      {
+        "id": "M1.L4.T1.IQ04",
+        "question": "Are nullable reference types distinct CLR types?",
+        "answer": "No. C# uses annotations and flow analysis with metadata to express null contracts; string and string? have the same underlying CLR type."
+      }
+    ],
+    "quiz": []
+  }
+}

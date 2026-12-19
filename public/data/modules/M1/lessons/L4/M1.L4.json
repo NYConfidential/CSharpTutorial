@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L4",
+  "version": 1,
+  "title": "Common Type System (CTS)",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected outputs authored, not execution-tested; full technical and signature review pending.",
+  "introduction": "The Common Type System (CTS) establishes how types and their members are represented and used in managed execution. A language compiler maps its own type system onto this common model; interoperability depends on compatible metadata and runtime semantics.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L4.S1",
+      "parent": "M1.L4",
+      "level": "Section",
+      "title": "A shared type model",
+      "text": "CTS defines value and reference types, member signatures, inheritance, interfaces and assignment compatibility. A value-type variable contains a value; an ordinary reference-type variable contains a reference or null. These categories concern copying and representation, not a universal stack-versus-heap rule. Classes, interfaces, arrays and delegates are reference types; structs and enums are value types."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L4.S2",
+      "parent": "M1.L4",
+      "level": "Section",
+      "title": "Identity and compatibility",
+      "text": "Runtime type identity distinguishes types even if they have the same textual name or shape. Constructed generic types incorporate type arguments, and assembly loading affects identity. A variable's compile-time type controls available operations and overload selection; an object's runtime type determines casts and virtual dispatch. Compatible conversions can preserve identity, copy values, box values or transform representations."
+    }
+  ],
+  "references": [],
+  "interview": {
+    "traps": [
+      "CTS is not C# syntax.",
+      "Reference assignment does not copy the referenced object.",
+      "Identical type names do not imply identical runtime types."
+    ],
+    "takeaway": "Separate type classification, identity, compatibility and storage.",
+    "questions": [
+      {
+        "id": "M1.L4.IQ01",
+        "question": "What purpose does CTS serve?",
+        "answer": "It provides common runtime representations and rules so different managed languages can use compatible metadata, types and members."
+      },
+      {
+        "id": "M1.L4.IQ02",
+        "question": "Why is value type versus reference type not stack versus heap?",
+        "answer": "Storage depends on context and optimization; a value type can be embedded in a heap object or boxed, and a reference may occupy a register."
+      },
+      {
+        "id": "M1.L4.IQ03",
+        "question": "Can two identically named types be different?",
+        "answer": "Yes. Defining assembly, loading context, generic arguments and other type construction details affect runtime identity."
+      }
+    ],
+    "quiz": []
+  }
+}

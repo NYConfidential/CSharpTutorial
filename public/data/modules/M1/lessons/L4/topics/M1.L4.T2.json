@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L4.T2",
+  "version": 1,
+  "title": "Runtime semantics",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected outputs authored, not execution-tested; full technical and signature review pending.",
+  "introduction": "Type identity determines whether runtime type descriptions denote the same type. Compatibility determines which operations and conversions are allowed between types.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L4.T2.St1",
+      "parent": "M1.L4.T2",
+      "level": "Subtopic",
+      "title": "Type identity",
+      "text": "Runtime type identity is nominal: matching names or member lists alone do not make types identical."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L4.T2.St1.S1",
+      "parent": "M1.L4.T2.St1",
+      "level": "Section",
+      "title": "Definitions, construction and loading",
+      "text": "A type definition belongs to a defining assembly and loading context. Namespace, nested type path, name and generic arity distinguish definitions within their scope. Constructed generic types additionally depend on the identity of each type argument. Array rank and element type distinguish array constructions. Distinct AssemblyLoadContext instances can load separate copies of an assembly, making its otherwise identical type definitions incompatible at runtime."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L4.T2.St1.E01",
+      "parent": "M1.L4.T2.St1.S1",
+      "title": "Constructed and open generic types",
+      "code": "using System;\nusing System.Collections.Generic;\n\nConsole.WriteLine(typeof(List<int>) == typeof(List<long>)); // False\nConsole.WriteLine(typeof(List<int>).GetGenericTypeDefinition() == typeof(List<>)); // True\nConsole.WriteLine(typeof(int[]) == typeof(int[,])); // False",
+      "output": "False\nTrue\nFalse",
+      "explanation": "The generic definition alone does not determine closed-type identity; array rank is part of the constructed type identity.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L4.T2.St1.S2",
+      "parent": "M1.L4.T2.St1",
+      "level": "Section",
+      "title": "Identity versus metadata names",
+      "text": "Type.FullName is useful for diagnostics but not sufficient as a cross-context identity key. AssemblyQualifiedName includes assembly information but still does not uniquely distinguish separate loaded copies. Prefer actual Type objects for in-process type keys and deliberate stable contract identifiers for external serialization. Plugin hosts should share the assembly defining their public contracts rather than privately load duplicate copies."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L4.T2.St2",
+      "parent": "M1.L4.T2",
+      "level": "Subtopic",
+      "title": "Type compatibility",
+      "text": "Type compatibility specifies which values can be used where another type is expected; compatibility does not always imply identity or an allocation-free conversion."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L4.T2.St2.S1",
+      "parent": "M1.L4.T2.St2",
+      "level": "Section",
+      "title": "Reference conversion and polymorphism",
+      "text": "An implicit reference conversion from a derived class to a compatible base class or interface preserves the underlying object's identity. An explicit reference cast can fail at runtime if the actual object is incompatible. The is pattern tests compatibility and binds a value on success. A null reference does not match a non-null type pattern. Numeric conversion, user-defined conversion and boxing use different rules and may produce a new representation."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L4.T2.St2.E01",
+      "parent": "M1.L4.T2.St2.S1",
+      "title": "Reference identity survives conversion",
+      "code": "using System;\n\nDerived derived = new Derived();\nBase @base = derived;\nConsole.WriteLine(ReferenceEquals(derived, @base)); // True\nConsole.WriteLine(@base is Derived); // True\nConsole.WriteLine(new Base() is Derived); // False\nclass Base { }\nsealed class Derived : Base { }",
+      "output": "True\nTrue\nFalse",
+      "explanation": "Upcasting changes the declared view, not the object identity. A base instance is not automatically a derived instance.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L4.T2.St2.S2",
+      "parent": "M1.L4.T2.St2",
+      "level": "Section",
+      "title": "Assignability and conversion limits",
+      "text": "Type.IsAssignableFrom tests runtime assignability relationships; it is not a complete model of C# conversions. For example, int can implicitly convert to long in C# even though Int32 is not assignable to Int64 through reference/type assignability. Variance applies only where type definitions and arguments satisfy the corresponding rules. Array covariance allows a reference conversion that can subsequently fail on an incompatible store."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L4.T2.St2.E02",
+      "parent": "M1.L4.T2.St2.S2",
+      "title": "Conversion and array covariance",
+      "code": "using System;\n\nConsole.WriteLine(typeof(long).IsAssignableFrom(typeof(int))); // False\nlong number = 7;\nConsole.WriteLine(number); // 7\nobject[] values = new string[1];\ntry { values[0] = new object(); }\ncatch (ArrayTypeMismatchException) { Console.WriteLine(\"Rejected\"); } // Rejected",
+      "output": "False\n7\nRejected",
+      "explanation": "Numeric conversion is not runtime assignability. The covariant array reference retains the actual string[] element restriction.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L4.T2.AR01",
+      "title": "Contract identity in plugin systems",
+      "overview": "A plugin can load its own dependency graph. Type identity includes its loaded defining assembly. Two copies of a contract can become incompatible. Sharing contracts preserves host/plugin interoperability. Loading isolation does not provide process security.",
+      "details": "A plugin host may load an implementation in a custom AssemblyLoadContext while keeping an interface such as IPlugin in the default context. The plugin context must resolve references to the shared interface assembly consistently with the host. If it instead loads a private copy, a cast can fail even though reflection prints the same type name. Do not attempt to repair the mismatch by comparing names and using unsafe casts. Share a stable contract or communicate via a serialization boundary in a separate process. See https://learn.microsoft.com/dotnet/core/dependency-loading/understanding-assemblyloadcontext .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Identical names do not guarantee identical runtime types.",
+      "Upcasting does not create a new object.",
+      "Array covariance is not equivalent to generic collection invariance."
+    ],
+    "takeaway": "Distinguish nominal identity, runtime assignability and source-language conversions.",
+    "questions": [
+      {
+        "id": "M1.L4.T2.IQ01",
+        "question": "Why is a full type name not a universal identity key?",
+        "answer": "Types can originate from different assemblies or load contexts; constructed types also depend on type arguments. Use actual Type identity in-process."
+      },
+      {
+        "id": "M1.L4.T2.IQ02",
+        "question": "What does an upcast do to object identity?",
+        "answer": "A compatible reference conversion preserves object identity while changing the compile-time view."
+      },
+      {
+        "id": "M1.L4.T2.IQ03",
+        "question": "Why does IsAssignableFrom not model every implicit C# conversion?",
+        "answer": "C# also defines numeric and user-defined conversions, which can transform values rather than merely test runtime assignability."
+      },
+      {
+        "id": "M1.L4.T2.IQ04",
+        "question": "Why can assigning into a covariant array fail?",
+        "answer": "The runtime array retains its actual element type; the broader reference cannot remove the runtime store check."
+      }
+    ],
+    "quiz": []
+  }
+}

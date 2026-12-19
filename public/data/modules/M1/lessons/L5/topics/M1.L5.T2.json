@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L5.T2",
+  "version": 1,
+  "title": "Design",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; expected outputs authored, not execution-tested; full technical and signature review pending.",
+  "introduction": "Compliance-aware design separates richer internal representations from stable public contracts and declares interoperability intent explicitly.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L5.T2.St1",
+      "parent": "M1.L5.T2",
+      "level": "Subtopic",
+      "title": "Non-CLS types",
+      "text": "Non-CLS types are valid runtime types outside the common interoperability subset; examples include UInt16, UInt32, UInt64 and SByte."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L5.T2.St1.S1",
+      "parent": "M1.L5.T2.St1",
+      "level": "Section",
+      "title": "Unsigned values and domain contracts",
+      "text": "Unsigned types are useful in bit fields, binary protocols and low-level libraries. Avoid exposing them as the only required public contract when cross-language CLS compliance is promised. For UInt16 and UInt32, larger signed representations can preserve the range; for UInt64, consider decimal, an explicit string representation or a structured contract depending on semantics. Decimal exactly represents all UInt64 integers but changes the API's numeric model. Validate inputs before conversion."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L5.T2.St1.E01",
+      "parent": "M1.L5.T2.St1.S1",
+      "title": "Checked facade conversion",
+      "code": "using System;\n[assembly: CLSCompliant(true)]\n\nConsole.WriteLine(Counter.Normalize(4294967295L)); // 4294967295\ntry { _ = Counter.Normalize(-1L); }\ncatch (OverflowException) { Console.WriteLine(\"Rejected\"); } // Rejected\npublic static class Counter\n{\n    public static long Normalize(long value)\n    {\n        uint normalized = checked((uint)value);\n        return normalized;\n    }\n}",
+      "output": "4294967295\nRejected",
+      "explanation": "Checked conversion prevents a negative signed input from silently wrapping into an unsigned domain. The public contract remains signed and documents the accepted range.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L5.T2.St1.S2",
+      "parent": "M1.L5.T2.St1",
+      "level": "Section",
+      "title": "Representability versus efficiency",
+      "text": "A compliant facade can add validation and representation conversion costs. Do not change a meaningful public contract simply to remove a warning if the change loses precision or alters behavior. Offer an explicitly noncompliant specialized API where appropriate. Measure conversion costs in real workloads, and keep protocol-level unsigned representations isolated from business interfaces when possible."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L5.T2.St2",
+      "parent": "M1.L5.T2",
+      "level": "Subtopic",
+      "title": "Compliance attributes",
+      "text": "System.CLSCompliantAttribute records whether an assembly or applicable declaration is intended to conform to CLS rules."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L5.T2.St2.S1",
+      "parent": "M1.L5.T2.St2",
+      "level": "Section",
+      "title": "Attribute semantics",
+      "text": "At assembly level, [assembly: CLSCompliant(true)] declares intent for the public surface. The compiler can warn about violations such as an exposed uint return type. A member marked [CLSCompliant(false)] is explicitly excluded from the compliant surface, subject to containing-declaration and applicable CLS rules. The attribute is metadata; the runtime does not enforce a conversion or prevent a noncompliant call. An assembly without the attribute does not automatically promise compliance."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L5.T2.St2.E01",
+      "parent": "M1.L5.T2.St2.S1",
+      "title": "Explicit specialized API",
+      "code": "using System;\n[assembly: CLSCompliant(true)]\n\nConsole.WriteLine(Sequence.Maximum()); // 4294967295\nConsole.WriteLine(Sequence.MaximumUnsigned()); // 4294967295\npublic static class Sequence\n{\n    public static long Maximum() => uint.MaxValue;\n    [CLSCompliant(false)]\n    public static uint MaximumUnsigned() => uint.MaxValue;\n}",
+      "output": "4294967295\n4294967295",
+      "explanation": "C# can call both methods. The second is explicitly noncompliant, while the first preserves the same range in a compliant signature.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L5.T2.St2.S2",
+      "parent": "M1.L5.T2.St2",
+      "level": "Section",
+      "title": "Diagnostics and public surface governance",
+      "text": "The C# compiler reports CLS warnings when applicable. Treat new violations as review failures for a library that promises compliance; distinguish intentional exclusions from accidental leaks in generic signatures or inheritance. Check compiler configuration because warning severity can be suppressed or promoted. Include compatibility tests when modifying an existing API: adding a compliant alternative is generally less disruptive than replacing a widely consumed signature."
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L5.T2.AR01",
+      "title": "Compliance metadata and compiler diagnostics",
+      "overview": "Compliance attributes express an API promise. The compiler can detect selected violations. Noncompliant members may be intentional. Metadata does not enforce domain validation. Consumer tests complement diagnostics.",
+      "details": "A library can declare assembly-wide compliance and identify specialized noncompliant members. Prefer keeping the compliant path obvious through names and documentation rather than requiring consumers to understand compiler warning rules. For a binary protocol that naturally uses UInt64, retain the exact representation internally and expose a validated compatible representation when required. Before modifying an existing signature, assess binary compatibility and whether downstream consumers rely on overload behavior. Compile representative clients, including a different managed language when relevant. API compliance is one dimension of a stable library contract. Official attribute reference: https://learn.microsoft.com/dotnet/api/system.clscompliantattribute .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Non-CLS does not mean unmanaged or invalid.",
+      "Attributes do not enforce runtime validation.",
+      "Suppressing a warning does not make a signature compliant."
+    ],
+    "takeaway": "Preserve domain meaning and explicitly document the interoperable surface.",
+    "questions": [
+      {
+        "id": "M1.L5.T2.IQ01",
+        "question": "Is UInt64 invalid in .NET?",
+        "answer": "No. It is a valid CTS type that is not part of the CLS interoperability subset."
+      },
+      {
+        "id": "M1.L5.T2.IQ02",
+        "question": "How would you preserve the full range of ulong in a compliant interface?",
+        "answer": "Use a representation such as decimal if appropriate to the domain, or a documented structured/string representation. A long alone cannot preserve the full range."
+      },
+      {
+        "id": "M1.L5.T2.IQ03",
+        "question": "What does CLSCompliant(false) do at runtime?",
+        "answer": "It supplies metadata documenting that the declaration is excluded from CLS compliance. It does not prevent callers from invoking it."
+      },
+      {
+        "id": "M1.L5.T2.IQ04",
+        "question": "Why use checked conversion in a facade?",
+        "answer": "It rejects values outside the intended domain rather than silently wrapping or truncating them."
+      }
+    ],
+    "quiz": []
+  }
+}
