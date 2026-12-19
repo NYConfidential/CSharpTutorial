@@ -1,3 +1,5 @@
+/** Public store API: import from this barrel rather than internal modules. */
+
 export { connectPersistence } from "./connectPersistence";
 export { useAppDispatch, useAppSelector, useAppStore } from "./hooks";
 export { rootReducer } from "./rootReducer";
