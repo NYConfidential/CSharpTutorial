@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L8",
+  "version": 1,
+  "title": "Managed vs. unmanaged code",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10. Authored expected outputs; execution and full technical review pending.",
+  "introduction": "Managed code executes under runtime-managed contracts. Unmanaged code runs outside those contracts, typically as native instructions using a platform ABI. Interoperation crosses both representation and ownership boundaries.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L8.S1",
+      "parent": "M1.L8",
+      "title": "Execution and services",
+      "text": "The CLR supplies memory management, managed type semantics, exception machinery, runtime metadata and coordination with OS threads. Managed methods ultimately execute native instructions, but that does not turn them into unmanaged code. Native libraries can allocate memory independently of the GC, expose pointers and use platform-specific calling conventions.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L8.S2",
+      "parent": "M1.L8",
+      "title": "Interop design",
+      "text": "P/Invoke imports native entry points and converts arguments according to a declared ABI. Marshalling translates representations where required. Native allocation ownership must be paired with the correct release operation; SafeHandle helps represent owned native resources. Interop is best isolated behind an adapter with explicit lifetime, error and platform contracts.",
+      "level": "Section"
+    }
+  ],
+  "references": [],
+  "interview": {
+    "traps": [
+      "Native instructions alone do not define unmanaged code.",
+      "Unsafe C# is not necessarily unmanaged code.",
+      "A pointer is not evidence of ownership."
+    ],
+    "takeaway": "Separate execution environment, ABI and resource ownership.",
+    "questions": [
+      {
+        "id": "M1.L8.IQ01",
+        "question": "Is JIT-generated machine code unmanaged?",
+        "answer": "No. It still participates in the runtime's managed execution and GC contracts."
+      },
+      {
+        "id": "M1.L8.IQ02",
+        "question": "Why is a native signature a correctness boundary?",
+        "answer": "Calling convention, layout, size, encoding and ownership must match the actual ABI; a wrong declaration can corrupt memory rather than merely throw a managed exception."
+      },
+      {
+        "id": "M1.L8.IQ03",
+        "question": "Does GC free native allocations automatically?",
+        "answer": "No. Native allocation ownership must be managed explicitly or through appropriate owned resource wrappers."
+      }
+    ],
+    "quiz": []
+  }
+}

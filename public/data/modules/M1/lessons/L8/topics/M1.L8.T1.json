@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L8.T1",
+  "version": 1,
+  "title": "Execution",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10. Authored expected outputs; execution and full technical review pending.",
+  "introduction": "Managed and native execution coexist in modern .NET. The relevant distinction is which runtime contracts apply, not whether the CPU executes machine instructions.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L8.T1.St1",
+      "parent": "M1.L8.T1",
+      "title": "Managed services",
+      "text": "Managed services coordinate managed object lifetime, metadata, type safety, exception dispatch and execution. Managed threads are supported by OS facilities rather than a completely separate operating system.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L8.T1.St1.S1",
+      "parent": "M1.L8.T1.St1",
+      "title": "Mechanism and usage",
+      "text": "The GC traces reachable managed objects from roots and can relocate objects while updating managed references. JIT-generated code exposes information needed to locate live references. Structured exception handling unwinds managed frames and invokes applicable finally blocks. Runtime type information supports casts and virtual dispatch. IDisposable is a library contract for deterministic cleanup, distinct from automatic memory reclamation.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L8.T1.St1.S2",
+      "parent": "M1.L8.T1.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "A reachable object may remain alive indefinitely even if it is no longer useful. GC does not release every external resource promptly. Unsafe operations can violate ordinary safety guarantees, and interop failures can terminate a process. Avoid using explicit GC.Collect as a substitute for proper lifetime design; measure allocation rates and retention roots before tuning GC.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L8.T1.St1.E01",
+      "parent": "M1.L8.T1.St1.S2",
+      "title": "Deterministic disposal",
+      "code": "using System;\n\nusing (Resource resource = new())\n{\n    Console.WriteLine(\"Working\"); // Working\n}\nsealed class Resource : IDisposable\n{\n    public void Dispose() => Console.WriteLine(\"Disposed\"); // Disposed\n}",
+      "output": "Working\nDisposed",
+      "explanation": "The compiler lowers using to cleanup semantics based on try/finally. Disposal does not mean the managed object's memory is immediately collected.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L8.T1.St2",
+      "parent": "M1.L8.T1",
+      "title": "Native code",
+      "text": "Native code uses machine instructions and ABI conventions outside ordinary managed object and execution contracts. It may be supplied by an OS, C/C++ library or other native toolchain.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L8.T1.St2.S1",
+      "parent": "M1.L8.T1.St2",
+      "title": "Mechanism and usage",
+      "text": "Native entry points commonly use pointers, fixed-width integer types and structures governed by the platform ABI. C# unsafe permits pointer operations within managed methods, while NativeMemory supplies explicit allocation and release functions. An unmanaged allocation has no automatic GC ownership. A managed object can contain an unmanaged pointer without transferring its ownership to the GC.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L8.T1.St2.S2",
+      "parent": "M1.L8.T1.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Use matching allocator/deallocator pairs, check lengths and arithmetic, avoid use-after-free and double-free, and do not assume pointer size equals int size. Native resource handles need not be addresses. Pinning an existing managed buffer is different from allocating unmanaged memory; long-lived pinning can interfere with GC compaction.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L8.T1.St2.E01",
+      "parent": "M1.L8.T1.St2.S2",
+      "title": "Native memory allocation and release",
+      "code": "using System;\nusing System.Runtime.InteropServices;\n\nIntPtr pointer = Marshal.AllocHGlobal(sizeof(int));\ntry\n{\n    Marshal.WriteInt32(pointer, 42);\n    Console.WriteLine(Marshal.ReadInt32(pointer)); // 42\n}\nfinally\n{\n    Marshal.FreeHGlobal(pointer);\n}",
+      "output": "42",
+      "explanation": "The allocation and free use the matching Marshal APIs. No managed pointer dereference or unsafe build option is needed.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L8.T1.AR01",
+      "title": "GC liveness and native ownership",
+      "overview": "Managed references are tracked by the runtime. Native pointers are not equivalent to tracked references. Pinning constrains relocation. Native allocations require explicit release. Deterministic cleanup is a separate contract.",
+      "details": "A native call that temporarily borrows a managed buffer must not retain its address beyond the permitted pinning or marshalling lifetime. If a native API retains a callback or pointer, the managed wrapper must establish a lifetime protocol that keeps relevant managed state alive and unregisters before releasing it. Prefer SafeHandle for owned native handles when practical, and use finally for explicit allocations with matching free functions. GC.KeepAlive can extend managed liveness to a specific point, but does not itself pin an object. Review the native API's documented ownership rather than inferring it from a pointer type. See https://learn.microsoft.com/dotnet/standard/native-interop/best-practices and https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.marshal.allochglobal?view=net-10.0 .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Managed memory can leak through retained references.",
+      "Disposal and collection are distinct.",
+      "An unsafe managed method still belongs to managed execution."
+    ],
+    "takeaway": "Track lifetime and ownership independently of whether code uses pointers.",
+    "questions": [
+      {
+        "id": "M1.L8.T1.IQ01",
+        "question": "What does GC manage?",
+        "answer": "Managed object reachability and reclamation, not arbitrary unmanaged allocations or all external resource lifetimes."
+      },
+      {
+        "id": "M1.L8.T1.IQ02",
+        "question": "Why does the JIT track live managed references?",
+        "answer": "The runtime needs accurate root information for safe garbage collection and relocation. Source variable scope alone does not determine exact liveness."
+      },
+      {
+        "id": "M1.L8.T1.IQ03",
+        "question": "Is unsafe C# always unmanaged?",
+        "answer": "No. Unsafe code can execute in a managed method and use runtime services while bypassing selected language safety restrictions."
+      },
+      {
+        "id": "M1.L8.T1.IQ04",
+        "question": "What is the distinction between pinning and allocating unmanaged memory?",
+        "answer": "Pinning prevents relocation of an existing managed object for a limited lifetime. Unmanaged allocation obtains separate memory requiring explicit ownership and release."
+      }
+    ],
+    "quiz": []
+  }
+}

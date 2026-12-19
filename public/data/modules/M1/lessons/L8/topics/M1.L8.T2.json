@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L8.T2",
+  "version": 1,
+  "title": "Interop",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10. Authored expected outputs; execution and full technical review pending.",
+  "introduction": "Native interop bridges managed code and a native ABI. Correctness depends on matching signatures and defining the lifetime of every resource crossing the boundary.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L8.T2.St1",
+      "parent": "M1.L8.T2",
+      "title": "P/Invoke",
+      "text": "Platform Invocation Services (P/Invoke) allow managed code to invoke native functions. DllImport and source-generated LibraryImport describe native library names, entry points and marshalling contracts.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L8.T2.St1.S1",
+      "parent": "M1.L8.T2.St1",
+      "title": "Mechanism and usage",
+      "text": "DllImportAttribute is applied to an extern static method. The runtime provides interop stubs for supported signatures. LibraryImportAttribute enables source-generated interop for supported signatures and uses a static partial method in a partial containing type. Library names resolve through platform-specific loading rules and configuration. Declare parameter widths, calling conventions and string encodings according to the actual native declaration, not the apparent similarity of type names.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L8.T2.St1.S2",
+      "parent": "M1.L8.T2.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "C long is not uniformly 64-bit across operating systems; native bool representations vary. A missing library or symbol produces load or entry-point failures, but incorrect ABI details can produce memory corruption. For Windows APIs documented to use last-error reporting, request SetLastError and retrieve the saved error promptly when the return contract indicates failure. Avoid untrusted DLL search paths.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L8.T2.St1.E01",
+      "parent": "M1.L8.T2.St1.S2",
+      "title": "Windows native process identifier",
+      "code": "using System;\nusing System.Runtime.InteropServices;\n\nif (OperatingSystem.IsWindows())\n{\n    Console.WriteLine(Native.GetCurrentProcessId() == (uint)Environment.ProcessId); // True\n}\nelse\n{\n    Console.WriteLine(\"Windows-only API skipped\"); // Windows-only API skipped\n}\nstatic class Native\n{\n    [DllImport(\"kernel32.dll\", ExactSpelling = true)]\n    internal static extern uint GetCurrentProcessId();\n}",
+      "output": "Windows: True\nOther platforms: Windows-only API skipped",
+      "explanation": "GetCurrentProcessId returns a Windows DWORD. The declared uint matches its width. Output depends on the operating system; this is a complete example with conditional expected results.",
+      "language": "csharp",
+      "isFragment": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L8.T2.St2",
+      "parent": "M1.L8.T2",
+      "title": "Marshalling and ownership",
+      "text": "Marshalling translates managed and native representations. Ownership determines which party is responsible for releasing a buffer or handle and when it may do so.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L8.T2.St2.S1",
+      "parent": "M1.L8.T2.St2",
+      "title": "Mechanism and usage",
+      "text": "Blittable representations can be copied across the boundary without converting their fields in supported contexts; non-blittable representations may require temporary native storage or conversion. StructLayout controls layout declarations, subject to ABI and runtime rules. String marshalling must specify the native encoding and null-termination contract. SafeHandle subclasses represent handles with a defined invalid value and release operation; interop support can keep them alive through supported calls.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L8.T2.St2.S2",
+      "parent": "M1.L8.T2.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Copying, pinning and conversion have different costs. Never free borrowed memory, never return a pointer to temporary marshalling storage, and never assume a native function copies an input. Native structures with pointers or variable-length tails need special care. Do not allow arbitrary managed exceptions to escape a native callback boundary; establish an explicit error protocol.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L8.T2.St2.E01",
+      "parent": "M1.L8.T2.St2.S2",
+      "title": "Explicit UTF-8 ownership",
+      "code": "using System;\nusing System.Runtime.InteropServices;\n\nIntPtr pointer = Marshal.StringToCoTaskMemUTF8(\"café\");\ntry\n{\n    Console.WriteLine(Marshal.PtrToStringUTF8(pointer) == \"café\"); // True\n}\nfinally\n{\n    Marshal.FreeCoTaskMem(pointer);\n}",
+      "output": "True",
+      "explanation": "The managed string is converted to separately owned UTF-8 storage. The same allocator family releases it.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L8.T2.AR01",
+      "title": "Interop adapter review",
+      "overview": "Native declarations are ABI contracts. Marshalling can allocate or copy. Ownership is independent of representation. Error reporting is API-specific. Platform-specific tests are indispensable.",
+      "details": "Build a thin native binding layer and a separate managed adapter that validates arguments, translates errors and defines ownership. Use official native header signatures, including integer sizes, alignment, encoding, calling conventions and buffer-length units. Distinguish borrowed resources from transferred ownership and pair native allocations with the documented free function. Wrap long-lived handles in SafeHandle when appropriate. Test invalid inputs, cancellation and teardown, not just successful calls. Prefer source-generated interop for supported signatures when trimming or Native AOT matters, but verify generated marshalling behavior. Official guidance: https://learn.microsoft.com/dotnet/standard/native-interop/pinvoke and https://learn.microsoft.com/dotnet/standard/native-interop/best-practices .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "A native pointer does not encode its ownership.",
+      "C# and C type names do not prove matching widths.",
+      "SetLastError is not meaningful for every native function."
+    ],
+    "takeaway": "Verify ABI, ownership, errors and platform constraints before exposing an interop API.",
+    "questions": [
+      {
+        "id": "M1.L8.T2.IQ01",
+        "question": "What is the difference between DllImport and LibraryImport?",
+        "answer": "DllImport uses runtime interop machinery; LibraryImport can generate marshalling code at compile time for supported signatures, improving inspectability and AOT compatibility."
+      },
+      {
+        "id": "M1.L8.T2.IQ02",
+        "question": "Why is native bool not always C# bool?",
+        "answer": "The ABI may represent boolean values as one byte, four bytes or another documented convention. Select marshalling to match the native declaration."
+      },
+      {
+        "id": "M1.L8.T2.IQ03",
+        "question": "When should a native wrapper expose SafeHandle?",
+        "answer": "When it owns a native resource with a well-defined invalid value and release function; the wrapper gives deterministic disposal and a finalization fallback."
+      },
+      {
+        "id": "M1.L8.T2.IQ04",
+        "question": "What is the risk of allowing a native API to retain a marshalled string pointer?",
+        "answer": "The temporary buffer may be released after the call, causing a dangling pointer. A retained buffer requires explicit ownership and lifetime agreement."
+      }
+    ],
+    "quiz": []
+  }
+}

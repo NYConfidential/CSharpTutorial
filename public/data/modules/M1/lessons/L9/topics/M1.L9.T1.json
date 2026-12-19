@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L9.T1",
+  "version": 1,
+  "title": "Structure",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10. Authored expected outputs; execution and full technical review pending.",
+  "introduction": "Assembly structure combines identity, metadata and executable representations. The manifest describes the assembly; metadata tables describe its definitions and relationships.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L9.T1.St1",
+      "parent": "M1.L9.T1",
+      "title": "Manifest",
+      "text": "The assembly manifest records identity, referenced assemblies and associated files/resources in CLI metadata. It is not the external JSON manifest used by the .NET host.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L9.T1.St1.S1",
+      "parent": "M1.L9.T1.St1",
+      "title": "Mechanism and usage",
+      "text": "AssemblyName provides a managed description of an assembly identity, including simple name, version, culture and public-key-token information where applicable. Assembly.GetName retrieves the identity of a loaded assembly. Assembly references record dependencies expected by the compiled image. Modern host resolution additionally uses deployment information such as .deps.json. Assembly-level attributes can carry descriptive information but are not interchangeable with manifest identity fields.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L9.T1.St1.S2",
+      "parent": "M1.L9.T1.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Single-file bundles and dynamic assemblies can lack a usable Assembly.Location. Do not assume the assembly simple name equals its filename or NuGet package ID. Reflection can load types or dependencies depending on operations; inspect file metadata directly when examining untrusted or incompatible binaries without executing their code.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L9.T1.St1.E01",
+      "parent": "M1.L9.T1.St1.S2",
+      "title": "Inspect assembly identity",
+      "code": "using System;\nusing System.Reflection;\n\nAssemblyName name = typeof(Program).Assembly.GetName();\nConsole.WriteLine(!string.IsNullOrWhiteSpace(name.Name)); // True\nConsole.WriteLine(name.Version is not null); // True",
+      "output": "True\nTrue",
+      "explanation": "The entry assembly has a name and ordinary SDK-generated assembly version. Exact values depend on build settings.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L9.T1.St2",
+      "parent": "M1.L9.T1",
+      "title": "Metadata tables",
+      "text": "Metadata tables encode types, members, signatures and relationships. Tokens reference rows or other metadata structures in the containing module.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L9.T1.St2.S1",
+      "parent": "M1.L9.T1.St2",
+      "title": "Mechanism and usage",
+      "text": "TypeDef describes type definitions; TypeRef describes references to types defined elsewhere or in another scope; MethodDef records method definitions; MemberRef identifies referenced members; Assembly and AssemblyRef describe assembly identity and dependencies. Signatures encode return/parameter types and other calling information. Heap structures store names and signature blobs. System.Reflection.Metadata and PEReader support low-level reading of metadata; ordinary reflection works with loaded runtime types.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L9.T1.St2.S2",
+      "parent": "M1.L9.T1.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Do not persist metadata tokens as cross-build identifiers: rows can change when code is rebuilt. Generic constructed types may require TypeSpec or MethodSpec representations rather than a simple definition row. Reading raw metadata is not the same as resolving types into a runtime load context. A metadata reader should validate image format and handle malformed input.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L9.T1.St2.E01",
+      "parent": "M1.L9.T1.St2.S2",
+      "title": "Metadata tokens and reflection",
+      "code": "using System;\nusing System.Reflection;\n\nMethodInfo method = typeof(Worker).GetMethod(nameof(Worker.Run))!;\nConsole.WriteLine((method.MetadataToken & unchecked((int)0xFF000000)) == 0x06000000); // True\nConsole.WriteLine(method.DeclaringType == typeof(Worker)); // True\nsealed class Worker\n{\n    public void Run() { }\n}",
+      "output": "True\nTrue",
+      "explanation": "The method definition token in an ordinary managed image has table tag 0x06. The lower bits identify a row; the example does not assume its exact row number.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L9.T1.AR01",
+      "title": "Metadata inspection tools",
+      "overview": "Reflection presents runtime-resolved metadata. Metadata readers inspect PE images directly. Tokens identify entries within one module. Signatures encode binding information. Deployment can alter the available metadata.",
+      "details": "For an assembly compatibility scanner, inspect definitions and references using System.Reflection.Metadata rather than invoking arbitrary application code. Read assembly identity, public type/member signatures and relevant custom attributes. Record stable logical signatures rather than relying on row numbers. Use runtime reflection when you need the actual loaded type model, and handle partial load failures when dependencies are unavailable. Trimming and Native AOT can alter discoverable members, so metadata inspection must target the intended artifact rather than assuming a development build represents production. See https://learn.microsoft.com/dotnet/standard/assembly/manifest and https://learn.microsoft.com/dotnet/api/system.reflection.metadata?view=net-10.0 .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Metadata tokens are not globally unique.",
+      "Assembly manifest is not the .deps.json file.",
+      "Reflection need not expose every original source declaration."
+    ],
+    "takeaway": "Inspect the correct artifact and identity scope.",
+    "questions": [
+      {
+        "id": "M1.L9.T1.IQ01",
+        "question": "Does Assembly.GetName return a NuGet package identity?",
+        "answer": "No. It returns the assembly identity; a package may contain several assemblies with different names and versions."
+      },
+      {
+        "id": "M1.L9.T1.IQ02",
+        "question": "Why might Assembly.Location be empty?",
+        "answer": "Dynamic assemblies and certain single-file deployment arrangements do not provide a standalone assembly path."
+      },
+      {
+        "id": "M1.L9.T1.IQ03",
+        "question": "What distinguishes TypeDef from TypeRef?",
+        "answer": "TypeDef represents a type defined in the metadata scope; TypeRef names a type referenced through a resolution scope."
+      },
+      {
+        "id": "M1.L9.T1.IQ04",
+        "question": "Why use a metadata reader rather than Assembly.Load?",
+        "answer": "It can inspect image metadata without loading the code into an execution context, avoiding unnecessary binding and execution-related risks."
+      }
+    ],
+    "quiz": []
+  }
+}

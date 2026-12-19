@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L9",
+  "version": 1,
+  "title": "Assemblies and metadata",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10. Authored expected outputs; execution and full technical review pending.",
+  "introduction": "Assemblies are managed deployment and identity units. Their metadata encodes type definitions, member signatures, assembly references and other information required to bind code independently of its source language.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L9.S1",
+      "parent": "M1.L9",
+      "title": "Structure",
+      "text": "A typical managed assembly is a PE image containing CLI metadata and method bodies. Its manifest describes assembly identity, references and resources. Metadata tables represent definitions and references using compact tokens. Reflection provides a higher-level view of loaded metadata; metadata readers can inspect an image without executing its methods.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L9.S2",
+      "parent": "M1.L9",
+      "title": "Identity and versioning",
+      "text": "Assembly names, versions, culture and public-key tokens participate in identity. Modern .NET resolution also depends on AssemblyLoadContext and host asset selection. Package versions, assembly versions and file versions serve different purposes. Strong naming establishes identity, not trust.",
+      "level": "Section"
+    }
+  ],
+  "references": [],
+  "interview": {
+    "traps": [
+      "Package version and assembly version are different.",
+      "A DLL extension alone does not imply a managed assembly.",
+      "Namespace and assembly identity are independent."
+    ],
+    "takeaway": "Use metadata and actual load context to diagnose binding.",
+    "questions": [
+      {
+        "id": "M1.L9.IQ01",
+        "question": "What distinguishes an assembly manifest from a deployment manifest?",
+        "answer": "The assembly manifest is CLI metadata for the assembly itself; a .deps.json file is host dependency information used for deployment resolution."
+      },
+      {
+        "id": "M1.L9.IQ02",
+        "question": "What is a metadata token's scope?",
+        "answer": "A token identifies a metadata entry within a module/image, not a globally stable member ID."
+      },
+      {
+        "id": "M1.L9.IQ03",
+        "question": "Does a strong name prove trusted code?",
+        "answer": "No. It supports identity and signing semantics; trust and provenance require separate validation."
+      }
+    ],
+    "quiz": []
+  }
+}

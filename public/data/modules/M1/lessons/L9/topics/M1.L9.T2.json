@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L9.T2",
+  "version": 1,
+  "title": "Identity",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10. Authored expected outputs; execution and full technical review pending.",
+  "introduction": "Assembly references establish expected identities; versioning and loading rules determine which implementation satisfies a reference at runtime.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L9.T2.St1",
+      "parent": "M1.L9.T2",
+      "title": "Assembly references",
+      "text": "Assembly references are metadata dependencies identifying assemblies against which code was compiled. Resolution chooses actual runtime assemblies in a loading context.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L9.T2.St1.S1",
+      "parent": "M1.L9.T2.St1",
+      "title": "Mechanism and usage",
+      "text": "An AssemblyRef records name, version, culture and key/token information where applicable. The SDK selects compile assets and the host selects runtime assets. In modern .NET, an AssemblyLoadContext normally supports one loaded version per simple assembly name; an existing loaded version can satisfy a request under its version compatibility rules. Separate contexts can isolate dependency versions, but shared contracts must use compatible type identities.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L9.T2.St1.S2",
+      "parent": "M1.L9.T2.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Missing dependencies may surface only when a method or type is accessed. Avoid copying arbitrary DLL versions into output as a substitute for dependency resolution. Use AssemblyDependencyResolver for appropriate plugin layouts, share host contract assemblies, and ensure plugins do not accidentally load their own copies of shared contracts. A load context is not a security boundary.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L9.T2.St1.E01",
+      "parent": "M1.L9.T2.St1.S2",
+      "title": "Inspect an actual loaded dependency",
+      "code": "using System;\nusing System.Reflection;\nusing System.Runtime.Loader;\n\nAssembly assembly = typeof(string).Assembly;\nConsole.WriteLine(AssemblyLoadContext.GetLoadContext(assembly) == AssemblyLoadContext.Default); // True\nConsole.WriteLine(!string.IsNullOrWhiteSpace(assembly.GetName().Name)); // True",
+      "output": "True\nTrue",
+      "explanation": "Normal modern .NET execution shares core library types through the default context. The example avoids hard-coded implementation assembly names.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L9.T2.St2",
+      "parent": "M1.L9.T2",
+      "title": "Versioning",
+      "text": "Versioning distinguishes package version, assembly version, file version and informational version. Each has different consumers and compatibility implications.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L9.T2.St2.S1",
+      "parent": "M1.L9.T2.St2",
+      "title": "Mechanism and usage",
+      "text": "NuGet package version participates in restore and package dependency resolution. AssemblyVersion is recorded in assembly metadata and referenced by compiled consumers. AssemblyFileVersion supports file-level identification; AssemblyInformationalVersion often contains product version and build metadata. Modern .NET binding differs from .NET Framework's historical binding redirects and GAC model; do not apply Framework configuration recipes blindly.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L9.T2.St2.S2",
+      "parent": "M1.L9.T2.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "A version increase does not establish binary compatibility. Removing or changing a public method signature can cause a MissingMethodException when an existing consumer calls it. Preserve contracts deliberately, apply semantic versioning to public package changes, test precompiled consumers where required, and distinguish strong-name identity from publisher trust or package signing.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M1.L9.T2.St2.E01",
+      "parent": "M1.L9.T2.St2.S2",
+      "title": "Assembly version metadata",
+      "code": "using System;\nusing System.Reflection;\n\nAssemblyName name = typeof(Program).Assembly.GetName();\nConsole.WriteLine(name.Version is Version); // True\nConsole.WriteLine(name.Version!.Major >= 0); // True",
+      "output": "True\nTrue",
+      "explanation": "The assembly identity contains version information. The example does not equate it with the package or runtime version.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L9.T2.AR01",
+      "title": "Version and identity policies for libraries",
+      "overview": "Package versions identify restore artifacts. Assembly versions identify runtime contracts. Informational versions identify builds. Load context influences actual type identity. Compatibility needs testing rather than version-number assumptions.",
+      "details": "Choose a package version policy that reflects public API and behavior changes. Decide assembly-version policy separately and document it. Preserve previously shipped signatures when compatibility is promised, and test representative old compiled clients with the new implementation. For plugins, include the host contract identity in the integration tests and diagnose failures using actual loaded assemblies and contexts. Strong naming can be required by some consumers, but it is not a security or publisher-trust mechanism. Use package provenance and trusted distribution controls separately. Official references: https://learn.microsoft.com/dotnet/standard/library-guidance/versioning and https://learn.microsoft.com/dotnet/core/dependency-loading/understanding-assemblyloadcontext .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "NuGet package version is not assembly version.",
+      "Strong naming is not a trust boundary.",
+      "Modern .NET does not use all .NET Framework binding policies."
+    ],
+    "takeaway": "Manage restore identity, runtime identity and public API compatibility independently.",
+    "questions": [
+      {
+        "id": "M1.L9.T2.IQ01",
+        "question": "Why can identical assembly filenames fail to establish type compatibility?",
+        "answer": "Identity and load context matter; different loaded assembly instances can define incompatible runtime types with identical full names."
+      },
+      {
+        "id": "M1.L9.T2.IQ02",
+        "question": "How should a plugin share host contracts?",
+        "answer": "Resolve shared contract assemblies to the host's loaded definitions while isolating plugin-specific dependencies as necessary."
+      },
+      {
+        "id": "M1.L9.T2.IQ03",
+        "question": "Why keep assembly version stable across some compatible package releases?",
+        "answer": "It can reduce binding friction when the publisher preserves binary compatibility; the package version can still identify the release. The policy must suit the actual runtime and consumers."
+      },
+      {
+        "id": "M1.L9.T2.IQ04",
+        "question": "What can fail when only a method's parameter type changes?",
+        "answer": "An existing compiled caller still refers to the old metadata signature and may fail to resolve it at runtime."
+      }
+    ],
+    "quiz": []
+  }
+}
