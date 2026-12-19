@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "M2.L1.T5",
+  "version": 1,
+  "title": "Default values and initialization",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, execution and technical review pending.",
+  "introduction": "Initialization defines the first observable value of storage and differs from invoking a constructor.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M2.L1.T5.St1",
+      "parent": "M2.L1.T5",
+      "title": "Default values",
+      "text": "default(T) produces the default value of T: zero-equivalent fields for structs, null for references, false for bool, and the zero underlying value for enums.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T5.St1.S1",
+      "parent": "M2.L1.T5.St1",
+      "title": "Mechanism and usage",
+      "text": "The default literal is target-typed. Nullable<T> defaults to HasValue=false. Struct default values do not invoke an explicitly declared parameterless constructor.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T5.St1.S2",
+      "parent": "M2.L1.T5.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "A zero-valued enum need not have a named member. A default struct can violate invariants expected by a custom constructor, so robust value-type designs account for default.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T5.St1.E01",
+      "parent": "M2.L1.T5.St1.S2",
+      "title": "Default values",
+      "code": "using System;\nint number = default;\nstring? text = default;\nDayOfWeek day = default;\nint? optional = default;\nConsole.WriteLine(number); // 0\nConsole.WriteLine(text is null); // True\nConsole.WriteLine(day); // Sunday\nConsole.WriteLine(optional.HasValue); // False",
+      "output": "0\nTrue\nSunday\nFalse",
+      "explanation": "The default enum value has underlying numeric value zero.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T5.St2",
+      "parent": "M2.L1.T5",
+      "title": "Zero initialization",
+      "text": "Managed fields and array elements are initialized to their default values before ordinary managed access.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T5.St2.S1",
+      "parent": "M2.L1.T5.St2",
+      "title": "Mechanism and usage",
+      "text": "The runtime initializes allocated managed object storage. C# definite-assignment rules separately prevent reading unassigned locals. Constructor field initializers may subsequently replace default values.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T5.St2.S2",
+      "parent": "M2.L1.T5.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Do not assume stackalloc memory contains zeros; initialize it before reading. Unsafe.SkipInit and SkipLocalsInit are specialized tools, not general-purpose optimization switches.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T5.St2.E01",
+      "parent": "M2.L1.T5.St2.S2",
+      "title": "Fields and arrays",
+      "code": "using System;\nHolder holder = new();\nint[] values = new int[2];\nConsole.WriteLine(holder.Number); // 0\nConsole.WriteLine(holder.Text is null); // True\nConsole.WriteLine(values[1]); // 0\nclass Holder { public int Number; public string? Text; }",
+      "output": "0\nTrue\n0",
+      "explanation": "Default initialization applies to fields and array elements; unassigned local reads remain compile-time errors.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T5.St3",
+      "parent": "M2.L1.T5",
+      "title": "Struct constructors",
+      "text": "Modern C# structs can declare public parameterless constructors and instance field initializers.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T5.St3.S1",
+      "parent": "M2.L1.T5.St3",
+      "title": "Mechanism and usage",
+      "text": "new S() invokes an applicable parameterless constructor. default(S) and ordinary array allocation yield default values instead. Struct constructors must establish the instance state according to the language's initialization rules.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T5.St3.S2",
+      "parent": "M2.L1.T5.St3",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Generic new T() can invoke a public parameterless struct constructor, whereas default(T) never does. Avoid assuming every value was constructed through a custom constructor.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T5.St3.E01",
+      "parent": "M2.L1.T5.St3.S2",
+      "title": "Constructor versus default",
+      "code": "using System;\nSample sample = new();\nSample empty = default;\nSample[] samples = new Sample[1];\nConsole.WriteLine(sample.Value); // 42\nConsole.WriteLine(empty.Value); // 0\nConsole.WriteLine(samples[0].Value); // 0\nstruct Sample\n{\n    public int Value;\n    public Sample() => Value = 42;\n}",
+      "output": "42\n0\n0",
+      "explanation": "Array elements do not execute the custom parameterless constructor.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T5.St4",
+      "parent": "M2.L1.T5",
+      "title": "Null references",
+      "text": "null is the absence of an object reference. Nullable reference annotations express compile-time intent, not a distinct CLR reference representation.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T5.St4.S1",
+      "parent": "M2.L1.T5.St4",
+      "title": "Mechanism and usage",
+      "text": "Flow analysis warns about potential null dereferences. Null-conditional access short-circuits on null, and null-coalescing chooses a fallback. The null-forgiving operator suppresses warnings without adding a runtime check.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T5.St4.S2",
+      "parent": "M2.L1.T5.St4",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "External inputs and deserialization can violate non-null annotations. Validate at trust boundaries. A nullable value type instead represents optional value state through Nullable<T>.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T5.St4.E01",
+      "parent": "M2.L1.T5.St4.S2",
+      "title": "Safe null handling",
+      "code": "using System;\nstring? text = null;\nConsole.WriteLine(text?.Length ?? -1); // -1\ntext = \"C#\";\nConsole.WriteLine(text?.Length ?? -1); // 2",
+      "output": "-1\n2",
+      "explanation": "The null-conditional operator avoids dereferencing null and the coalescing operator provides a fallback.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M2.L1.T5.AR01",
+      "title": "Initialization, constructors and invariant design",
+      "overview": "Default values exist independently of constructor calls. Managed allocation initializes fields. Definite assignment governs local usage. Nullable analysis describes expected reference state. Unsafe initialization APIs require specialized reasoning.",
+      "details": "Design value types so default is valid or has a clearly documented detectable empty state. Avoid hidden assumptions that every instance ran a constructor. In reference types, establish non-null invariants through construction and validation, and recognize that annotations do not enforce runtime contracts. Avoid virtual calls from constructors that can observe partially initialized derived objects.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Assuming new S() always equals default(S)",
+      "Treating nullable annotations as runtime enforcement"
+    ],
+    "takeaway": "Separate default initialization, explicit construction and compile-time flow analysis.",
+    "questions": [
+      {
+        "id": "M2.L1.T5.IQ01",
+        "question": "Does default(T) invoke a struct constructor?",
+        "answer": "No. It yields the default value directly."
+      },
+      {
+        "id": "M2.L1.T5.IQ02",
+        "question": "Why can a field be read without explicit assignment but an unassigned local cannot?",
+        "answer": "Fields have default initialization; locals are subject to definite-assignment analysis."
+      },
+      {
+        "id": "M2.L1.T5.IQ03",
+        "question": "Can an explicit struct constructor prevent creation of a zero-valued instance?",
+        "answer": "No. default and array initialization remain available."
+      },
+      {
+        "id": "M2.L1.T5.IQ04",
+        "question": "Does the null-forgiving operator throw when its operand is null?",
+        "answer": "No. It changes compiler analysis, not runtime behavior."
+      }
+    ],
+    "quiz": []
+  }
+}

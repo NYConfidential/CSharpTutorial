@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "id": "M2.L1.T6",
+  "version": 1,
+  "title": "Mutability and immutability",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, execution and technical review pending.",
+  "introduction": "Mutability describes whether state can change through an operation. It is independent of type category and must be evaluated across the reachable object graph.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St1",
+      "parent": "M2.L1.T6",
+      "title": "Mutable value types",
+      "text": "Mutable value types permit changes to fields or properties of a writable instance.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St1.S1",
+      "parent": "M2.L1.T6.St1",
+      "title": "Mechanism and usage",
+      "text": "Mutation affects the storage location on which the operation executes. An array element or ref local can expose the original struct location, while an ordinary value returned by a property or collection indexer may be a copy.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St1.S2",
+      "parent": "M2.L1.T6.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "List<T> indexers return ordinary values, so modifying a struct member directly through the indexer generally fails with CS1612. Copy, modify and assign back, or choose a suitable ref-based API.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T6.St1.E01",
+      "parent": "M2.L1.T6.St1.S2",
+      "title": "Mutate an array element",
+      "code": "using System;\nCounter[] counters = new Counter[1];\ncounters[0].Increment();\nCounter copy = counters[0];\ncopy.Increment();\nConsole.WriteLine(counters[0].Value); // 1\nConsole.WriteLine(copy.Value); // 2\nstruct Counter\n{\n    public int Value;\n    public void Increment() => Value++;\n}",
+      "output": "1\n2",
+      "explanation": "The array element is writable storage; the local copy is independent.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St2",
+      "parent": "M2.L1.T6",
+      "title": "Mutable reference types",
+      "text": "Mutable reference types expose operations that change object state without changing identity.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St2.S1",
+      "parent": "M2.L1.T6.St2",
+      "title": "Mechanism and usage",
+      "text": "Aliases observe changes to the same instance. Encapsulation can centralize validation, and synchronization can coordinate concurrent mutations.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St2.S2",
+      "parent": "M2.L1.T6.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "readonly references do not guarantee immutable objects. Shared mutable state complicates ownership, thread safety and reasoning about invariants.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T6.St2.E01",
+      "parent": "M2.L1.T6.St2.S2",
+      "title": "Shared mutable state",
+      "code": "using System;\nAccount account = new(10);\nAccount alias = account;\nalias.Deposit(5);\nConsole.WriteLine(account.Balance); // 15\nclass Account(int balance)\n{\n    public int Balance { get; private set; } = balance;\n    public void Deposit(int amount)\n    {\n        if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));\n        Balance = checked(Balance + amount);\n    }\n}",
+      "output": "15",
+      "explanation": "Both aliases observe the same encapsulated balance.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St3",
+      "parent": "M2.L1.T6",
+      "title": "String immutability",
+      "text": "System.String is an immutable reference type: its sequence of characters cannot be changed through supported ordinary managed operations.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St3.S1",
+      "parent": "M2.L1.T6.St3",
+      "title": "Mechanism and usage",
+      "text": "Operations such as Replace and concatenation return strings representing results; reassignment changes the variable's reference. Runtime interning may share identical literals.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St3.S2",
+      "parent": "M2.L1.T6.St3",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Do not use reference identity for string content equality. Repeated concatenation in large loops can create allocation pressure; StringBuilder or suitable span-based APIs may help.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T6.St3.E01",
+      "parent": "M2.L1.T6.St3.S2",
+      "title": "String replacement",
+      "code": "using System;\nstring text = \"cat\";\nstring alias = text;\ntext = text.Replace('c', 'b');\nConsole.WriteLine(alias); // cat\nConsole.WriteLine(text); // bat",
+      "output": "cat\nbat",
+      "explanation": "The old string is unchanged; text now refers to a result string.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St4",
+      "parent": "M2.L1.T6",
+      "title": "Readonly structs",
+      "text": "A readonly struct restricts mutation of its instance fields after construction.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St4.S1",
+      "parent": "M2.L1.T6.St4",
+      "title": "Mechanism and usage",
+      "text": "Its instance fields must be readonly; instance members are treated as readonly with respect to this. Readonly members of otherwise mutable structs can also communicate nonmutation.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St4.S2",
+      "parent": "M2.L1.T6.St4",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "A readonly struct may contain a mutable reference. Immutability of the value representation is not transitive immutability. Avoid exposing mutable reference fields in values intended to be immutable.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T6.St4.E01",
+      "parent": "M2.L1.T6.St4.S2",
+      "title": "Shallow readonly",
+      "code": "using System;\nWrapper wrapper = new(new[] { 1 });\nwrapper.Values[0] = 7;\nConsole.WriteLine(wrapper.Values[0]); // 7\nreadonly struct Wrapper(int[] values)\n{\n    public int[] Values { get; } = values;\n}",
+      "output": "7",
+      "explanation": "The reference cannot be reassigned through the property, but array elements remain mutable.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St5",
+      "parent": "M2.L1.T6",
+      "title": "Defensive copies",
+      "text": "A defensive copy may be created when a non-readonly struct instance member is invoked on readonly storage.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St5.S1",
+      "parent": "M2.L1.T6.St5",
+      "title": "Mechanism and usage",
+      "text": "The compiler protects the original storage by invoking the member on a temporary copy. Readonly members can avoid this copy when the receiver is readonly.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T6.St5.S2",
+      "parent": "M2.L1.T6.St5",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Repeated hidden copies of large mutable structs can increase costs. A mutable method called through an in parameter can silently mutate only a temporary. Prefer readonly structs or readonly instance members where appropriate.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T6.St5.E01",
+      "parent": "M2.L1.T6.St5.S2",
+      "title": "Defensive copy",
+      "code": "using System;\nCounter counter = new() { Value = 4 };\nObserve(in counter);\nConsole.WriteLine(counter.Value); // 4\nstatic void Observe(in Counter counter)\n{\n    counter.Increment();\n}\nstruct Counter\n{\n    public int Value;\n    public void Increment() => Value++;\n}",
+      "output": "4",
+      "explanation": "The readonly receiver causes Increment to operate on a copy.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M2.L1.T6.AR01",
+      "title": "Immutable API design and defensive copies",
+      "overview": "Immutability is an API and state contract. Readonly storage is narrower than immutable object graphs. Struct receivers can be copied implicitly. Immutable collections support persistent update patterns. Thread safety still requires correct publication.",
+      "details": "For value objects, make equality-relevant state stable and avoid exposing mutable internal arrays. A read-only collection interface is not proof that its backing collection cannot change. When using large structs in performance-sensitive code, inspect readonly member declarations and generated code before adopting in broadly. Favor simple semantic contracts over micro-optimizations that make mutation behavior difficult to predict.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Equating readonly with deep immutability",
+      "Assuming a mutable struct method always updates original storage"
+    ],
+    "takeaway": "Identify which storage is writable and which objects remain mutable.",
+    "questions": [
+      {
+        "id": "M2.L1.T6.IQ01",
+        "question": "Why can mutable structs cause surprising lost updates?",
+        "answer": "An operation may target a temporary copy rather than the intended original storage."
+      },
+      {
+        "id": "M2.L1.T6.IQ02",
+        "question": "Does private set make a property immutable?",
+        "answer": "No. The declaring type can still change its value."
+      },
+      {
+        "id": "M2.L1.T6.IQ03",
+        "question": "Why is sharing immutable strings generally safe?",
+        "answer": "Supported operations do not mutate their character content."
+      },
+      {
+        "id": "M2.L1.T6.IQ04",
+        "question": "Does readonly struct guarantee thread safety?",
+        "answer": "No. Reachable objects may be mutable, and publishing or accessing values may require synchronization."
+      },
+      {
+        "id": "M2.L1.T6.IQ05",
+        "question": "Why might in be slower than a by-value parameter?",
+        "answer": "Non-readonly member calls may require defensive copies, and indirection can inhibit other optimizations."
+      }
+    ],
+    "quiz": []
+  }
+}

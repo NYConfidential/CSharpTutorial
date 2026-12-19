@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.3.8",
+  "contentVersion": "0.3.9",
   "documents": [
     {
       "id": "M1",
@@ -2833,6 +2833,387 @@
           "id": "M2.L1.T3.St4.E01",
           "parent": "M2.L1.T3.St4.S2",
           "title": "Mixed copy behavior"
+        }
+      ]
+    },
+    {
+      "id": "M2.L1.T4",
+      "path": "modules/M2/lessons/L1/topics/M2.L1.T4.json",
+      "bookmarkIds": [
+        "M2.L1.T4.St1",
+        "M2.L1.T4.St1.S1",
+        "M2.L1.T4.St1.S2",
+        "M2.L1.T4.St1.E01",
+        "M2.L1.T4.St2",
+        "M2.L1.T4.St2.S1",
+        "M2.L1.T4.St2.S2",
+        "M2.L1.T4.St2.E01",
+        "M2.L1.T4.St3",
+        "M2.L1.T4.St3.S1",
+        "M2.L1.T4.St3.S2",
+        "M2.L1.T4.St3.E01",
+        "M2.L1.T4.St4",
+        "M2.L1.T4.St4.S1",
+        "M2.L1.T4.St4.S2",
+        "M2.L1.T4.St4.E01"
+      ],
+      "headings": [
+        {
+          "id": "M2.L1.T4.St1",
+          "parent": "M2.L1.T4",
+          "title": "Passing value types by value",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T4.St1.S1",
+          "parent": "M2.L1.T4.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T4.St1.S2",
+          "parent": "M2.L1.T4.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T4.St2",
+          "parent": "M2.L1.T4",
+          "title": "Passing reference types by value",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T4.St2.S1",
+          "parent": "M2.L1.T4.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T4.St2.S2",
+          "parent": "M2.L1.T4.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T4.St3",
+          "parent": "M2.L1.T4",
+          "title": "Passing parameters by reference",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T4.St3.S1",
+          "parent": "M2.L1.T4.St3",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T4.St3.S2",
+          "parent": "M2.L1.T4.St3",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T4.St4",
+          "parent": "M2.L1.T4",
+          "title": "Mutation vs. reassignment",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T4.St4.S1",
+          "parent": "M2.L1.T4.St4",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T4.St4.S2",
+          "parent": "M2.L1.T4.St4",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M2.L1.T4.St1.E01",
+          "parent": "M2.L1.T4.St1.S2",
+          "title": "Struct parameter"
+        },
+        {
+          "id": "M2.L1.T4.St2.E01",
+          "parent": "M2.L1.T4.St2.S2",
+          "title": "Mutate then replace"
+        },
+        {
+          "id": "M2.L1.T4.St3.E01",
+          "parent": "M2.L1.T4.St3.S2",
+          "title": "Replace caller reference"
+        },
+        {
+          "id": "M2.L1.T4.St4.E01",
+          "parent": "M2.L1.T4.St4.S2",
+          "title": "Observe mutation and replacement"
+        }
+      ]
+    },
+    {
+      "id": "M2.L1.T5",
+      "path": "modules/M2/lessons/L1/topics/M2.L1.T5.json",
+      "bookmarkIds": [
+        "M2.L1.T5.St1",
+        "M2.L1.T5.St1.S1",
+        "M2.L1.T5.St1.S2",
+        "M2.L1.T5.St1.E01",
+        "M2.L1.T5.St2",
+        "M2.L1.T5.St2.S1",
+        "M2.L1.T5.St2.S2",
+        "M2.L1.T5.St2.E01",
+        "M2.L1.T5.St3",
+        "M2.L1.T5.St3.S1",
+        "M2.L1.T5.St3.S2",
+        "M2.L1.T5.St3.E01",
+        "M2.L1.T5.St4",
+        "M2.L1.T5.St4.S1",
+        "M2.L1.T5.St4.S2",
+        "M2.L1.T5.St4.E01"
+      ],
+      "headings": [
+        {
+          "id": "M2.L1.T5.St1",
+          "parent": "M2.L1.T5",
+          "title": "Default values",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T5.St1.S1",
+          "parent": "M2.L1.T5.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T5.St1.S2",
+          "parent": "M2.L1.T5.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T5.St2",
+          "parent": "M2.L1.T5",
+          "title": "Zero initialization",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T5.St2.S1",
+          "parent": "M2.L1.T5.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T5.St2.S2",
+          "parent": "M2.L1.T5.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T5.St3",
+          "parent": "M2.L1.T5",
+          "title": "Struct constructors",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T5.St3.S1",
+          "parent": "M2.L1.T5.St3",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T5.St3.S2",
+          "parent": "M2.L1.T5.St3",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T5.St4",
+          "parent": "M2.L1.T5",
+          "title": "Null references",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T5.St4.S1",
+          "parent": "M2.L1.T5.St4",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T5.St4.S2",
+          "parent": "M2.L1.T5.St4",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M2.L1.T5.St1.E01",
+          "parent": "M2.L1.T5.St1.S2",
+          "title": "Default values"
+        },
+        {
+          "id": "M2.L1.T5.St2.E01",
+          "parent": "M2.L1.T5.St2.S2",
+          "title": "Fields and arrays"
+        },
+        {
+          "id": "M2.L1.T5.St3.E01",
+          "parent": "M2.L1.T5.St3.S2",
+          "title": "Constructor versus default"
+        },
+        {
+          "id": "M2.L1.T5.St4.E01",
+          "parent": "M2.L1.T5.St4.S2",
+          "title": "Safe null handling"
+        }
+      ]
+    },
+    {
+      "id": "M2.L1.T6",
+      "path": "modules/M2/lessons/L1/topics/M2.L1.T6.json",
+      "bookmarkIds": [
+        "M2.L1.T6.St1",
+        "M2.L1.T6.St1.S1",
+        "M2.L1.T6.St1.S2",
+        "M2.L1.T6.St1.E01",
+        "M2.L1.T6.St2",
+        "M2.L1.T6.St2.S1",
+        "M2.L1.T6.St2.S2",
+        "M2.L1.T6.St2.E01",
+        "M2.L1.T6.St3",
+        "M2.L1.T6.St3.S1",
+        "M2.L1.T6.St3.S2",
+        "M2.L1.T6.St3.E01",
+        "M2.L1.T6.St4",
+        "M2.L1.T6.St4.S1",
+        "M2.L1.T6.St4.S2",
+        "M2.L1.T6.St4.E01",
+        "M2.L1.T6.St5",
+        "M2.L1.T6.St5.S1",
+        "M2.L1.T6.St5.S2",
+        "M2.L1.T6.St5.E01"
+      ],
+      "headings": [
+        {
+          "id": "M2.L1.T6.St1",
+          "parent": "M2.L1.T6",
+          "title": "Mutable value types",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T6.St1.S1",
+          "parent": "M2.L1.T6.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T6.St1.S2",
+          "parent": "M2.L1.T6.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T6.St2",
+          "parent": "M2.L1.T6",
+          "title": "Mutable reference types",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T6.St2.S1",
+          "parent": "M2.L1.T6.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T6.St2.S2",
+          "parent": "M2.L1.T6.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T6.St3",
+          "parent": "M2.L1.T6",
+          "title": "String immutability",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T6.St3.S1",
+          "parent": "M2.L1.T6.St3",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T6.St3.S2",
+          "parent": "M2.L1.T6.St3",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T6.St4",
+          "parent": "M2.L1.T6",
+          "title": "Readonly structs",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T6.St4.S1",
+          "parent": "M2.L1.T6.St4",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T6.St4.S2",
+          "parent": "M2.L1.T6.St4",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T6.St5",
+          "parent": "M2.L1.T6",
+          "title": "Defensive copies",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T6.St5.S1",
+          "parent": "M2.L1.T6.St5",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T6.St5.S2",
+          "parent": "M2.L1.T6.St5",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M2.L1.T6.St1.E01",
+          "parent": "M2.L1.T6.St1.S2",
+          "title": "Mutate an array element"
+        },
+        {
+          "id": "M2.L1.T6.St2.E01",
+          "parent": "M2.L1.T6.St2.S2",
+          "title": "Shared mutable state"
+        },
+        {
+          "id": "M2.L1.T6.St3.E01",
+          "parent": "M2.L1.T6.St3.S2",
+          "title": "String replacement"
+        },
+        {
+          "id": "M2.L1.T6.St4.E01",
+          "parent": "M2.L1.T6.St4.S2",
+          "title": "Shallow readonly"
+        },
+        {
+          "id": "M2.L1.T6.St5.E01",
+          "parent": "M2.L1.T6.St5.S2",
+          "title": "Defensive copy"
         }
       ]
     },

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "M2.L1.T4",
+  "version": 1,
+  "title": "Parameter passing",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, execution and technical review pending.",
+  "introduction": "Argument passing determines whether a parameter receives a copied value or an alias to caller storage. This is independent of whether the argument type is a class or a struct.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M2.L1.T4.St1",
+      "parent": "M2.L1.T4",
+      "title": "Passing value types by value",
+      "text": "An ordinary value-type parameter receives the argument value by copy.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T4.St1.S1",
+      "parent": "M2.L1.T4.St1",
+      "title": "Mechanism and usage",
+      "text": "Writing a parameter or its non-reference fields changes the parameter's local value. Returning the changed value or using a by-reference parameter lets the caller retain the change.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T4.St1.S2",
+      "parent": "M2.L1.T4.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "References embedded in the copied value may still designate shared mutable objects. The JIT can avoid physical copying when the behavior remains equivalent.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T4.St1.E01",
+      "parent": "M2.L1.T4.St1.S2",
+      "title": "Struct parameter",
+      "code": "using System;\nCounter counter = new() { Value = 10 };\nIncrement(counter);\nConsole.WriteLine(counter.Value); // 10\nstatic void Increment(Counter counter) => counter.Value++;\nstruct Counter { public int Value; }",
+      "output": "10",
+      "explanation": "The parameter contains a copy, not an alias to the original Counter storage.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T4.St2",
+      "parent": "M2.L1.T4",
+      "title": "Passing reference types by value",
+      "text": "An ordinary reference-type parameter receives a copy of the reference.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T4.St2.S1",
+      "parent": "M2.L1.T4.St2",
+      "title": "Mechanism and usage",
+      "text": "The parameter and caller variable initially designate the same object. Instance mutation is shared; assigning the parameter a different reference changes only the local parameter.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T4.St2.S2",
+      "parent": "M2.L1.T4.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Passing a reference type by value is not pass-by-reference. Aliasing can expose mutations to other callers and threads; APIs should document ownership.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T4.St2.E01",
+      "parent": "M2.L1.T4.St2.S2",
+      "title": "Mutate then replace",
+      "code": "using System;\nBox box = new() { Value = 1 };\nChange(box);\nConsole.WriteLine(box.Value); // 2\nstatic void Change(Box box)\n{\n    box.Value = 2;\n    box = new Box { Value = 3 };\n}\nclass Box { public int Value; }",
+      "output": "2",
+      "explanation": "Mutation affects the shared object, but replacement affects the parameter only.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T4.St3",
+      "parent": "M2.L1.T4",
+      "title": "Passing parameters by reference",
+      "text": "A by-reference parameter aliases an argument storage location. ref permits reading and writing, out requires definite assignment before normal return, and in provides a readonly byref view.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T4.St3.S1",
+      "parent": "M2.L1.T4.St3",
+      "title": "Mechanism and usage",
+      "text": "A ref argument must be definitely assigned before the call. out permits an initially unassigned variable. in can bind to compiler-generated temporaries and does not guarantee the absence of struct copies.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T4.St3.S2",
+      "parent": "M2.L1.T4.St3",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Ref safety rules constrain escapes and captures. A byref to a reference variable is an alias to the reference slot, not a permanently pinned object. Public APIs should avoid byrefs unless their semantics are intentional.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T4.St3.E01",
+      "parent": "M2.L1.T4.St3.S2",
+      "title": "Replace caller reference",
+      "code": "using System;\nBox box = new() { Value = 1 };\nReplace(ref box);\nConsole.WriteLine(box.Value); // 8\nstatic void Replace(ref Box box) => box = new Box { Value = 8 };\nclass Box { public int Value; }",
+      "output": "8",
+      "explanation": "The ref parameter aliases the caller's reference variable.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T4.St4",
+      "parent": "M2.L1.T4",
+      "title": "Mutation vs. reassignment",
+      "text": "Mutation changes object or value state; reassignment replaces the contents of a variable.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T4.St4.S1",
+      "parent": "M2.L1.T4.St4",
+      "title": "Mechanism and usage",
+      "text": "An aliased reference type can be mutated through any reference that permits the operation. Reassignment of a by-value parameter does not update caller storage. A ref parameter permits replacement of the caller value.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T4.St4.S2",
+      "parent": "M2.L1.T4.St4",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "A readonly field or in parameter protects its own storage, not every object reachable through a reference. Thread safety requires synchronization or immutable designs independently of parameter modifiers.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T4.St4.E01",
+      "parent": "M2.L1.T4.St4.S2",
+      "title": "Observe mutation and replacement",
+      "code": "using System;\nBox box = new() { Value = 1 };\nBox alias = box;\nUpdate(ref box);\nConsole.WriteLine(alias.Value); // 2\nConsole.WriteLine(box.Value); // 3\nstatic void Update(ref Box box)\n{\n    box.Value = 2;\n    box = new Box { Value = 3 };\n}\nclass Box { public int Value; }",
+      "output": "2\n3",
+      "explanation": "The original object remains reachable through alias while box designates a replacement.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M2.L1.T4.AR01",
+      "title": "Byref contracts and escape safety",
+      "overview": "Managed byrefs identify storage locations. ref exposes writable storage. out establishes definite assignment. in restricts assignment through the parameter. Ref safety prevents references to expired storage from escaping.",
+      "details": "Choose by-value parameters by default. Use ref when caller-visible replacement or location-based mutation is part of the API. Use out for established try-patterns and consider a return value for simpler contracts. in can reduce copying for suitable large readonly structs, but temporaries and defensive copies may negate the benefit. Measure the actual call path and document aliasing.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Calling ordinary class arguments pass-by-reference",
+      "Assuming in makes referenced objects immutable"
+    ],
+    "takeaway": "Track caller storage, parameter storage and reachable object state independently.",
+    "questions": [
+      {
+        "id": "M2.L1.T4.IQ01",
+        "question": "Can a by-value struct parameter mutate shared objects?",
+        "answer": "Yes, through reference-valued fields, even though its own field assignments do not update caller storage."
+      },
+      {
+        "id": "M2.L1.T4.IQ02",
+        "question": "Why does assigning a new object to a class parameter not replace the caller variable?",
+        "answer": "The reference was passed by value."
+      },
+      {
+        "id": "M2.L1.T4.IQ03",
+        "question": "What is the difference between ref Box and Box?",
+        "answer": "ref Box aliases the caller slot; Box receives a copied reference."
+      },
+      {
+        "id": "M2.L1.T4.IQ04",
+        "question": "Does replacement destroy the previous object?",
+        "answer": "No. Its lifetime depends on reachability, not on reassignment of one reference."
+      }
+    ],
+    "quiz": []
+  }
+}
