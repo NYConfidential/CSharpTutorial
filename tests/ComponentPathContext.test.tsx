@@ -16,6 +16,7 @@ test("component paths compose through nested providers without extra DOM wrapper
             <Probe name="DataTransfer" />
         </ComponentScope>,
     );
+
     expect(screen.getByTestId("Navigation")).toHaveAttribute("data-component-path", "App.ReaderPage.Navigation");
     expect(screen.getByTestId("DataTransfer")).toHaveAttribute("data-component-path", "App.DataTransfer");
     expect(container.children).toHaveLength(2);
