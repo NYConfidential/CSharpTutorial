@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "M2",
+  "version": 1,
+  "title": "C# Language Fundamentals",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, execution and technical review pending.",
+  "introduction": "C# language fundamentals establish the semantics of types, storage, conversions, equality and parameter passing. These rules determine correctness at API boundaries and explain many allocation and performance surprises.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M2.S1",
+      "parent": "M2",
+      "title": "Semantic model",
+      "text": "A variable is a storage location with a declared type. A value type variable contains its value; a reference type variable contains a reference or null. Storage duration and physical placement are independent implementation concerns.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.S2",
+      "parent": "M2",
+      "title": "Learning progression",
+      "text": "Start with copying and aliasing, then study conversions and boxing. Equality contracts and by-reference lifetime rules build on these foundations.",
+      "level": "Section"
+    }
+  ],
+  "references": [],
+  "interview": {
+    "traps": [
+      "Equating structs with stack allocation"
+    ],
+    "takeaway": "Reason about values, identity, aliases and lifetimes separately.",
+    "questions": [
+      {
+        "id": "M2.IQ01",
+        "question": "Why distinguish storage from type semantics?",
+        "answer": "A struct can reside inside a heap object, and a reference may reside in a register. Neither changes assignment semantics."
+      }
+    ],
+    "quiz": []
+  }
+}

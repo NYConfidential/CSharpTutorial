@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.3.7",
+  "contentVersion": "0.3.8",
   "documents": [
     {
       "id": "M1",
@@ -2399,6 +2399,440 @@
           "id": "M1.L14.T2.St2.E01",
           "parent": "M1.L14.T2.St2.S2",
           "title": "Use a portable API contract"
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "path": "modules/M2/M2.json",
+      "bookmarkIds": [
+        "M2.S1",
+        "M2.S2"
+      ],
+      "headings": [
+        {
+          "id": "M2.S1",
+          "parent": "M2",
+          "title": "Semantic model",
+          "level": "Section"
+        },
+        {
+          "id": "M2.S2",
+          "parent": "M2",
+          "title": "Learning progression",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M2.L1",
+      "path": "modules/M2/lessons/L1/M2.L1.json",
+      "bookmarkIds": [
+        "M2.L1.S1",
+        "M2.L1.S2",
+        "M2.L1.S3"
+      ],
+      "headings": [
+        {
+          "id": "M2.L1.S1",
+          "parent": "M2.L1",
+          "title": "Value and identity",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.S2",
+          "parent": "M2.L1",
+          "title": "Storage and lifetime",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.S3",
+          "parent": "M2.L1",
+          "title": "Design implications",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M2.L1.T1",
+      "path": "modules/M2/lessons/L1/topics/M2.L1.T1.json",
+      "bookmarkIds": [
+        "M2.L1.T1.St1",
+        "M2.L1.T1.St1.S1",
+        "M2.L1.T1.St1.S2",
+        "M2.L1.T1.St1.E01",
+        "M2.L1.T1.St2",
+        "M2.L1.T1.St2.S1",
+        "M2.L1.T1.St2.S2",
+        "M2.L1.T1.St2.E01",
+        "M2.L1.T1.St3",
+        "M2.L1.T1.St3.S1",
+        "M2.L1.T1.St3.S2",
+        "M2.L1.T1.St3.E01",
+        "M2.L1.T1.St4",
+        "M2.L1.T1.St4.S1",
+        "M2.L1.T1.St4.S2",
+        "M2.L1.T1.St4.E01"
+      ],
+      "headings": [
+        {
+          "id": "M2.L1.T1.St1",
+          "parent": "M2.L1.T1",
+          "title": "Value type vs. reference type semantics",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T1.St1.S1",
+          "parent": "M2.L1.T1.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T1.St1.S2",
+          "parent": "M2.L1.T1.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T1.St2",
+          "parent": "M2.L1.T1",
+          "title": "System.ValueType and System.Object",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T1.St2.S1",
+          "parent": "M2.L1.T1.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T1.St2.S2",
+          "parent": "M2.L1.T1.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T1.St3",
+          "parent": "M2.L1.T1",
+          "title": "Built-in and custom types",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T1.St3.S1",
+          "parent": "M2.L1.T1.St3",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T1.St3.S2",
+          "parent": "M2.L1.T1.St3",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T1.St4",
+          "parent": "M2.L1.T1",
+          "title": "Type classification",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T1.St4.S1",
+          "parent": "M2.L1.T1.St4",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T1.St4.S2",
+          "parent": "M2.L1.T1.St4",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M2.L1.T1.St1.E01",
+          "parent": "M2.L1.T1.St1.S2",
+          "title": "Copy versus alias"
+        },
+        {
+          "id": "M2.L1.T1.St2.E01",
+          "parent": "M2.L1.T1.St2.S2",
+          "title": "Boxing and base types"
+        },
+        {
+          "id": "M2.L1.T1.St3.E01",
+          "parent": "M2.L1.T1.St3.S2",
+          "title": "Classify declarations"
+        },
+        {
+          "id": "M2.L1.T1.St4.E01",
+          "parent": "M2.L1.T1.St4.S2",
+          "title": "Inspect type categories"
+        }
+      ]
+    },
+    {
+      "id": "M2.L1.T2",
+      "path": "modules/M2/lessons/L1/topics/M2.L1.T2.json",
+      "bookmarkIds": [
+        "M2.L1.T2.St1",
+        "M2.L1.T2.St1.S1",
+        "M2.L1.T2.St1.S2",
+        "M2.L1.T2.St1.E01",
+        "M2.L1.T2.St2",
+        "M2.L1.T2.St2.S1",
+        "M2.L1.T2.St2.S2",
+        "M2.L1.T2.St2.E01",
+        "M2.L1.T2.St3",
+        "M2.L1.T2.St3.S1",
+        "M2.L1.T2.St3.S2",
+        "M2.L1.T2.St3.E01",
+        "M2.L1.T2.St4",
+        "M2.L1.T2.St4.S1",
+        "M2.L1.T2.St4.S2",
+        "M2.L1.T2.St4.E01",
+        "M2.L1.T2.St5",
+        "M2.L1.T2.St5.S1",
+        "M2.L1.T2.St5.S2",
+        "M2.L1.T2.St5.E01"
+      ],
+      "headings": [
+        {
+          "id": "M2.L1.T2.St1",
+          "parent": "M2.L1.T2",
+          "title": "Stack and heap",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T2.St1.S1",
+          "parent": "M2.L1.T2.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T2.St1.S2",
+          "parent": "M2.L1.T2.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T2.St2",
+          "parent": "M2.L1.T2",
+          "title": "Value types stored on the heap",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T2.St2.S1",
+          "parent": "M2.L1.T2.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T2.St2.S2",
+          "parent": "M2.L1.T2.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T2.St3",
+          "parent": "M2.L1.T2",
+          "title": "References stored on the stack",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T2.St3.S1",
+          "parent": "M2.L1.T2.St3",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T2.St3.S2",
+          "parent": "M2.L1.T2.St3",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T2.St4",
+          "parent": "M2.L1.T2",
+          "title": "Object memory layout",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T2.St4.S1",
+          "parent": "M2.L1.T2.St4",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T2.St4.S2",
+          "parent": "M2.L1.T2.St4",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T2.St5",
+          "parent": "M2.L1.T2",
+          "title": "Runtime allocation optimizations",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T2.St5.S1",
+          "parent": "M2.L1.T2.St5",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T2.St5.S2",
+          "parent": "M2.L1.T2.St5",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M2.L1.T2.St1.E01",
+          "parent": "M2.L1.T2.St1.S2",
+          "title": "An embedded value"
+        },
+        {
+          "id": "M2.L1.T2.St2.E01",
+          "parent": "M2.L1.T2.St2.S2",
+          "title": "Array elements are storage locations"
+        },
+        {
+          "id": "M2.L1.T2.St3.E01",
+          "parent": "M2.L1.T2.St3.S2",
+          "title": "Independent reference variables"
+        },
+        {
+          "id": "M2.L1.T2.St4.E01",
+          "parent": "M2.L1.T2.St4.S2",
+          "title": "Reference representation size"
+        },
+        {
+          "id": "M2.L1.T2.St5.E01",
+          "parent": "M2.L1.T2.St5.S2",
+          "title": "Avoid an explicit temporary box"
+        }
+      ]
+    },
+    {
+      "id": "M2.L1.T3",
+      "path": "modules/M2/lessons/L1/topics/M2.L1.T3.json",
+      "bookmarkIds": [
+        "M2.L1.T3.St1",
+        "M2.L1.T3.St1.S1",
+        "M2.L1.T3.St1.S2",
+        "M2.L1.T3.St1.E01",
+        "M2.L1.T3.St2",
+        "M2.L1.T3.St2.S1",
+        "M2.L1.T3.St2.S2",
+        "M2.L1.T3.St2.E01",
+        "M2.L1.T3.St3",
+        "M2.L1.T3.St3.S1",
+        "M2.L1.T3.St3.S2",
+        "M2.L1.T3.St3.E01",
+        "M2.L1.T3.St4",
+        "M2.L1.T3.St4.S1",
+        "M2.L1.T3.St4.S2",
+        "M2.L1.T3.St4.E01"
+      ],
+      "headings": [
+        {
+          "id": "M2.L1.T3.St1",
+          "parent": "M2.L1.T3",
+          "title": "Value copying",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T3.St1.S1",
+          "parent": "M2.L1.T3.St1",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T3.St1.S2",
+          "parent": "M2.L1.T3.St1",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T3.St2",
+          "parent": "M2.L1.T3",
+          "title": "Reference copying",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T3.St2.S1",
+          "parent": "M2.L1.T3.St2",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T3.St2.S2",
+          "parent": "M2.L1.T3.St2",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T3.St3",
+          "parent": "M2.L1.T3",
+          "title": "Shallow vs. deep copying",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T3.St3.S1",
+          "parent": "M2.L1.T3.St3",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T3.St3.S2",
+          "parent": "M2.L1.T3.St3",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T3.St4",
+          "parent": "M2.L1.T3",
+          "title": "Structs containing reference types",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M2.L1.T3.St4.S1",
+          "parent": "M2.L1.T3.St4",
+          "title": "Mechanism and usage",
+          "level": "Section"
+        },
+        {
+          "id": "M2.L1.T3.St4.S2",
+          "parent": "M2.L1.T3.St4",
+          "title": "Engineering trade-offs and edge cases",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M2.L1.T3.St1.E01",
+          "parent": "M2.L1.T3.St1.S2",
+          "title": "Independent copies"
+        },
+        {
+          "id": "M2.L1.T3.St2.E01",
+          "parent": "M2.L1.T3.St2.S2",
+          "title": "Shared object"
+        },
+        {
+          "id": "M2.L1.T3.St3.E01",
+          "parent": "M2.L1.T3.St3.S2",
+          "title": "Shallow and explicit deep copy"
+        },
+        {
+          "id": "M2.L1.T3.St4.E01",
+          "parent": "M2.L1.T3.St4.S2",
+          "title": "Mixed copy behavior"
         }
       ]
     },

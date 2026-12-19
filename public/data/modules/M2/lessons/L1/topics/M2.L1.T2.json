@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "id": "M2.L1.T2",
+  "version": 1,
+  "title": "Memory allocation",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, execution and technical review pending.",
+  "introduction": "Memory placement is a runtime implementation concern constrained by observable lifetime and aliasing semantics.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St1",
+      "parent": "M2.L1.T2",
+      "title": "Stack and heap",
+      "text": "The stack commonly stores call-frame data; the managed heap stores GC-managed objects. Neither is the definition of a C# type category.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St1.S1",
+      "parent": "M2.L1.T2.St1",
+      "title": "Mechanism and usage",
+      "text": "Locals may reside in registers, stack slots, heap-backed closure fields or be optimized away. Heap objects can contain both embedded values and references.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St1.S2",
+      "parent": "M2.L1.T2.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Stack allocation is not guaranteed for every local struct. Async and iterator transformations can lift locals into state-machine fields. A managed reference is tracked by the runtime when live.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T2.St1.E01",
+      "parent": "M2.L1.T2.St1.S2",
+      "title": "An embedded value",
+      "code": "using System;\nContainer container = new();\ncontainer.Number = 7;\nConsole.WriteLine(container.Number); // 7\nclass Container { public int Number; }",
+      "output": "7",
+      "explanation": "The int field belongs to a managed class instance; it is not a separate boxed object.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St2",
+      "parent": "M2.L1.T2",
+      "title": "Value types stored on the heap",
+      "text": "Value types can occupy storage inline within managed objects and arrays, or within boxed objects.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St2.S1",
+      "parent": "M2.L1.T2.St2",
+      "title": "Mechanism and usage",
+      "text": "An array of int stores element values inline. A class field of a struct type embeds that struct's fields in the containing object. Boxing creates an object representation containing a copy of a value.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St2.S2",
+      "parent": "M2.L1.T2.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "A reference field inside an embedded struct is still tracked by the GC. Inline storage avoids a separate allocation per value but can increase the size of the containing object.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T2.St2.E01",
+      "parent": "M2.L1.T2.St2.S2",
+      "title": "Array elements are storage locations",
+      "code": "using System;\nPoint[] points = new Point[2];\npoints[0].X = 8;\nConsole.WriteLine(points[0].X); // 8\nConsole.WriteLine(points[1].X); // 0\nstruct Point { public int X; }",
+      "output": "8\n0",
+      "explanation": "The array contains independent zero-initialized Point values.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St3",
+      "parent": "M2.L1.T2",
+      "title": "References stored on the stack",
+      "text": "A reference variable can be a local in a method, a parameter, a field or an array element.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St3.S1",
+      "parent": "M2.L1.T2.St3",
+      "title": "Mechanism and usage",
+      "text": "The runtime may keep a live local reference in a stack slot or register. GC metadata identifies live roots at safe points. Moving collectors can update tracked references when objects relocate.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St3.S2",
+      "parent": "M2.L1.T2.St3",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "A reference is not a stable unmanaged pointer. Lexical scope does not guarantee GC liveness until the final source statement; GC.KeepAlive can establish a needed lifetime boundary for interop.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T2.St3.E01",
+      "parent": "M2.L1.T2.St3.S2",
+      "title": "Independent reference variables",
+      "code": "using System;\nobject first = new();\nobject second = first;\nfirst = new();\nConsole.WriteLine(ReferenceEquals(first, second)); // False",
+      "output": "False",
+      "explanation": "Reassigning one reference variable does not change the other variable.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St4",
+      "parent": "M2.L1.T2",
+      "title": "Object memory layout",
+      "text": "Managed object layout includes runtime bookkeeping and instance fields; exact offsets and sizes are runtime and architecture dependent.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St4.S1",
+      "parent": "M2.L1.T2.St4",
+      "title": "Mechanism and usage",
+      "text": "CoreCLR commonly uses object header information and a method-table pointer. Arrays also carry length information. Fields may require padding for alignment. StructLayout can constrain formatted layout for interop.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St4.S2",
+      "parent": "M2.L1.T2.St4",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Unsafe.SizeOf<T>() reports managed size of a value or reference representation, not total heap object size. Marshal.SizeOf describes unmanaged marshaling layout, which may differ.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T2.St4.E01",
+      "parent": "M2.L1.T2.St4.S2",
+      "title": "Reference representation size",
+      "code": "using System;\nConsole.WriteLine(System.Runtime.CompilerServices.Unsafe.SizeOf<object>() == IntPtr.Size); // True",
+      "output": "True",
+      "explanation": "The size of an object reference is not the size of the referenced object.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St5",
+      "parent": "M2.L1.T2",
+      "title": "Runtime allocation optimizations",
+      "text": "Runtime optimization can eliminate or transform allocations when observable program behavior is preserved.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St5.S1",
+      "parent": "M2.L1.T2.St5",
+      "title": "Mechanism and usage",
+      "text": "Inlining, scalar replacement, escape analysis, register allocation and stack allocation of eligible objects are implementation techniques. Availability depends on runtime version, code shape and optimization tier.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T2.St5.S2",
+      "parent": "M2.L1.T2.St5",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Do not rely on an allocation being eliminated for correctness or latency guarantees. Benchmark optimized builds, inspect allocation counters and disassembly when investigating a hot path.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T2.St5.E01",
+      "parent": "M2.L1.T2.St5.S2",
+      "title": "Avoid an explicit temporary box",
+      "code": "using System;\nstatic T Identity<T>(T value) => value;\nConsole.WriteLine(Identity(123)); // 123",
+      "output": "123",
+      "explanation": "The generic signature does not require conversion of the integer to object.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M2.L1.T2.AR01",
+      "title": "GC roots and managed layout",
+      "overview": "Managed objects have runtime metadata. Root tracking identifies reachable objects. Interior references can identify storage within managed objects. Moving collectors preserve managed reference correctness. Optimization can alter placement without changing semantics.",
+      "details": "Distinguish GC reachability from ownership. A reference field in a struct contributes to the object graph when the struct is reachable. Managed references and byrefs are described to the runtime using GC information. Pinning limits relocation and should be scoped carefully. Allocation counters measure allocation activity rather than exact live heap size. Layout details from CoreCLR should not be treated as portable C# language guarantees.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Stack equals value type",
+      "Reference size equals object size"
+    ],
+    "takeaway": "Separate semantic type category from runtime storage and lifetime.",
+    "questions": [
+      {
+        "id": "M2.L1.T2.IQ01",
+        "question": "Are value types always on the stack?",
+        "answer": "No. Fields, array elements and boxes can reside in managed heap objects."
+      },
+      {
+        "id": "M2.L1.T2.IQ02",
+        "question": "Does a struct array allocate one object per element?",
+        "answer": "No. Ordinary struct elements are stored inline in the array."
+      },
+      {
+        "id": "M2.L1.T2.IQ03",
+        "question": "Does a reference local force an object to remain at a fixed address?",
+        "answer": "No. The GC may relocate movable objects while preserving reference semantics."
+      },
+      {
+        "id": "M2.L1.T2.IQ04",
+        "question": "Can Unsafe.SizeOf<MyClass>() reveal the full object allocation size?",
+        "answer": "No. For a reference type it reports the reference representation size."
+      },
+      {
+        "id": "M2.L1.T2.IQ05",
+        "question": "Does a generic method guarantee zero allocations?",
+        "answer": "No. Its implementation and instantiated operations determine allocation behavior."
+      }
+    ],
+    "quiz": []
+  }
+}

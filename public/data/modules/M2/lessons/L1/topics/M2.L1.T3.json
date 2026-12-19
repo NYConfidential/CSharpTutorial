@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "M2.L1.T3",
+  "version": 1,
+  "title": "Assignment and copying",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, execution and technical review pending.",
+  "introduction": "Ordinary assignment copies the expression value; the copied representation determines whether aliases remain.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M2.L1.T3.St1",
+      "parent": "M2.L1.T3",
+      "title": "Value copying",
+      "text": "Value copying duplicates the value representation of a struct or primitive.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T3.St1.S1",
+      "parent": "M2.L1.T3.St1",
+      "title": "Mechanism and usage",
+      "text": "Each non-reference field becomes an independent field value in the destination. Reference fields are copied as references. A mutable struct assignment does not establish a shared alias to its original storage.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T3.St1.S2",
+      "parent": "M2.L1.T3.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Large struct copies may cost time and bandwidth, although the JIT can eliminate some copies. A ref assignment explicitly aliases a location instead.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T3.St1.E01",
+      "parent": "M2.L1.T3.St1.S2",
+      "title": "Independent copies",
+      "code": "using System;\nCounter counter = new() { Value = 3 };\nCounter copy = counter;\ncopy.Value++;\nConsole.WriteLine(counter.Value); // 3\nConsole.WriteLine(copy.Value); // 4\nstruct Counter { public int Value; }",
+      "output": "3\n4",
+      "explanation": "Incrementing a field of the copy does not change the original.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T3.St2",
+      "parent": "M2.L1.T3",
+      "title": "Reference copying",
+      "text": "Reference copying duplicates a reference without cloning the target object.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T3.St2.S1",
+      "parent": "M2.L1.T3.St2",
+      "title": "Mechanism and usage",
+      "text": "Both references can designate one instance. Mutating that instance through either alias is observable through the other. Assigning a new reference only replaces the selected variable's contents.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T3.St2.S2",
+      "parent": "M2.L1.T3.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Shared mutable objects introduce ownership and concurrency concerns. Readonly reference fields prevent ordinary reassignment of the field, not mutation of the referenced object.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T3.St2.E01",
+      "parent": "M2.L1.T3.St2.S2",
+      "title": "Shared object",
+      "code": "using System;\nCounter counter = new() { Value = 3 };\nCounter alias = counter;\nalias.Value++;\nConsole.WriteLine(counter.Value); // 4\nConsole.WriteLine(ReferenceEquals(counter, alias)); // True\nclass Counter { public int Value; }",
+      "output": "4\nTrue",
+      "explanation": "The two variables contain references to the same object.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T3.St3",
+      "parent": "M2.L1.T3",
+      "title": "Shallow vs. deep copying",
+      "text": "A shallow copy duplicates immediate fields; a deep copy duplicates selected reachable objects according to an ownership policy.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T3.St3.S1",
+      "parent": "M2.L1.T3.St3",
+      "title": "Mechanism and usage",
+      "text": "Array.Clone creates a shallow array copy. For an array of mutable objects, the new array has independent element slots but shares the referenced elements. Explicit cloning can create new elements.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T3.St3.S2",
+      "parent": "M2.L1.T3.St3",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Deep copy needs decisions about cycles, shared identity, immutable objects, handles and external resources. Serialization is not a universal cloning mechanism.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T3.St3.E01",
+      "parent": "M2.L1.T3.St3.S2",
+      "title": "Shallow and explicit deep copy",
+      "code": "using System;\nBox[] boxes = { new Box { Value = 1 } };\nBox[] shallow = (Box[])boxes.Clone();\nBox[] deep = Array.ConvertAll(boxes, box => new Box { Value = box.Value });\nshallow[0].Value = 9;\nConsole.WriteLine(boxes[0].Value); // 9\nConsole.WriteLine(deep[0].Value); // 1\nclass Box { public int Value; }",
+      "output": "9\n1",
+      "explanation": "Only the explicit element-copying operation creates a distinct Box.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T3.St4",
+      "parent": "M2.L1.T3",
+      "title": "Structs containing reference types",
+      "text": "A struct containing references has value semantics for its fields but may share mutable reachable objects with copies.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T3.St4.S1",
+      "parent": "M2.L1.T3.St4",
+      "title": "Mechanism and usage",
+      "text": "Copying the struct duplicates each field value. A reference field in both copies can designate the same list or array, while numeric fields remain independent.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T3.St4.S2",
+      "parent": "M2.L1.T3.St4",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Readonly struct does not imply transitive immutability. Exposing internal mutable references can violate invariants and undermine equality or hashing expectations.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T3.St4.E01",
+      "parent": "M2.L1.T3.St4.S2",
+      "title": "Mixed copy behavior",
+      "code": "using System;\nPayload payload = new() { Number = 1, Values = new[] { 2 } };\nPayload copy = payload;\ncopy.Number = 3;\ncopy.Values[0] = 4;\nConsole.WriteLine(payload.Number); // 1\nConsole.WriteLine(payload.Values[0]); // 4\nstruct Payload { public int Number; public int[] Values; }",
+      "output": "1\n4",
+      "explanation": "The numeric field is copied independently; the array remains shared.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M2.L1.T3.AR01",
+      "title": "Ownership and graph copying",
+      "overview": "Assignment has predictable shallow semantics. Object graphs may contain shared nodes. Explicit cloning requires an ownership policy. Immutable objects can often be shared safely. Cycles require identity-aware traversal.",
+      "details": "For a graph-preserving clone, maintain a mapping from source identity to destination identity and register the destination before traversing children. This preserves shared nodes and prevents infinite recursion. Decide whether external resources are shared, recreated or excluded. For domain objects, prefer explicit copy constructors or named operations that document invariants rather than a universal Clone contract.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Equating value copying with deep cloning",
+      "Treating shared state as independent"
+    ],
+    "takeaway": "Track immediate storage and reachable object identities separately.",
+    "questions": [
+      {
+        "id": "M2.L1.T3.IQ01",
+        "question": "What does assignment of a mutable struct copy?",
+        "answer": "Its field values, including any references contained in those fields."
+      },
+      {
+        "id": "M2.L1.T3.IQ02",
+        "question": "Does reference assignment increment a reference count?",
+        "answer": "Ordinary .NET managed object lifetime uses tracing GC, not per-assignment reference counting."
+      },
+      {
+        "id": "M2.L1.T3.IQ03",
+        "question": "Why is a new array not necessarily a deep copy?",
+        "answer": "Its element references may still point to the original objects."
+      },
+      {
+        "id": "M2.L1.T3.IQ04",
+        "question": "Is copying a struct always a deep copy?",
+        "answer": "No. Reference-valued fields are copied as references."
+      }
+    ],
+    "quiz": []
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "M2.L1.T1",
+  "version": 1,
+  "title": "Fundamental differences",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, execution and technical review pending.",
+  "introduction": "The type category determines ordinary assignment semantics, inheritance capabilities and supported conversions.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M2.L1.T1.St1",
+      "parent": "M2.L1.T1",
+      "title": "Value type vs. reference type semantics",
+      "text": "A value type variable holds a value directly; a reference type variable holds a reference to an object or null.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T1.St1.S1",
+      "parent": "M2.L1.T1.St1",
+      "title": "Mechanism and usage",
+      "text": "Assignment copies the value of the right-hand expression. For a struct this means field values; for a class variable it means the reference. Two copied references can alias one object.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T1.St1.S2",
+      "parent": "M2.L1.T1.St1",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Struct fields can themselves be references. Copying the struct does not recursively clone referenced objects. A ref local is different: it aliases a storage location rather than copying its contents.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T1.St1.E01",
+      "parent": "M2.L1.T1.St1.S2",
+      "title": "Copy versus alias",
+      "code": "using System;\nPoint point = new() { X = 1 };\nPoint copy = point;\ncopy.X = 2;\nBox box = new() { X = 1 };\nBox alias = box;\nalias.X = 2;\nConsole.WriteLine(point.X); // 1\nConsole.WriteLine(box.X); // 2\nstruct Point { public int X; }\nclass Box { public int X; }",
+      "output": "1\n2",
+      "explanation": "The struct copy is independent; both class references designate the same object.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T1.St2",
+      "parent": "M2.L1.T1",
+      "title": "System.ValueType and System.Object",
+      "text": "System.Object is the ultimate base type of ordinary class types; System.ValueType derives from Object and is the base of non-enum struct types. Enum derives from ValueType.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T1.St2.S1",
+      "parent": "M2.L1.T1.St2",
+      "title": "Mechanism and usage",
+      "text": "Value types inherit Object members through ValueType; boxing supplies an object representation when required. A constrained generic call may invoke an override without boxing.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T1.St2.S2",
+      "parent": "M2.L1.T1.St2",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "ValueType itself is a class. Structs cannot inherit custom classes or structs, but can implement interfaces. Ref structs have additional restrictions and cannot be boxed.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T1.St2.E01",
+      "parent": "M2.L1.T1.St2.S2",
+      "title": "Boxing and base types",
+      "code": "using System;\nobject value = 42;\nConsole.WriteLine(value.GetType().BaseType == typeof(ValueType)); // True\nConsole.WriteLine(typeof(ValueType).IsValueType); // False\nConsole.WriteLine(value is object); // True",
+      "output": "True\nFalse\nTrue",
+      "explanation": "The boxed Int32 retains its runtime type; ValueType itself is a reference type.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T1.St3",
+      "parent": "M2.L1.T1",
+      "title": "Built-in and custom types",
+      "text": "Built-in types use C# keywords or framework types; custom types are declared by developers. Both can be value or reference types.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T1.St3.S1",
+      "parent": "M2.L1.T1.St3",
+      "title": "Mechanism and usage",
+      "text": "int aliases System.Int32, bool aliases System.Boolean, string aliases System.String and object aliases System.Object. User-defined structs and enums are values; classes, interfaces, delegates and arrays are reference types.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T1.St3.S2",
+      "parent": "M2.L1.T1.St3",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "A record class is a reference type; a record struct is a value type. Their generated equality members do not change storage semantics. Nullable value types are distinct from nullable reference annotations.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T1.St3.E01",
+      "parent": "M2.L1.T1.St3.S2",
+      "title": "Classify declarations",
+      "code": "using System;\nConsole.WriteLine(typeof(int) == typeof(Int32)); // True\nConsole.WriteLine(typeof(string).IsValueType); // False\nConsole.WriteLine(typeof(Token).IsValueType); // True\nConsole.WriteLine(typeof(Entity).IsValueType); // False\nrecord struct Token(int Id);\nrecord Entity(int Id);",
+      "output": "True\nFalse\nTrue\nFalse",
+      "explanation": "The record modifier does not determine whether a type is a class or struct.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T1.St4",
+      "parent": "M2.L1.T1",
+      "title": "Type classification",
+      "text": "Type classification is determined by the declaration and type-system rules, not the variable's current storage location.",
+      "level": "Subtopic"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T1.St4.S1",
+      "parent": "M2.L1.T1.St4",
+      "title": "Mechanism and usage",
+      "text": "Type.IsValueType reports runtime type metadata. Generic where T : struct constrains T to non-nullable value types; where T : class constrains reference types. Unconstrained T can represent either category.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.T1.St4.S2",
+      "parent": "M2.L1.T1.St4",
+      "title": "Engineering trade-offs and edge cases",
+      "text": "Nullable<T> is a value type but cannot satisfy a struct constraint as T. Interfaces are reference types, yet a struct can implement an interface and may be boxed when converted to it.",
+      "level": "Section"
+    },
+    {
+      "kind": "example",
+      "id": "M2.L1.T1.St4.E01",
+      "parent": "M2.L1.T1.St4.S2",
+      "title": "Inspect type categories",
+      "code": "using System;\nConsole.WriteLine(typeof(int?).IsValueType); // True\nConsole.WriteLine(typeof(int[]).IsValueType); // False\nConsole.WriteLine(typeof(IDisposable).IsValueType); // False\nConsole.WriteLine(typeof(DayOfWeek).IsEnum); // True",
+      "output": "True\nFalse\nFalse\nTrue",
+      "explanation": "Array and interface types are references even when their elements or implementations are values.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    }
+  ],
+  "references": [
+    {
+      "id": "M2.L1.T1.AR01",
+      "title": "CLR type hierarchy and generic constraints",
+      "overview": "Object supplies common virtual members. ValueType provides default value equality behavior. Enum specializes the value-type hierarchy. Generic constraints express compile-time capabilities. Boxing bridges value and object representations.",
+      "details": "Distinguish a type's metadata classification from the representation of a particular expression. Generic constrained dispatch can avoid boxing when calling an implemented interface member on a value type. A conversion to object or an interface generally boxes an ordinary non-nullable value type; Nullable<T> has special boxing rules. Byref-like types cannot be boxed. Do not infer allocation behavior solely from an interface declaration.",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Treating ValueType as a struct",
+      "Assuming record implies value type"
+    ],
+    "takeaway": "Type category controls copying semantics, not physical memory placement.",
+    "questions": [
+      {
+        "id": "M2.L1.T1.IQ01",
+        "question": "Why does changing alias.X affect box.X?",
+        "answer": "Both references identify the same Box instance."
+      },
+      {
+        "id": "M2.L1.T1.IQ02",
+        "question": "Is System.ValueType a value type?",
+        "answer": "No. It is the class from which struct types ultimately derive."
+      },
+      {
+        "id": "M2.L1.T1.IQ03",
+        "question": "Are built-in types always value types?",
+        "answer": "No. string and object are built-in reference types."
+      },
+      {
+        "id": "M2.L1.T1.IQ04",
+        "question": "Does implementing an interface turn a struct into a reference type?",
+        "answer": "No. Conversion to the interface may box it, but its type category remains unchanged."
+      }
+    ],
+    "quiz": []
+  }
+}

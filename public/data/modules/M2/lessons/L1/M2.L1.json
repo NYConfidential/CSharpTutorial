@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "M2.L1",
+  "version": 1,
+  "title": "Value vs. reference types",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored expected outputs, execution and technical review pending.",
+  "introduction": "Value and reference types differ in what a variable represents and what ordinary assignment copies. The distinction is fundamental to mutation, equality, garbage collection and API design.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M2.L1.S1",
+      "parent": "M2.L1",
+      "title": "Value and identity",
+      "text": "Value types represent values directly; ordinary assignment copies their fields. Reference types represent object identity indirectly; assignment copies the reference, so distinct variables may designate one object.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.S2",
+      "parent": "M2.L1",
+      "title": "Storage and lifetime",
+      "text": "Storage depends on context: fields, arrays, locals, closures and boxes have different lifetimes. JIT register allocation and escape analysis can change physical placement without changing observable semantics.",
+      "level": "Section"
+    },
+    {
+      "kind": "heading",
+      "id": "M2.L1.S3",
+      "parent": "M2.L1",
+      "title": "Design implications",
+      "text": "Prefer immutable value types for cohesive values, and classes for identity-bearing entities or shared mutable state. Evaluate copying cost, layout and boxing rather than choosing solely on size.",
+      "level": "Section"
+    }
+  ],
+  "references": [],
+  "interview": {
+    "traps": [
+      "Calling every class parameter pass-by-reference",
+      "Assuming all value copies are deep"
+    ],
+    "takeaway": "Trace the copied storage and the objects reachable through it.",
+    "questions": [
+      {
+        "id": "M2.L1.IQ01",
+        "question": "Does passing a class by value clone its object?",
+        "answer": "No. It copies the reference."
+      },
+      {
+        "id": "M2.L1.IQ02",
+        "question": "Can a readonly struct contain mutable state?",
+        "answer": "Its fields cannot ordinarily be reassigned after construction, but referenced objects may remain mutable."
+      }
+    ],
+    "quiz": []
+  }
+}
