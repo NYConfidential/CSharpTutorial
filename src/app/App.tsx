@@ -12,7 +12,7 @@ import {
 } from "@mui/material";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { useCurriculumQuery, useManifestQuery } from "../services/dataApi";
-import { actions, useAppDispatch, useAppSelector } from "../store";
+import { actions, selectDocuments, selectPersistence, selectProgress, useAppDispatch, useAppSelector } from "../store";
 import { CourseContext } from "./courseContext";
 import {
     bookmarkTarget,
@@ -38,9 +38,9 @@ export function App({ retrySave }: { retrySave: () => void }) {
         refetch: retryCurriculum,
     } = useCurriculumQuery();
     const { data: manifest, isError: manifestError, refetch: retryManifest } = useManifestQuery();
-    const localDocs = useAppSelector((s) => s.learning.documents);
-    const progress = useAppSelector((s) => s.learning.progress);
-    const persistence = useAppSelector((s) => s.persistence);
+    const localDocs = useAppSelector(selectDocuments);
+    const progress = useAppSelector(selectProgress);
+    const persistence = useAppSelector(selectPersistence);
     const nodes = curriculum?.nodes ?? noNodes;
     const bundled = manifest?.documents ?? noDocuments;
     const indexes = useMemo(() => mergeIndexes(bundled, localDocs), [bundled, localDocs]);

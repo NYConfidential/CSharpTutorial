@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Box, Button, Divider, Paper, Stack, Typography } from "@mui/material";
 import { useNavigate, useParams } from "react-router-dom";
 import { useCourse } from "../app/courseContext";
-import { useAppSelector } from "../store";
+import { selectProgress, useAppSelector } from "../store";
 import { currentBookmark, isWithin, nameOf } from "../core/engine";
 import type { DisplayLevel } from "../core/model";
 import { hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
@@ -18,7 +18,7 @@ export function ContentsPage() {
     const { module = "M4" } = useParams();
     const { nodes, indexes } = useCourse();
     const nav = useNavigate();
-    const progress = useAppSelector((s) => s.learning.progress);
+    const progress = useAppSelector(selectProgress);
     const modules = nodes.filter((n) => n.kind === "Module");
     const current = modules.find((m) => m.id === module) ?? modules[0];
     const entries: TreeEntry[] = nodes
@@ -65,7 +65,7 @@ export function ContentsPage() {
 function ContentsTree({ root, entries }: { root: string; entries: TreeEntry[] }) {
     const [collapsed, setCollapsed] = useState<string[]>([]);
     const { navigateTo, indexes, nodes } = useCourse();
-    const progress = useAppSelector((s) => s.learning.progress);
+    const progress = useAppSelector(selectProgress);
     const selected = progress.histories[root] ?? [];
     const toggle = (id: string) =>
         setCollapsed((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));

@@ -13,7 +13,7 @@ import {
     Stack,
     Typography,
 } from "@mui/material";
-import { useAppDispatch, useAppSelector, actions } from "../store";
+import { actions, selectLearning, useAppDispatch, useAppSelector } from "../store";
 import { explanationSchema, parseSnapshot, parseTutorial } from "../core/schemas";
 import type { Snapshot } from "../core/model";
 import { useCourse } from "../app/courseContext";
@@ -45,7 +45,7 @@ async function downloadJson(name: string, value: unknown) {
 }
 export function DataTransfer() {
     const { indexes, navigateTo } = useCourse();
-    const snapshot = useAppSelector((s) => s.learning);
+    const snapshot = useAppSelector(selectLearning);
     const dispatch = useAppDispatch();
     const input = useRef<HTMLInputElement>(null);
     const [open, setOpen] = useState(false);
