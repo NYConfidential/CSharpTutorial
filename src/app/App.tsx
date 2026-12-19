@@ -12,7 +12,7 @@ import {
 } from "@mui/material";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { useCurriculumQuery, useManifestQuery } from "../services/dataApi";
-import { actions, useAppDispatch, useAppSelector } from "./store";
+import { actions, useAppDispatch, useAppSelector } from "../store";
 import { CourseContext } from "./courseContext";
 import {
     bookmarkTarget,

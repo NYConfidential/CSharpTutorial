@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Box, Button, Divider, Paper, Stack, Typography } from "@mui/material";
 import { useNavigate, useParams } from "react-router-dom";
 import { useCourse } from "../app/courseContext";
-import { useAppSelector } from "../app/store";
+import { useAppSelector } from "../store";
 import { currentBookmark, isWithin, nameOf } from "../core/engine";
 import type { DisplayLevel } from "../core/model";
 import { hierarchy } from "../core/baseline/CSharp_Tutorial_Master";

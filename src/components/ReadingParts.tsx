@@ -25,7 +25,7 @@ import type {
     TutorialDocument,
 } from "../core/model";
 import { moduleOf, nameOf } from "../core/engine";
-import { useAppSelector } from "../app/store";
+import { useAppSelector } from "../store";
 import { useCourse } from "../app/courseContext";
 import { BookmarkControl } from "./BookmarkControl";
 

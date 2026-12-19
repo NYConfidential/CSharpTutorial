@@ -12,7 +12,7 @@ import {
 } from "@mui/material";
 import type { TutorialDocument } from "../core/model";
 import { scoreQuiz } from "../core/engine";
-import { actions, useAppDispatch } from "../app/store";
+import { actions, useAppDispatch } from "../store";
 export function QuizPanel({
     doc,
     expanded,

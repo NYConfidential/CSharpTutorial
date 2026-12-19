@@ -3,7 +3,7 @@ import { Box, Button, Paper, Stack, Typography } from "@mui/material";
 import { AgGridReact } from "ag-grid-react";
 import { AllCommunityModule, ModuleRegistry, themeQuartz, type ColDef } from "ag-grid-community";
 import { useCourse } from "../app/courseContext";
-import { useAppSelector } from "../app/store";
+import { useAppSelector } from "../store";
 import { currentBookmark, isWithin } from "../core/engine";
 import type { QuizAttempt } from "../core/model";
 ModuleRegistry.registerModules([AllCommunityModule]);

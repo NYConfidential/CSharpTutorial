@@ -10,7 +10,7 @@ import {
     Typography,
 } from "@mui/material";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
-import { useAppSelector } from "../app/store";
+import { useAppSelector } from "../store";
 import { useCourse } from "../app/courseContext";
 import { nameOf, owningUnit, moduleOf } from "../core/engine";
 import type { TutorialDocument } from "../core/model";

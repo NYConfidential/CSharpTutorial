@@ -1,7 +1,7 @@
 import { Box, Button, Paper, Stack, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useCourse } from "../app/courseContext";
-import { useAppSelector } from "../app/store";
+import { useAppSelector } from "../store";
 import { adjacency, currentBookmark, moduleOf, nameOf } from "../core/engine";
 import { hierarchy } from "../core/baseline/CSharp_Tutorial_Master";
 import type { DisplayLevel } from "../core/model";

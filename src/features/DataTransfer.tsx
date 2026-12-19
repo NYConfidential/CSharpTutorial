@@ -13,7 +13,7 @@ import {
     Stack,
     Typography,
 } from "@mui/material";
-import { useAppDispatch, useAppSelector, actions } from "../app/store";
+import { useAppDispatch, useAppSelector, actions } from "../store";
 import { explanationSchema, parseSnapshot, parseTutorial } from "../core/schemas";
 import type { Snapshot } from "../core/model";
 import { useCourse } from "../app/courseContext";

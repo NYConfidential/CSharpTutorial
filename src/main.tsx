@@ -6,7 +6,7 @@ import { createTheme, CssBaseline, ThemeProvider } from "@mui/material";
 import { Capacitor } from "@capacitor/core";
 import { registerSW } from "virtual:pwa-register";
 import { App } from "./app/App";
-import { connectPersistence, makeStore, persistenceActions } from "./app/store";
+import { connectPersistence, makeStore, persistenceActions } from "./store";
 import { createRepository } from "./persistence/repository";
 import { initialSnapshot } from "./core/engine";
 import "./styles.css";
