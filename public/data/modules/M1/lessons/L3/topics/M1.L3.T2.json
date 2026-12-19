@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L3.T2",
+  "version": 1,
+  "title": "Execution pipeline",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored outputs, execution and full technical review pending.",
+  "introduction": "Execution starts with dependency resolution and proceeds through type loading and native code generation. These stages may occur lazily and overlap.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L3.T2.St1",
+      "parent": "M1.L3.T2",
+      "level": "Subtopic",
+      "title": "Assembly loading",
+      "text": "Assembly loading resolves a managed assembly and establishes its identity within a loading context."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T2.St1.S1",
+      "parent": "M1.L3.T2.St1",
+      "level": "Section",
+      "title": "Binding and isolation",
+      "text": "AssemblyLoadContext in System.Runtime.Loader controls assembly loading in modern .NET. The default context normally loads the application and shared framework dependencies; custom contexts can isolate plugin dependencies. A context normally binds at most one version per simple assembly name. An assembly loaded in two different contexts may define distinct runtime types, even when its file contents match. A collectible context permits cooperative unloading after references and executing frames are gone."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L3.T2.St1.E01",
+      "parent": "M1.L3.T2.St1.S1",
+      "title": "Inspect the current load context",
+      "code": "using System;\nusing System.Runtime.Loader;\n\nAssemblyLoadContext? context = AssemblyLoadContext.GetLoadContext(typeof(object).Assembly);\nConsole.WriteLine(context == AssemblyLoadContext.Default); // True\nConsole.WriteLine(context!.IsCollectible); // False",
+      "output": "True\nFalse",
+      "explanation": "In a normal modern .NET console process core library types belong to the default noncollectible load context.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T2.St1.S2",
+      "parent": "M1.L3.T2.St1",
+      "level": "Section",
+      "title": "Plugin dependency contracts",
+      "text": "Share the plugin contract assembly with the host rather than loading private copies into isolated contexts. Resolve plugin-local dependencies deliberately, often with AssemblyDependencyResolver. Loading is not a security boundary; execute untrusted plugins in a separate appropriately constrained process. Unloading is cooperative, so static event subscriptions, cached reflection objects, threads and delegates can prevent reclamation."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T2.St2",
+      "parent": "M1.L3.T2",
+      "level": "Subtopic",
+      "title": "Type loading",
+      "text": "Type loading resolves a type definition and its dependencies into runtime structures used for allocation, casts and member dispatch."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T2.St2.S1",
+      "parent": "M1.L3.T2.St2",
+      "level": "Section",
+      "title": "Identity and initialization",
+      "text": "A type definition includes its namespace, name, generic arity and defining assembly; constructed generic types additionally depend on their type arguments. Resolution must account for load context. Loading a type is not equivalent to executing its static constructor. Initialization is governed by CLI and C# rules, including beforefieldinit semantics. The runtime may defer resolution of types and methods until needed."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L3.T2.St2.E01",
+      "parent": "M1.L3.T2.St2.S1",
+      "title": "Constructed type identities",
+      "code": "using System;\nusing System.Collections.Generic;\n\nConsole.WriteLine(typeof(List<int>) == typeof(List<string>)); // False\nConsole.WriteLine(typeof(List<int>).GetGenericTypeDefinition() == typeof(List<>)); // True",
+      "output": "False\nTrue",
+      "explanation": "The closed types differ but originate from the same open generic definition.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T2.St2.S2",
+      "parent": "M1.L3.T2.St2",
+      "level": "Section",
+      "title": "Initialization failure",
+      "text": "A static constructor that throws normally causes TypeInitializationException when the type is used; the runtime does not rerun the failed initialization for subsequent use of that type. Inspect the inner exception. Avoid blocking or external service calls in static initialization because failures and lock dependencies can affect every caller."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T2.St3",
+      "parent": "M1.L3.T2",
+      "level": "Subtopic",
+      "title": "JIT compilation",
+      "text": "Just-in-time compilation translates managed method bodies into native code during execution."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T2.St3.S1",
+      "parent": "M1.L3.T2.St3",
+      "level": "Section",
+      "title": "Method-level compilation",
+      "text": "The JIT resolves metadata references, analyzes CIL and emits architecture-specific instructions plus GC and exception handling information. Tiered compilation may initially generate faster-to-compile code and later optimize hot methods. Dynamic profile-guided optimization can use observed execution profiles. Native methods are not necessarily compiled exactly once; ReadyToRun can provide initial precompiled bodies and hot methods can be recompiled."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L3.T2.St3.E01",
+      "parent": "M1.L3.T2.St3.S1",
+      "title": "A small managed method",
+      "code": "using System;\n\nConsole.WriteLine(Add(2, 3)); // 5\nstatic int Add(int left, int right) => left + right;",
+      "output": "5",
+      "explanation": "The method may be compiled separately or inlined. Output is a language-level result; it does not establish a particular instruction sequence.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T2.St3.S2",
+      "parent": "M1.L3.T2.St3",
+      "level": "Section",
+      "title": "Optimization versus semantics",
+      "text": "Inlining, constant folding, bounds-check elimination and devirtualization must preserve required observable semantics. Benchmark optimized release builds and separate startup from steady-state performance. Attaching a debugger, changing tiering options or using AOT can change generated code. Use JIT disassembly and profiling when investigating a specific performance question."
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L3.T2.AR01",
+      "title": "Collectible loading contexts",
+      "overview": "AssemblyLoadContext provides dependency-loading isolation. Collectibility enables unloading. Unloading is cooperative rather than forced. Shared contracts must retain consistent identity. A context does not sandbox code.",
+      "details": "In a plugin host, place shared interfaces in the default load context and resolve plugin implementation dependencies within a custom context. If the plugin loads a separate copy of the interface assembly, casts can fail even when class and interface names appear identical. Before unloading, stop plugin work, unregister events and remove host references to plugin objects, reflection metadata and delegates. A WeakReference to a collectible context can help observe eventual collection in a diagnostic test. Repeated forced GC is not a general production solution. See https://learn.microsoft.com/dotnet/core/dependency-loading/understanding-assemblyloadcontext and https://learn.microsoft.com/dotnet/standard/assembly/unloadability .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "Assembly file name alone is not type identity.",
+      "Loading and initialization are different operations.",
+      "A successful first invocation does not establish steady-state code generation."
+    ],
+    "takeaway": "Diagnose failures and performance at the correct pipeline stage.",
+    "questions": [
+      {
+        "id": "M1.L3.T2.IQ01",
+        "question": "Why can the same DLL produce distinct types?",
+        "answer": "Loading it into distinct assembly load contexts can produce distinct runtime type identities; matching type names are insufficient."
+      },
+      {
+        "id": "M1.L3.T2.IQ02",
+        "question": "Does type loading run a static constructor immediately?",
+        "answer": "Not necessarily. Initialization has separate runtime rules and may be delayed."
+      },
+      {
+        "id": "M1.L3.T2.IQ03",
+        "question": "Is JIT compilation performed exactly once per method?",
+        "answer": "No. Tiering and precompiled bodies can result in multiple native implementations over time."
+      },
+      {
+        "id": "M1.L3.T2.IQ04",
+        "question": "How can a collectible context fail to unload?",
+        "answer": "Live references, stack frames, threads and event subscriptions can keep objects or types from the context reachable."
+      }
+    ],
+    "quiz": []
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L3.T1",
+  "version": 1,
+  "title": "Runtime fundamentals",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored outputs, execution and full technical review pending.",
+  "introduction": "CLR responsibilities go beyond executing instructions. Runtime metadata and services make managed language interoperability and execution possible.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L3.T1.St1",
+      "parent": "M1.L3.T1",
+      "level": "Subtopic",
+      "title": "What is CLR?",
+      "text": "The CLR is an implementation of managed execution services based on the Common Language Infrastructure (CLI)."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T1.St1.S1",
+      "parent": "M1.L3.T1.St1",
+      "level": "Section",
+      "title": "Metadata and execution",
+      "text": "The CLI specifies an assembly format, CIL instructions, type rules and execution semantics. The CLR implements these concepts and additional services. A host establishes the runtime, locates the managed entry point and prepares framework dependencies. Metadata identifies types, fields and methods; CIL describes method bodies. Runtime structures derived from metadata support dispatch and casts. C# source binding is performed by a compiler rather than by the CLR."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L3.T1.St1.E01",
+      "parent": "M1.L3.T1.St1.S1",
+      "title": "Runtime type discovery",
+      "code": "using System;\n\nobject value = \"managed\";\nConsole.WriteLine(value.GetType() == typeof(string)); // True\nConsole.WriteLine(typeof(object).IsAssignableFrom(value.GetType())); // True",
+      "output": "True\nTrue",
+      "explanation": "The object retains its actual runtime type even through an object-typed variable.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T1.St1.S2",
+      "parent": "M1.L3.T1.St1",
+      "level": "Section",
+      "title": "Managed does not mean interpreted",
+      "text": "Managed code commonly executes as native machine instructions under conventions that permit runtime services such as root reporting and exception unwinding. Unsafe code and native interop can bypass memory-safety guarantees. The runtime is not a security sandbox for untrusted application code."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T1.St2",
+      "parent": "M1.L3.T1",
+      "level": "Subtopic",
+      "title": "CLR responsibilities",
+      "text": "Runtime services include allocation, GC, runtime type checks, exception processing, execution and native interoperation."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T1.St2.S1",
+      "parent": "M1.L3.T1.St2",
+      "level": "Section",
+      "title": "Responsibilities and failure boundaries",
+      "text": "The runtime tracks references for garbage collection, allocates objects and handles type-checking operations. JIT-generated code cooperates with stack walking and GC. The OS still schedules threads and manages virtual memory, sockets and files. Assembly loading may fail before the application begins; a missing method can fail during method resolution. Application logic is responsible for maintaining business invariants."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L3.T1.St2.E01",
+      "parent": "M1.L3.T1.St2.S1",
+      "title": "Exact unboxing",
+      "code": "using System;\n\nobject value = 17;\nConsole.WriteLine(value is int); // True\nConsole.WriteLine(value is long); // False\ntry { _ = (long)value; }\ncatch (InvalidCastException) { Console.WriteLine(\"Invalid unbox\"); } // Invalid unbox",
+      "output": "True\nFalse\nInvalid unbox",
+      "explanation": "A boxed Int32 cannot be unboxed as Int64. First unbox to int, then perform numeric conversion.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T1.St2.S2",
+      "parent": "M1.L3.T1.St2",
+      "level": "Section",
+      "title": "Diagnostics",
+      "text": "Distinguish compile diagnostics, host startup failures, assembly binding errors, type-load failures and exceptions arising during ordinary execution. Preserve stack traces and collect runtime and dependency versions when diagnosing production issues. Changing the compiler alone cannot fix an incompatible runtime asset."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T1.St3",
+      "parent": "M1.L3.T1",
+      "level": "Subtopic",
+      "title": "CoreCLR vs. Mono",
+      "text": "CoreCLR and Mono are managed runtime implementations used in different .NET scenarios."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T1.St3.S1",
+      "parent": "M1.L3.T1.St3",
+      "level": "Section",
+      "title": "Runtime selection",
+      "text": "CoreCLR is the primary runtime for modern server and desktop .NET. Mono supports environments including mobile and WebAssembly, with interpretation or AOT depending on configuration and platform constraints. Native AOT is a publishing strategy that produces native executable code with runtime support. Runtime-specific optimization heuristics and object layouts are not portable language guarantees."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L3.T1.St3.E01",
+      "parent": "M1.L3.T1.St3.S1",
+      "title": "Observe the execution environment",
+      "code": "using System;\nusing System.Runtime.InteropServices;\n\nConsole.WriteLine(RuntimeInformation.FrameworkDescription.Length > 0); // True\nConsole.WriteLine(RuntimeInformation.ProcessArchitecture.ToString().Length > 0); // True",
+      "output": "True\nTrue",
+      "explanation": "Actual version and architecture vary by machine; stable predicates avoid fabricated environment-specific output.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T1.St3.S2",
+      "parent": "M1.L3.T1.St3",
+      "level": "Section",
+      "title": "Engineering trade-offs",
+      "text": "Choose supported deployment configurations based on dynamic-code requirements, startup time, resource use and platform constraints. Diagnostic tooling and generated code may differ by runtime. Verify behavior on the actual target environment rather than generalizing from one CoreCLR benchmark."
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L3.T1.AR01",
+      "title": "Runtime metadata and execution",
+      "overview": "Metadata describes managed contracts. The loader resolves those contracts into runtime structures. Generated code cooperates with managed services. Internal structures can change across versions. Supported reflection and diagnostic APIs provide safer observation.",
+      "details": "The execution engine requires information beyond CPU instructions. It must know which live values are managed references at appropriate points and how to unwind frames when exceptions occur. Runtime type structures also support casts and virtual dispatch. These structures are implementation details, not a portable binary interface for application code. Reflection exposes supported metadata operations, while diagnostic tools provide runtime-specific observations. Avoid depending on object-header offsets or method-table layout for ordinary code. Consult the CLI specification and runtime design documentation: https://github.com/dotnet/runtime/tree/main/docs/design/coreclr .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "The CLR does not interpret C# source.",
+      "The CLR is not a security sandbox.",
+      "Runtime implementations need not share internal layouts."
+    ],
+    "takeaway": "Use supported managed contracts and verify implementation-specific behavior.",
+    "questions": [
+      {
+        "id": "M1.L3.T1.IQ01",
+        "question": "Does native execution imply unmanaged code?",
+        "answer": "No. Managed code can execute native instructions while participating in GC, managed exception handling and runtime type semantics."
+      },
+      {
+        "id": "M1.L3.T1.IQ02",
+        "question": "How does CLI differ from CLR?",
+        "answer": "CLI is a standardized architecture; CLR implements managed execution and associated services."
+      },
+      {
+        "id": "M1.L3.T1.IQ03",
+        "question": "Why does exact unboxing fail for a different numeric type?",
+        "answer": "The boxed object contains a value of a particular runtime type. Unboxing checks that type; numeric conversion is separate."
+      },
+      {
+        "id": "M1.L3.T1.IQ04",
+        "question": "How should runtime-specific optimization claims be evaluated?",
+        "answer": "Treat them as implementation details and measure the actual runtime, architecture and publishing mode."
+      }
+    ],
+    "quiz": []
+  }
+}

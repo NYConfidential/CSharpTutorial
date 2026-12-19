@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "M1.L3.T3",
+  "version": 1,
+  "title": "Runtime services",
+  "status": "draft",
+  "provenance": "C# 14 / .NET 10; authored outputs, execution and full technical review pending.",
+  "introduction": "Runtime services manage memory and execution infrastructure, but application code remains responsible for resource lifetimes and concurrency correctness.",
+  "blocks": [
+    {
+      "kind": "heading",
+      "id": "M1.L3.T3.St1",
+      "parent": "M1.L3.T3",
+      "level": "Subtopic",
+      "title": "Garbage collection",
+      "text": "Garbage collection reclaims unreachable managed objects using runtime knowledge of roots and object references."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T3.St1.S1",
+      "parent": "M1.L3.T3.St1",
+      "level": "Section",
+      "title": "Reachability and generations",
+      "text": "Roots include managed references in active execution frames, static storage and runtime handles. The collector traces reachable objects and reclaims unreachable memory. Generations exploit the observation that many objects die young. Collection may promote survivors and compact parts of the heap; not all heap regions are compacted on every collection. Strong references keep objects alive even when logically unused. GC does not guarantee prompt finalization or deterministic cleanup."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L3.T3.St1.E01",
+      "parent": "M1.L3.T3.St1.S1",
+      "title": "Reachability through a strong reference",
+      "code": "using System;\n\nobject value = new object();\nWeakReference<object> weak = new WeakReference<object>(value);\nConsole.WriteLine(weak.TryGetTarget(out _)); // True\nGC.KeepAlive(value);",
+      "output": "True",
+      "explanation": "KeepAlive ensures value remains live through the preceding operation. Without a strong reference, a weak reference does not keep its target alive.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T3.St1.S2",
+      "parent": "M1.L3.T3.St1",
+      "level": "Section",
+      "title": "Lifetime and external resources",
+      "text": "Use IDisposable or IAsyncDisposable for deterministic ownership. Finalizers are a fallback for certain native-resource scenarios; prefer SafeHandle to manually finalizing raw handles. Memory retention can result from caches and event subscriptions despite a functioning GC. Measure allocation rate, retained heap, generation sizes and pauses before optimizing. Avoid forcing GC as a routine memory-management policy."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T3.St2",
+      "parent": "M1.L3.T3",
+      "level": "Subtopic",
+      "title": "Exception management",
+      "text": "Managed exceptions carry failure information and transfer control to matching handlers while executing applicable finally blocks."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T3.St2.S1",
+      "parent": "M1.L3.T3.St2",
+      "level": "Section",
+      "title": "Propagation and cleanup",
+      "text": "An exception propagates through call frames until a matching handler is selected. Exception filters execute during handler search; finally blocks ordinarily execute during unwinding. A bare throw inside a catch preserves the original throw location, whereas throw exception changes stack-trace information. Process termination and catastrophic failures can prevent cleanup. Catch only errors that can be handled or meaningfully translated."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L3.T3.St2.E01",
+      "parent": "M1.L3.T3.St2.S1",
+      "title": "Exception unwinding",
+      "code": "using System;\n\ntry\n{\n    try { throw new InvalidOperationException(); }\n    finally { Console.WriteLine(\"cleanup\"); } // cleanup\n}\ncatch (InvalidOperationException)\n{\n    Console.WriteLine(\"handled\"); // handled\n}",
+      "output": "cleanup\nhandled",
+      "explanation": "The inner finally executes during ordinary exception unwinding before the outer catch body.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T3.St2.S2",
+      "parent": "M1.L3.T3.St2",
+      "level": "Section",
+      "title": "Production exception policy",
+      "text": "Distinguish validation failures from exceptional failures. Preserve causality when translating errors across application boundaries. Avoid swallowing exceptions or logging the same error at every layer. Cancellation is often expected control flow at an asynchronous boundary; do not automatically treat it as an unexpected fault. Never rely on finally for guaranteed cleanup after process kill."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T3.St3",
+      "parent": "M1.L3.T3",
+      "level": "Subtopic",
+      "title": "Thread management",
+      "text": "Managed threading facilities coordinate native threads, work queues, tasks and synchronization primitives."
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T3.St3.S1",
+      "parent": "M1.L3.T3.St3",
+      "level": "Section",
+      "title": "Threads versus tasks",
+      "text": "A Thread represents a managed abstraction over a thread of execution. The thread pool reuses worker threads for queued work. Task represents completion of an operation and does not imply a dedicated thread. Asynchronous I/O can remain pending without occupying a managed worker thread. The OS scheduler selects runnable threads; the runtime's thread pool adjusts its workforce based on workload and runtime heuristics."
+    },
+    {
+      "kind": "example",
+      "id": "M1.L3.T3.St3.E01",
+      "parent": "M1.L3.T3.St3.S1",
+      "title": "Awaited operation",
+      "code": "using System;\nusing System.Threading.Tasks;\n\nint result = await Task.Run(() => 6 * 7);\nConsole.WriteLine(result); // 42",
+      "output": "42",
+      "explanation": "Task.Run queues CPU work to the thread pool. Await observes task completion without requiring a dedicated blocked calling thread.",
+      "language": "csharp",
+      "isFragment": false,
+      "outputInline": true
+    },
+    {
+      "kind": "heading",
+      "id": "M1.L3.T3.St3.S2",
+      "parent": "M1.L3.T3.St3",
+      "level": "Section",
+      "title": "Contention and visibility",
+      "text": "Shared mutable state requires synchronization or a design that eliminates concurrent mutation. Locks protect critical sections; Interlocked supports specified atomic operations. Atomicity alone does not protect multi-step invariants. Blocking many thread-pool workers can cause starvation; prefer asynchronous I/O and bounded concurrency. Measure queue length, latency and thread counts under load."
+    }
+  ],
+  "references": [
+    {
+      "id": "M1.L3.T3.AR01",
+      "title": "Managed resource lifetime",
+      "overview": "GC handles memory reachability. IDisposable models deterministic cleanup. Finalization is nondeterministic. Native resources can have independent capacity limits. SafeHandle can encapsulate native ownership.",
+      "details": "An object may own a file descriptor or socket whose external cost is unrelated to the size of its managed wrapper. Waiting for collection can exhaust the OS resource before memory pressure triggers GC. Use using or await using to close the ownership scope even when ordinary exceptions occur. For native handles, prefer an appropriate SafeHandle implementation and document which side owns the handle. Keep managed references alive across native operations that depend on them. A finalizer is a fallback, not a replacement for a clear disposal contract. See https://learn.microsoft.com/dotnet/standard/garbage-collection/fundamentals and https://learn.microsoft.com/dotnet/standard/garbage-collection/implementing-dispose .",
+      "examples": []
+    }
+  ],
+  "interview": {
+    "traps": [
+      "GC does not reclaim reachable objects merely because they are unused.",
+      "Task is not synonymous with Thread.",
+      "A finally block is not guaranteed to run after process termination."
+    ],
+    "takeaway": "Design explicit ownership, exception boundaries and concurrency policies.",
+    "questions": [
+      {
+        "id": "M1.L3.T3.IQ01",
+        "question": "Why can a managed application leak memory?",
+        "answer": "Objects may remain reachable through caches, statics, event subscriptions or other retained references even after they are logically obsolete."
+      },
+      {
+        "id": "M1.L3.T3.IQ02",
+        "question": "What happens to finally during exception propagation?",
+        "answer": "It ordinarily executes as the stack unwinds. Abrupt process termination can prevent execution."
+      },
+      {
+        "id": "M1.L3.T3.IQ03",
+        "question": "Does every Task own a thread?",
+        "answer": "No. A task models completion; it may represent asynchronous I/O, already-completed work or scheduled CPU work."
+      },
+      {
+        "id": "M1.L3.T3.IQ04",
+        "question": "Why is GC.KeepAlive useful?",
+        "answer": "It ensures a referenced object remains live through a specified point, especially in interop scenarios where native use outlasts the last apparent managed use."
+      }
+    ],
+    "quiz": []
+  }
+}

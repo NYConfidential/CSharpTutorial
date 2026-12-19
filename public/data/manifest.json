@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.3.0",
+  "contentVersion": "0.3.1",
   "documents": [
     {
       "id": "M1",
@@ -423,6 +423,302 @@
           "id": "M1.L2.T2.St2.E01",
           "title": "Inspect runtime version",
           "parent": "M1.L2.T2.St2.S2"
+        }
+      ]
+    },
+    {
+      "id": "M1.L3",
+      "path": "modules/M1/lessons/L3/M1.L3.json",
+      "bookmarkIds": [
+        "M1.L3.S1",
+        "M1.L3.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L3.S1",
+          "parent": "M1.L3",
+          "title": "Execution architecture",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.S2",
+          "parent": "M1.L3",
+          "title": "Managed services",
+          "level": "Section"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "M1.L3.T1",
+      "path": "modules/M1/lessons/L3/topics/M1.L3.T1.json",
+      "bookmarkIds": [
+        "M1.L3.T1.St1",
+        "M1.L3.T1.St1.S1",
+        "M1.L3.T1.St1.E01",
+        "M1.L3.T1.St1.S2",
+        "M1.L3.T1.St2",
+        "M1.L3.T1.St2.S1",
+        "M1.L3.T1.St2.E01",
+        "M1.L3.T1.St2.S2",
+        "M1.L3.T1.St3",
+        "M1.L3.T1.St3.S1",
+        "M1.L3.T1.St3.E01",
+        "M1.L3.T1.St3.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L3.T1.St1",
+          "parent": "M1.L3.T1",
+          "title": "What is CLR?",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L3.T1.St1.S1",
+          "parent": "M1.L3.T1.St1",
+          "title": "Metadata and execution",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T1.St1.S2",
+          "parent": "M1.L3.T1.St1",
+          "title": "Managed does not mean interpreted",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T1.St2",
+          "parent": "M1.L3.T1",
+          "title": "CLR responsibilities",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L3.T1.St2.S1",
+          "parent": "M1.L3.T1.St2",
+          "title": "Responsibilities and failure boundaries",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T1.St2.S2",
+          "parent": "M1.L3.T1.St2",
+          "title": "Diagnostics",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T1.St3",
+          "parent": "M1.L3.T1",
+          "title": "CoreCLR vs. Mono",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L3.T1.St3.S1",
+          "parent": "M1.L3.T1.St3",
+          "title": "Runtime selection",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T1.St3.S2",
+          "parent": "M1.L3.T1.St3",
+          "title": "Engineering trade-offs",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L3.T1.St1.E01",
+          "parent": "M1.L3.T1.St1.S1",
+          "title": "Runtime type discovery"
+        },
+        {
+          "id": "M1.L3.T1.St2.E01",
+          "parent": "M1.L3.T1.St2.S1",
+          "title": "Exact unboxing"
+        },
+        {
+          "id": "M1.L3.T1.St3.E01",
+          "parent": "M1.L3.T1.St3.S1",
+          "title": "Observe the execution environment"
+        }
+      ]
+    },
+    {
+      "id": "M1.L3.T2",
+      "path": "modules/M1/lessons/L3/topics/M1.L3.T2.json",
+      "bookmarkIds": [
+        "M1.L3.T2.St1",
+        "M1.L3.T2.St1.S1",
+        "M1.L3.T2.St1.E01",
+        "M1.L3.T2.St1.S2",
+        "M1.L3.T2.St2",
+        "M1.L3.T2.St2.S1",
+        "M1.L3.T2.St2.E01",
+        "M1.L3.T2.St2.S2",
+        "M1.L3.T2.St3",
+        "M1.L3.T2.St3.S1",
+        "M1.L3.T2.St3.E01",
+        "M1.L3.T2.St3.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L3.T2.St1",
+          "parent": "M1.L3.T2",
+          "title": "Assembly loading",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L3.T2.St1.S1",
+          "parent": "M1.L3.T2.St1",
+          "title": "Binding and isolation",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T2.St1.S2",
+          "parent": "M1.L3.T2.St1",
+          "title": "Plugin dependency contracts",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T2.St2",
+          "parent": "M1.L3.T2",
+          "title": "Type loading",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L3.T2.St2.S1",
+          "parent": "M1.L3.T2.St2",
+          "title": "Identity and initialization",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T2.St2.S2",
+          "parent": "M1.L3.T2.St2",
+          "title": "Initialization failure",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T2.St3",
+          "parent": "M1.L3.T2",
+          "title": "JIT compilation",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L3.T2.St3.S1",
+          "parent": "M1.L3.T2.St3",
+          "title": "Method-level compilation",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T2.St3.S2",
+          "parent": "M1.L3.T2.St3",
+          "title": "Optimization versus semantics",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L3.T2.St1.E01",
+          "parent": "M1.L3.T2.St1.S1",
+          "title": "Inspect the current load context"
+        },
+        {
+          "id": "M1.L3.T2.St2.E01",
+          "parent": "M1.L3.T2.St2.S1",
+          "title": "Constructed type identities"
+        },
+        {
+          "id": "M1.L3.T2.St3.E01",
+          "parent": "M1.L3.T2.St3.S1",
+          "title": "A small managed method"
+        }
+      ]
+    },
+    {
+      "id": "M1.L3.T3",
+      "path": "modules/M1/lessons/L3/topics/M1.L3.T3.json",
+      "bookmarkIds": [
+        "M1.L3.T3.St1",
+        "M1.L3.T3.St1.S1",
+        "M1.L3.T3.St1.E01",
+        "M1.L3.T3.St1.S2",
+        "M1.L3.T3.St2",
+        "M1.L3.T3.St2.S1",
+        "M1.L3.T3.St2.E01",
+        "M1.L3.T3.St2.S2",
+        "M1.L3.T3.St3",
+        "M1.L3.T3.St3.S1",
+        "M1.L3.T3.St3.E01",
+        "M1.L3.T3.St3.S2"
+      ],
+      "headings": [
+        {
+          "id": "M1.L3.T3.St1",
+          "parent": "M1.L3.T3",
+          "title": "Garbage collection",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L3.T3.St1.S1",
+          "parent": "M1.L3.T3.St1",
+          "title": "Reachability and generations",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T3.St1.S2",
+          "parent": "M1.L3.T3.St1",
+          "title": "Lifetime and external resources",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T3.St2",
+          "parent": "M1.L3.T3",
+          "title": "Exception management",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L3.T3.St2.S1",
+          "parent": "M1.L3.T3.St2",
+          "title": "Propagation and cleanup",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T3.St2.S2",
+          "parent": "M1.L3.T3.St2",
+          "title": "Production exception policy",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T3.St3",
+          "parent": "M1.L3.T3",
+          "title": "Thread management",
+          "level": "Subtopic"
+        },
+        {
+          "id": "M1.L3.T3.St3.S1",
+          "parent": "M1.L3.T3.St3",
+          "title": "Threads versus tasks",
+          "level": "Section"
+        },
+        {
+          "id": "M1.L3.T3.St3.S2",
+          "parent": "M1.L3.T3.St3",
+          "title": "Contention and visibility",
+          "level": "Section"
+        }
+      ],
+      "examples": [
+        {
+          "id": "M1.L3.T3.St1.E01",
+          "parent": "M1.L3.T3.St1.S1",
+          "title": "Reachability through a strong reference"
+        },
+        {
+          "id": "M1.L3.T3.St2.E01",
+          "parent": "M1.L3.T3.St2.S1",
+          "title": "Exception unwinding"
+        },
+        {
+          "id": "M1.L3.T3.St3.E01",
+          "parent": "M1.L3.T3.St3.S1",
+          "title": "Awaited operation"
         }
       ]
     },
