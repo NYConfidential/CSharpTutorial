@@ -89,6 +89,8 @@ export const developmentInstructions = {
             requireUserAcknowledgment: false,
             requireContinuationPrompt: false,
             consolidateReportsWhenPractical: true,
+            distinguishActiveExecutionFromIncompleteWork: true,
+            prohibitImpliedBackgroundExecution: true,
         },
         stopConditions: {
             approvedScopeCompleted: true,
@@ -221,6 +223,14 @@ export const developmentInstructions = {
         enabled: true,
         position: "bottom",
         indicators: {
+            executing: {
+                icon: "🔵",
+                text: "Executing approved implementation.",
+            },
+            pausedIncomplete: {
+                icon: "🟡",
+                text: "Paused — implementation incomplete; no background execution.",
+            },
             awaitingApproval: {
                 icon: "🟡",
                 text: "Proposal complete — awaiting approval.",
